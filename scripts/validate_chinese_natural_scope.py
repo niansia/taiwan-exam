@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pymupdf
 
+from answer_key_patterns import choice_key
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT_CODE = re.compile(r"\b[A-Z][A-Za-z]{2}-Vc-\d\b")
@@ -21,6 +22,7 @@ CHINESE_CODES = {f"A{i}" for i in range(1, 7)} | {f"B{i}" for i in range(1, 6)}
 NATURAL_PROFILE_YEARS = {111, 112, 113, 114, 115}
 NATURAL_THEMES_MIN = 3          # distinct 主題 letters per discipline; official chapters per discipline 4-7
 NATURAL_THEME_MAX_ITEMS = 6     # official maximum in one chapter: 5 (111 天文)
+NATURAL_DOMAINS = ("物理", "化學", "生物", "地科")
 NATURAL_FIRST_PART_MULTIPLE = (12, 19)          # 多選 in Q1–36: 18, 15, 19, 18, 12
 NATURAL_MIXED_LAST = (56, 60)                   # last numbered item: 60, 60, 56, 57, 56
 NATURAL_MIXED_BANDS = {
@@ -34,6 +36,12 @@ INNOVATION_TEXT_FIELDS = (
     "evidence_or_reasoning_architecture",
     "nearest_neighbor_difference",
 )
+PAPER_INNOVATION_FIELDS = (
+    "mechanism_saturation_review",
+    "representation_saturation_review",
+    "section_or_domain_diversity_review",
+)
+INNOVATION_EVIDENCE_HINT = "use a string starting with 'pass:' followed by at least 8 characters of actual review findings"
 PLACEHOLDER_INNOVATION_TEXT = {
     "n/a", "na", "none", "pending", "pass", "passed", "todo", "tbd",
     "new topic", "different context", "new mechanism", "新主題", "不同情境", "新機制", "通過",
@@ -49,14 +57,6 @@ def pdf_text(path: Path) -> str:
 
 def normalized_print(value: object) -> str:
     return re.sub(r"\s+", "", str(value or "")).replace("（", "(").replace("）", ")")
-
-
-def selected_labels(value: object) -> list[str]:
-    if isinstance(value, list):
-        values = [str(item).strip().upper() for item in value]
-    else:
-        values = re.findall(r"[A-E]", str(value or "").upper())
-    return [value for value in values if value in {"A", "B", "C", "D", "E"}]
 
 
 def meaningful_innovation_text(value: object) -> bool:
@@ -89,29 +89,61 @@ def innovation_errors(question: dict, expected_subject: str) -> list[str]:
         if not meaningful_innovation_text(audit.get(field)):
             errors.append(f"{prefix}: innovation audit {field} is missing or placeholder text")
     if audit.get("reviewer_decision") != "pass-subject-novelty":
-        errors.append(f"{prefix}: subject innovation reviewer decision has not passed")
+        errors.append(f"{prefix}: subject innovation reviewer decision has not passed (reviewer_decision requires 'pass-subject-novelty')")
     return errors
 
 
 def paper_innovation_errors(metadata: dict, expected_subject: str) -> list[str]:
     review = metadata.get("subject_innovation_review")
     if not isinstance(review, dict):
-        return [f"metadata: missing subject_innovation_review for {expected_subject}"]
+        return [f"metadata: missing subject_innovation_review for {expected_subject}. Set subject and all_scored_items_reviewed "
+                f"(true after review). For each of {', '.join(PAPER_INNOVATION_FIELDS)}, {INNOVATION_EVIDENCE_HINT}. "
+                "Only reviewer_decision takes 'pass-subject-novelty'."]
     errors: list[str] = []
     if review.get("subject") != expected_subject:
         errors.append(f"metadata: subject innovation review must identify {expected_subject}")
     if review.get("all_scored_items_reviewed") is not True:
         errors.append(f"metadata: subject innovation review must cover every scored {expected_subject} item")
-    for field in (
-        "mechanism_saturation_review",
-        "representation_saturation_review",
-        "section_or_domain_diversity_review",
-    ):
+    for field in PAPER_INNOVATION_FIELDS:
         if not evidenced_pass(review.get(field)):
-            errors.append(f"metadata: {expected_subject} {field} has not passed")
+            errors.append(f"metadata: {expected_subject} {field} has not passed. In subject_innovation_review, {INNOVATION_EVIDENCE_HINT}.")
     if review.get("reviewer_decision") != "pass-subject-novelty":
-        errors.append(f"metadata: {expected_subject} subject innovation reviewer decision has not passed")
+        errors.append(f"metadata: {expected_subject} subject innovation reviewer decision has not passed (reviewer_decision requires 'pass-subject-novelty')")
     return errors
+
+
+def _natural_domain(spec: dict) -> str | None:
+    domain = str(spec.get("domain") or "").replace("地球科學", "地科")
+    return next((name for name in NATURAL_DOMAINS if name in domain), None)
+
+
+def _natural_theme_items(questions: list[dict]) -> dict[str, dict[str, list[str]]]:
+    # The 108 主題 is the second letter of the first learning-content code.
+    # A performance code may precede it. Each scored subpart contributes once.
+    themes = {name: {} for name in NATURAL_DOMAINS}
+    for q in questions:
+        spec = q.get("item_spec") or {}
+        domain = _natural_domain(spec)
+        codes = spec.get("curriculum_codes") or []
+        first = next((str(c) for c in codes if CONTENT_CODE.fullmatch(str(c))), None)
+        if domain and first:
+            item_id = str(q.get("id") or f"Q{q.get('number')}")
+            themes[domain].setdefault(first[1], []).append(item_id)
+    return themes
+
+
+def _theme_attention(themes_by_domain: dict) -> list[dict]:
+    return [
+        {"domain": domain, "theme": theme, "count": len(ids), "limit": NATURAL_THEME_MAX_ITEMS,
+         "remaining": max(0, NATURAL_THEME_MAX_ITEMS - len(ids)), "item_ids": ids}
+        for domain, themes in themes_by_domain.items() for theme, ids in themes.items()
+        if len(ids) >= NATURAL_THEME_MAX_ITEMS - 1
+    ]
+
+
+def natural_theme_progress(questions: list[dict]) -> list[dict]:
+    """Early planning signal for batches. The final gate uses the same counts."""
+    return _theme_attention(_natural_theme_items(questions))
 
 
 def validate(exam: dict, science_spec: Path | None = None) -> dict:
@@ -194,7 +226,8 @@ def validate(exam: dict, science_spec: Path | None = None) -> dict:
             valid_content = valid_performance = None
             warnings.append("official 自然 specification not supplied: code membership unchecked, code form still required")
         normalized_domains: dict[int, str] = {}
-        themes_by_domain: dict[str, Counter] = {name: Counter() for name in ("物理", "化學", "生物", "地科")}
+        themes_by_domain = _natural_theme_items(questions)
+        theme_attention = _theme_attention(themes_by_domain)
         for q in questions:
             spec = q.get("item_spec") or {}
             errors.extend(innovation_errors(q, "自然"))
@@ -209,15 +242,10 @@ def validate(exam: dict, science_spec: Path | None = None) -> dict:
                 elif code not in valid_content and code not in valid_performance:
                     errors.append(f"Q{q.get('number')}: code not in official specification: {code}")
                 used_codes[code] += 1
-            domain = str(spec.get("domain") or "")
-            domain = domain.replace("地球科學", "地科")
-            head = next((name for name in ("物理", "化學", "生物", "地科") if name in domain), None)
+            head = _natural_domain(spec)
             if head:
                 domain_counts[head] += 1
                 domain_scores[head] += float(q.get("score") or 0)
-                content = [str(c) for c in codes if CONTENT_CODE.fullmatch(str(c))]
-                if content:
-                    themes_by_domain[head][content[0][1]] += 1
                 if isinstance(q.get("number"), int):
                     normalized_domains[int(q["number"])] = head
             else:
@@ -238,24 +266,24 @@ def validate(exam: dict, science_spec: Path | None = None) -> dict:
                     errors.append(f"Q{q.get('number')}: only {len(operations)} reasoning operations; require {minimum_operations}")
                 if not str(contract.get("material_or_model_dependency") or "").strip():
                     errors.append(f"Q{q.get('number')}: material/model dependency missing")
-        for domain in ("物理", "化學", "生物", "地科"):
+        for domain in NATURAL_DOMAINS:
             if domain_counts[domain] < 8:
                 errors.append(f"{domain} coverage below 8 items: {domain_counts[domain]}")
-        count_values = [domain_counts[name] for name in ("物理", "化學", "生物", "地科")]
+        count_values = [domain_counts[name] for name in NATURAL_DOMAINS]
         if max(count_values) - min(count_values) > 3:
             errors.append(
                 "natural discipline item counts are imbalanced: "
-                + ", ".join(f"{name}={domain_counts[name]}" for name in ("物理", "化學", "生物", "地科"))
+                + ", ".join(f"{name}={domain_counts[name]}" for name in NATURAL_DOMAINS)
             )
         total_domain_score = sum(domain_scores.values())
         score_shares = {
             name: domain_scores[name] / total_domain_score
-            for name in ("物理", "化學", "生物", "地科")
+            for name in NATURAL_DOMAINS
         } if total_domain_score else {}
         if score_shares and max(score_shares.values()) - min(score_shares.values()) > 0.08:
             errors.append(
                 "natural discipline score shares differ by more than 8 percentage points: "
-                + ", ".join(f"{name}={score_shares[name]:.3f}" for name in ("物理", "化學", "生物", "地科"))
+                + ", ".join(f"{name}={score_shares[name]:.3f}" for name in NATURAL_DOMAINS)
             )
         if len(questions) >= 50:
             # 命題範圍 breadth measured on the official 111-115 booklets (chapter reading of every
@@ -266,9 +294,15 @@ def validate(exam: dict, science_spec: Path | None = None) -> dict:
                 if domain_counts[name] and len(themes) < NATURAL_THEMES_MIN:
                     errors.append(f"{name} items cover only {len(themes)} 108 主題 (codes {sorted(themes)}); official 111-115 spread each "
                                   f"discipline over at least {NATURAL_THEMES_MIN} 主題 every year (4-7 chapters)")
-                for theme, count in themes.items():
-                    if count > NATURAL_THEME_MAX_ITEMS:
-                        errors.append(f"{name} 主題 {theme} carries {count} items; official 111-115 never exceed {NATURAL_THEME_MAX_ITEMS} items in one chapter")
+        for row in theme_attention:
+            detail = (f"{row['domain']} 主題 {row['theme']} carries {row['count']} items "
+                      f"(limit {row['limit']}, IDs: {', '.join(row['item_ids'])}). "
+                      "Each scored subpart in either section counts once by its first learning-content code. "
+                      "Review the tested skills and plan other themes where needed.")
+            if len(questions) < 50:
+                warnings.append(detail)
+            elif row["count"] > row["limit"]:
+                errors.append(detail)
         inquiry = sum(any(PERFORMANCE_CODE.fullmatch(c) for c in ((q.get("item_spec") or {}).get("curriculum_codes") or [])) for q in questions)
         if inquiry < 14:
             errors.append(f"inquiry/practice coverage below 14 items: {inquiry}")
@@ -385,16 +419,14 @@ def validate(exam: dict, science_spec: Path | None = None) -> dict:
                 labels = [str(option.get("label") or "") for option in options]
                 if len(options) != 5 or labels != ["A", "B", "C", "D", "E"]:
                     errors.append(f"Q{number}: natural selected response must have five A-E options")
-                answer_labels = selected_labels((answer_by_id.get(q.get("id")) or {}).get("final_answer"))
-                if q.get("type") == "single_choice":
-                    if len(answer_labels) != 1:
-                        errors.append(f"Q{number}: single-choice key must contain exactly one A-E label")
-                else:
+                if q.get("type") == "multiple_choice":
                     required_count = q.get("required_selection_count")
                     if not isinstance(required_count, int) or required_count < 2 or required_count > 3:
                         errors.append(f"Q{number}: multiple-choice item requires required_selection_count 2 or 3 (every official 111–115 多選 prints 應選2項 or 應選3項)")
-                    if len(answer_labels) != required_count:
-                        errors.append(f"Q{number}: （應選{required_count}項） cue disagrees with verified key {answer_labels}")
+                try:
+                    choice_key(q, (answer_by_id.get(q.get("id")) or {}).get("final_answer"))
+                except ValueError as exc:
+                    errors.append(f"Q{number}: {exc}")
             block_order = (exam.get("metadata") or {}).get("natural_objective_block_order")
             if not isinstance(block_order, list) or len(block_order) != 4 or set(block_order) != {"物理", "化學", "生物", "地科"}:
                 errors.append("natural_objective_block_order must list physics, chemistry, biology, and earth science exactly once")
@@ -480,6 +512,8 @@ def validate(exam: dict, science_spec: Path | None = None) -> dict:
         "scope_source": (str(science_spec) if science_spec else "code form only; specification not supplied")
         if subject == "自然" else "CEEC 國文考科考試說明 A1-A6/B1-B5",
     }
+    if subject == "自然" and theme_attention:
+        report["natural_theme_attention"] = theme_attention
     return report
 
 

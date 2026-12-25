@@ -8,7 +8,7 @@
 **讓 AI 幫你出一份原創的學測模擬考**<br>
 命題、解題驗算、套用大考正式版面，最後交給你「題目 PDF」和「答案詳解 PDF」。
 
-[![Skill ZIP](https://img.shields.io/badge/Skill_ZIP-2026.09.22.25-2563eb?style=flat-square)](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.09.22.25/taiwan-exam-hosted-2026.09.22.25.zip)
+[![Skill ZIP](https://img.shields.io/badge/Skill_ZIP-2026.12.26.1-2563eb?style=flat-square)](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.12.26.1/taiwan-exam-hosted-2026.12.26.1.zip)
 [![學測七科](https://img.shields.io/badge/%E5%AD%B8%E6%B8%AC-%E4%B8%83%E7%A7%91-0ea5e9?style=flat-square)](#支援的考試與科目)
 [![Claude](https://img.shields.io/badge/Claude-Skill-d97757?style=flat-square&logo=claude&logoColor=white)](#claude)
 [![ChatGPT](https://img.shields.io/badge/ChatGPT-Skills-10a37f?style=flat-square)](#chatgpt)
@@ -32,6 +32,18 @@
 > 出一份完整模擬考很吃 AI 額度：[實測](#模型實測紀錄)用付費方案（Claude Max 5x、ChatGPT Pro 5x）出一科要 20 分鐘到 2 小時，並用掉 5 小時額度的 3%～30%，免費帳號的額度通常撐不完一份。<br>
 > 👉 **[Taiwan Exam 考卷分享區](https://niansia.com/exams/)**：學測七科題本與詳解，線上預覽或直接下載，不用登入。也歡迎把你生成的考卷分享上去，幫到沒有付費方案的同學。
 
+## 離線自習與中斷續作
+
+**已經有考卷？** 下載[離線答題卡](templates/practice.html)並用瀏覽器開啟，按「設定題本」選題數和選項。可以計時、標記題目，交卷時再貼上答案。假設四題的答案依序是 A、B、AC 和 D，輸入 `A B AC D` 即可。多選須完全相符才計入答對題數。核對後可以下載作答紀錄，或只重練錯題、未答和標記題。
+
+**想邊看題本邊作答？** 使用新版 Skill 出卷時，可以在原本的出卷要求加上這句話。
+
+> 請另外附上個人用的離線自習檔，讓我交卷後能逐題看詳解。
+
+自習檔內含完整答案，只適合個人練習。發考卷給學生時請單獨傳送題本 PDF。新版也會在存題時檢查答案和選項是否一致，並在中斷後找出還沒完成的工作。
+
+**先試用再安裝**　[116 學年度七科自習室](https://niansia.com/exams/zh-tw/#gsat116)有 7 份原創模擬卷、逐題詳解與可離線使用的作答頁。詳見[自習與續作指南](docs/practice.md)與[七科試作紀錄](https://niansia.com/blog/zh-tw/2026-12-26-taiwan-exam-seven-papers/)。
+
 ## 這是什麼？
 
 | ✍️ 原創命題 | 📐 正式版面 | ✅ 解題驗算 |
@@ -46,7 +58,7 @@
 | [下載安裝](#第-1-步安裝) · 只做一次 | [選擇平台](#第-1-步安裝) · 只做一次 | [複製出卷文字](#第-3-步出卷) | [對照七科版型](#七科版型預覽) |
 
 <p align="center"><img src="docs/assets/readme/how-to/how-to-claude.gif" width="100%" alt="使用教學動畫（以 Claude 為例）：1. 在 README 點藍色的 Skill ZIP 下載，不要解壓縮；2. 在 Claude 依序點 Customize、Skills、＋、Create skill、Upload a skill，選剛下載的 ZIP 按 Save，確認 taiwan-exam-generator 已開啟，並在 Settings → Capabilities 打開 Code execution and file creation；3. 開新對話，在輸入框打 / 選 taiwan-exam-generator，貼上出卷文字送出；4. AI 命題、驗算、套用大考模板並逐頁檢查，交付題目 PDF 與答案詳解 PDF。"></p>
-<p align="center"><sub>以 Claude 為例，介面為示意。有 Skills 的 ChatGPT 步驟相同：<b>Plugins → Skills → Create → Upload from your computer</b>，出卷時打 <code>@</code>。詳細步驟見<a href="#第-1-步安裝">第 1 步</a>。</sub></p>
+<p align="center"><sub>動畫示範舊版安裝流程，請下載頁首的新版 ZIP。有 Skills 的 ChatGPT 步驟相同：<b>Plugins → Skills → Create → Upload from your computer</b>，出卷時打 <code>@</code>。詳細步驟見<a href="#第-1-步安裝">第 1 步</a>。</sub></p>
 
 ## 支援的考試與科目
 
@@ -116,8 +128,8 @@
 
 | 你用的 AI | 下載 | 安裝說明 |
 | --- | --- | --- |
-| **Claude**（claude.ai） | [⬇ Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.09.22.25/taiwan-exam-hosted-2026.09.22.25.zip) | [看 Claude](#claude) |
-| **ChatGPT**（左側欄有 Plugins → Skills） | [⬇ Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.09.22.25/taiwan-exam-hosted-2026.09.22.25.zip) | [看 ChatGPT](#chatgpt) |
+| **Claude**（claude.ai） | [⬇ Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.12.26.1/taiwan-exam-hosted-2026.12.26.1.zip) | [看 Claude](#claude) |
+| **ChatGPT**（左側欄有 Plugins → Skills） | [⬇ Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.12.26.1/taiwan-exam-hosted-2026.12.26.1.zip) | [看 ChatGPT](#chatgpt) |
 | **ChatGPT**（找不到 Skills） | [⬇ 直接下載網頁版知識檔](https://niansia.com/taiwan-exam/download-web-knowledge.html) | [看 ChatGPT 專案](#chatgpt) |
 | **Gemini** | [⬇ 直接下載網頁版知識檔](https://niansia.com/taiwan-exam/download-web-knowledge.html) | [看 Gemini](#gemini) |
 | Codex、Claude Code、Gemini CLI | 不用下載 | [看本機版](#進階本機版) |
@@ -127,9 +139,9 @@
 
 ### Claude
 
-1. 下載 [Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.09.22.25/taiwan-exam-hosted-2026.09.22.25.zip)，不要解壓縮。
+1. 下載 [Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.12.26.1/taiwan-exam-hosted-2026.12.26.1.zip)，不要解壓縮。
 2. 開啟 [Claude](https://claude.ai/)，依序點 **Customize → Skills → ＋ → Create skill → Upload a skill**。
-3. 選剛下載的 `taiwan-exam-hosted-2026.09.22.25.zip`，按 **Save**。
+3. 選剛下載的 `taiwan-exam-hosted-2026.12.26.1.zip`，按 **Save**。
 4. 確認技能清單出現 `taiwan-exam-generator`，而且已開啟。
 5. 到 **Settings → Capabilities**，確認 **Code execution and file creation** 已開啟（學校或公司帳號可能由管理員控制）。
 
@@ -159,7 +171,7 @@
 
 左側欄有 **Plugins → Skills** 就能直接上傳（詳見 [OpenAI 官方說明](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)）；工作區管理員也可能關閉上傳。找不到 Skills 的帳號請看下面的「沒有 Skills」。
 
-1. 下載 [Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.09.22.25/taiwan-exam-hosted-2026.09.22.25.zip)，不要解壓縮。
+1. 下載 [Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.12.26.1/taiwan-exam-hosted-2026.12.26.1.zip)，不要解壓縮。
 2. 開啟 [ChatGPT](https://chatgpt.com/)，在左側欄點 **Plugins**，再點上方的 **Skills** 分頁。
 3. 點 **Create → Upload from your computer**，選剛下載的 ZIP。
 4. 等 ChatGPT 掃描完成，技能清單出現 `taiwan-exam-generator` 就完成了。
@@ -433,7 +445,7 @@ Skill 會自己從本專案的 GitHub Release 下載並驗證 PyMuPDF，通常�
 <details>
 <summary><b>上傳 ZIP 出現「too many files」或「path with invalid characters」</b></summary>
 
-這是早期舊版 ZIP 的問題（檔案數超過 Claude 的 200 個上限，或路徑含不支援的字元）。請重新下載[新版 Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.09.22.25/taiwan-exam-hosted-2026.09.22.25.zip) 再上傳，不需要自己解壓或修改。若新版仍被拒收，請保留錯誤文字並[回報問題](https://github.com/niansia/taiwan-exam/issues)。
+這是早期舊版 ZIP 的問題（檔案數超過 Claude 的 200 個上限，或路徑含不支援的字元）。請重新下載[新版 Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.12.26.1/taiwan-exam-hosted-2026.12.26.1.zip) 再上傳，不需要自己解壓或修改。若新版仍被拒收，請保留錯誤文字並[回報問題](https://github.com/niansia/taiwan-exam/issues)。
 
 </details>
 
@@ -462,7 +474,7 @@ Skill 會自己從本專案的 GitHub Release 下載並驗證 PyMuPDF，通常�
 <details>
 <summary><b>進階：讓專案或 Gem 的對話直接使用 ZIP 裡的工具</b></summary>
 
-如果出卷對話能執行 Python、讀寫檔案，可以額外附上 [Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.09.22.25/taiwan-exam-hosted-2026.09.22.25.zip)，並加上這段：
+如果出卷對話能執行 Python、讀寫檔案，可以額外附上 [Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.12.26.1/taiwan-exam-hosted-2026.12.26.1.zip)，並加上這段：
 
 ```text
 我已附上 Taiwan Exam 網頁工具 ZIP，請解壓到本次工作目錄，依內附 hosted-execution 流程執行。
@@ -474,7 +486,7 @@ Skill 會自己從本專案的 GitHub Release 下載並驗證 PyMuPDF，通常�
 
 ## 更新到新版
 
-**目前版本：Skill ZIP 與知識檔皆為 2026.09.22.25，七科版型 2026.09.22.25。** [看更新紀錄](docs/web-updates.md)
+**目前版本：Skill ZIP 與知識檔皆為 2026.12.26.1，七科版型 2026.09.22.25。** [看更新紀錄](docs/web-updates.md)
 
 GitHub 有新版時，你帳號裡的檔案**不會自動更新**：
 

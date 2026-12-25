@@ -152,7 +152,7 @@ def supplied_font(path, run_dir):
     record = {'path': str(chosen.resolve()), 'source': 'supplied' if face is None else 'supplied-collection-face',
               'sha256': digest(chosen)}
     if face:
-        record.update(face=face, collection=str(path.resolve()))
+        record.update(face=face, collection=str(path.resolve()), collection_sha256=digest(path))
     region = region_of(sfnt_names(chosen.read_bytes()))
     if region in ('jp', 'sc', 'kr'):
         record['regional_form_note'] = (f'{chosen.name} draws {region.upper()} glyph forms; keep going, say so in the '
@@ -185,7 +185,9 @@ def authoring_requirements(subject):
         'shared stimulus, subject_innovation_review',
     ]
     by_subject = {
-        '國綜': ['Q1 pairs two different look-alike characters in four-character phrases; Q2 錯別字 sentences >= 16 characters; '
+        '國綜': ['Follow check_paper_plan.py --skeleton: q32-2 is one 4-point prompt with two criteria. Keep the shared '
+               'number_stem on the first subpart and the unique answer_label of each skeleton.',
+               'Q1 pairs two different look-alike characters in four-character phrases; Q2 錯別字 sentences >= 16 characters; '
                '排序 is 古文; 填詞 quotes an attributed work with two candidates per slot; every 題組 prints 改寫自 作者〈篇名〉 or '
                'the 文言 title; >= 30 attribution tokens; absolute-word options <= 12%; one ①②研判 single-choice item; '
                'stems quote 「…」 exactly as the material prints it; options one per line unless four options <= 16 chars'],
@@ -195,7 +197,8 @@ def authoring_requirements(subject):
                'curriculum codes per item',
                'each discipline spreads over at least three 108 主題 letters (official 4-7 chapters a year) and no chapter '
                'above six items; Q1-36: 12-19 多選 (應選2項 or 應選3項 only) in four nine-item discipline blocks; Q37-56..60: six 題組 of 3-6 '
-               'items, each with a 非選, 3-9 單選, 5-10 多選, 8-9 非選; metadata.natural_choice_form_contract records the '
+               'items, each with a 非選, 3-9 單選, 5-10 多選, 8-9 非選; retain layout_contract_version 5 from the plan. '
+               'metadata.natural_choice_form_contract records the '
                'actual counts (official 111-115 bands, not the 115 mix alone)'],
         '數學A': ['item_spec.scope_codes: 108 codes from templates/current-gsat-math-scope.json on every item (validate_math_context '
                 'fails without them); five options (1)-(5); stems without method hints or disclaimers'],
@@ -217,7 +220,8 @@ def authoring_requirements(subject):
                'printed form (official 111-115 bands): 第壹部分 35-46 單選 of 2 points with (A)-(D), 第貳部分 21-29 numbered items '
                'in 8-11 題組 with 11-19 單選 and 9-11 非選, 64-67 items, no 多選; curriculum codes spread over 臺灣史／中國與東亞／'
                '世界史 (歷A-F／G-J／K-O), 地理技能／系統／視野 (地A／B／C) and at least three 公民 主題 with four 公B items'],
-        '英文': ['ten official headings with A-D labels; passage lengths in the official bands; two recent passages carrying six '
+        '英文': ['Keep cloze options on each member. For fill_in use the objective offline anchor. '
+               'ten official headings with A-D labels; passage lengths in the official bands; two recent passages carrying six '
                'items; composition prompt in Chinese with 提示/第一段/第二段 and a picture; unpatterned answer keys',
                'vocabulary stems 13-24 words; reading 35-46 with 2-4 refer-to/closest-in-meaning items, one global item and at '
                'most four is-true/NOT checks; mixed 47-50 = 4-point fill/short pair + 4-point 多選 + 2-point 簡答; 中譯英 18-28 字 each',
@@ -382,7 +386,7 @@ def cache_inputs(font):
             'helpers': {name: digest(scripts / name) for name in PREFLIGHT_DEPENDENCIES}}
 
 
-def cached_ready(previous, report, run_dir, font, calibration):
+def cached_ready(previous, report, run_dir, requested, calibration):
     """Reuse only intact readiness proofs; never touch a resumed paper's clock."""
     if not previous or previous.get('status') != 'ready-for-authoring' or previous.get('errors'):
         return False
@@ -390,12 +394,33 @@ def cached_ready(previous, report, run_dir, font, calibration):
         if previous.get(key) != report.get(key):
             return False
     try:
-        if previous.get('cache_inputs') != cache_inputs(font):
-            return False
         # Detect a changed preflight record before trusting its artifact table.
         bound = {k: v for k, v in previous.items() if k != 'record_sha256'}
         if previous.get('record_sha256') != hashlib.sha256(
                 json.dumps(bound, ensure_ascii=False, sort_keys=True).encode()).hexdigest():
+            return False
+        # Verify saved faces before doing any font discovery. Re-selecting fonts
+        # here would rewrite local copies and retry two downloads on every resume.
+        body = previous['body_font']
+        font = (run_dir / body['path']).resolve()
+        if not font.is_relative_to(run_dir) and body['source'] != 'supplied':
+            return False
+        if requested:
+            requested = Path(requested).resolve()
+            if body.get('collection'):
+                if str(requested) != body['collection'] or digest(requested) != body['collection_sha256']:
+                    return False
+            elif requested != font and not body.get('supplied_font_ignored'):
+                return False
+        inputs = cache_inputs(font)
+        if previous.get('cache_inputs') != inputs or body['sha256'] != inputs['font']['sha256']:
+            return False
+        kai = previous['kai_font']
+        if 'path' in kai:
+            face = (run_dir / kai['path']).resolve()
+            if not face.is_relative_to(run_dir) or digest(face) != kai['sha256']:
+                return False
+        elif not kai.get('unavailable') or (run_dir / 'fonts' / 'TW-Kai-98_1.ttf').is_file():
             return False
         def intact(record, expected):
             path = run_dir / expected
@@ -518,9 +543,6 @@ def prepare(subject, run_dir, paper_id, font, *, resource_pdf=None, local_root=N
         if require_independent_review and review_mode != 'independent-context':
             raise ValueError('Explicit independent review requirement needs an actual separate reviewer; resolve before authoring')
         calibration = snapshot(subject)
-        font, report['body_font'] = body_font(run_dir, font)
-        report['kai_font'] = kai_font_record(run_dir)
-        report['authoring_requirements'] = authoring_requirements(subject)
         if timing.is_file() and cached_ready(previous_preflight, report, run_dir, font, calibration):
             clock = json.loads(timing.read_text(encoding='utf-8-sig'))
             if clock.get('paper_id') != paper_id:
@@ -533,6 +555,9 @@ def prepare(subject, run_dir, paper_id, font, *, resource_pdf=None, local_root=N
                 {k: v for k, v in resumed.items() if k != 'record_sha256'},
                 ensure_ascii=False, sort_keys=True).encode()).hexdigest()
             return resumed
+        font, report['body_font'] = body_font(run_dir, font)
+        report['kai_font'] = kai_font_record(run_dir)
+        report['authoring_requirements'] = authoring_requirements(subject)
         transition(timing, paper_id, 'reference_preflight')
         calibration_digest = save(run_dir / 'calibration.json', calibration)
         report['calibration'] = {'path': 'calibration.json', 'sha256': calibration_digest}

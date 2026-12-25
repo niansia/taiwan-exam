@@ -28,7 +28,7 @@ from hosted_subject_gates import subject_gate_errors
 from hosted_evidence_refresh import AUTHOR_ONLY_QUESTION_FIELDS, AUTHOR_ONLY_ANSWER_FIELDS
 from prepare_hosted_review import (prepare, item_hashes, annotate_parts, projected, REVIEW_BATCH_IMAGES,
                                    refresh_review_hashes, canonical_sha, crop_keys, pending_note,
-                                   propagate_page_reviews, retain_parts, review_sources, Renderings)
+                                   propagate_page_reviews, retain_parts, review_sources, pending_reviews, Renderings)
 from check_hosted_run import check, ITEM_GATES, PAPER_GATES
 from hosted_evidence_refresh import record_history, evidence_gaps, refresh as refresh_drafts, figure_selfcheck
 from fetch_hosted_template_assets import DEFAULT_MAP
@@ -364,11 +364,12 @@ def build(state_path, question_spec, solution_spec, font, output, *, year,
                 asset_inputs[asset_path.relative_to(root).as_posix()] = asset['sha256']
     # Same-byte cache includes every portable helper: renderer fixes invalidate it.
     scripts = Path(__file__).resolve().parent
+    rendering = render_identity(Path(font), Path(reading_font) if reading_font else None, kai_font)
     identity = {'exam': state['exam'], 'paper_id': state['paper_id'], 'subject': subject,
                 'review_mode': state.get('review_mode'),
                 'require_independent_review': state.get('require_independent_review', False),
                 'specs': {role: record(root, path) for role, path in specs.items()},
-                'font': digest(font), 'reading_font': digest(reading_font) if reading_font else None,
+                'render_identity': rendering,
                 'year': str(year), 'title': title, 'running_name': running_name,
                 'assets': {p.name: digest(p) for p in sorted(assets.glob('*.pdf'))},
                 'body_assets': asset_inputs, 'template_map': digest(DEFAULT_MAP),
@@ -397,12 +398,24 @@ def build(state_path, question_spec, solution_spec, font, output, *, year,
             if (bundle.get('exam_sha256') != state['exam']['sha256'] or
                     bundle.get('file') != record(root, output / (role + '.pdf'))):
                 raise ValueError('Cached review state belongs to different PDF bytes')
-            for name in ('inspection', 'visual_review', 'item_review'):
-                path = inside(root, root / bundle[name]['path'])
-                if read(path).get('pdf_sha256') != bundle['file']['sha256']:
-                    raise ValueError('Cached review belongs to a different PDF: ' + name)
+        # The first build's queue is a snapshot. A partial record-review can
+        # settle both pages and crops without changing the immutable booklets.
+        pending = pending_reviews(candidate)
+        template = pending.pop('pending_template')
+        target = inside(root, review_output / 'observations-template.json')
+        if not target.is_file() or read(target) != template:
+            target = inside(root, review_output / f'observations-pending-{canonical_sha(template)[:16]}.json')
+            if target.exists() and read(target) != template:
+                raise ValueError('Preserve the edited observations under a new name: ' + str(target))
+            if not target.exists():
+                save(target, template)
+        result = {**manifest['result'], **pending, 'observations_template': str(target),
+                  'state': str(candidate), 'continue_from_state': str(candidate),
+                  'index': str(review_output / 'index.html'), 'page_plan': str(output / 'page-plan.json')}
+        if not pending['review_batches'] and not result.get('reflow_before_review'):
+            result['next'] = 'No pending visual entries. Complete any outstanding evidence and run finalize.'
         event(root, 'build', started, cache_hit=True)
-        return {**manifest['result'], 'cache_hit': True}
+        return {**result, 'cache_hit': True}
     if review_output.exists() or candidate.exists():
         raise ValueError('Review output already exists; choose a new build name')
     transition(root / 'generation-timing.json', state['paper_id'], 'render_repair')
@@ -423,8 +436,7 @@ def build(state_path, question_spec, solution_spec, font, output, *, year,
         'scope': 'Measured pagination and risk queue; not a density or visual approval',
         'booklets': {role: {'plan': read(layout)['page_plan'], 'blocks': read(layout)['blocks']}
                      for role, (_, _, layout) in pairs.items()}})
-    result = prepare(state_path, pairs, review_output,
-                     render_identity=render_identity(Path(font), Path(reading_font) if reading_font else None, kai_font))
+    result = prepare(state_path, pairs, review_output, render_identity=rendering)
     transition(root / 'generation-timing.json', state['paper_id'], 'visual_qa')
     reviewed = read(candidate)
     reviewed['timing'] = record(root, root / 'generation-timing.json')
@@ -682,7 +694,7 @@ MARKUP_TAG = re.compile(r'<(/?)(sup|sub|i|em|b|strong|u)>')
 LATEX_SCRIPT = re.compile(r'[A-Za-z0-9)\]]_\{|\^\{|(?<![A-Za-z])[A-Za-z]_[A-Za-z0-9]')
 INVISIBLE_CHARS = re.compile('[⁠﻿​­‌‍]')
 # A leading U+3000 is the customary paragraph indent; one inside a sentence is not.
-FULL_WIDTH_SPACE_INSIDE = re.compile('(?<=[^\s　])　(?=[^\s　])')
+FULL_WIDTH_SPACE_INSIDE = re.compile(r'(?<=[^\s　])　(?=[^\s　])')
 ASSET_TOKEN = re.compile(r'\{\{asset:([^{}]+)\}\}')
 # The body prints 11pt text on a 1.65 line box: a taller inline image overlaps
 # the line above it. Vector art prints at three times its size, so a raster
@@ -706,6 +718,9 @@ def asset_issues(path, asset, *, inline):
     try:
         with pymupdf.open(path) as source:
             box, raster = source[0].rect, not source.is_pdf and path.suffix.lower() != '.svg'
+            # Page.rect is a physical size in points. The sampling check must
+            # use decoded pixels, even when a PNG declares a very high DPI.
+            pixels = pymupdf.Pixmap(str(path)).width if raster else None
     except Exception as exc:  # MuPDF raises its own error types for unreadable artwork
         return [f'cannot be opened as a figure: {exc}']
     if not box.width or not box.height:
@@ -716,8 +731,8 @@ def asset_issues(path, asset, *, inline):
         found.append(f'prints {height:.0f} pt tall and overlaps the line above; use width_pt '
                      f'{INLINE_ASSET_LINE_PT * box.width / box.height:.0f} or less for one line, '
                      'or print it as the item\'s own figure')
-    if raster and box.width < RASTER_PIXELS_PER_PT * width:
-        found.append(f'is {box.width:.0f} px for {width:.0f} printed pt and prints blurred; export it at '
+    if raster and pixels < RASTER_PIXELS_PER_PT * width:
+        found.append(f'is {pixels} px for {width:.0f} printed pt and prints blurred; export it at '
                      'three times the printed width, or save the figure as SVG or a one-page PDF')
     return found
 
@@ -1000,6 +1015,35 @@ def attach_assets(block, record_, where, body_width, hint, *, figure_key, positi
         block['assets'] = assets
 
 
+def cloze_paragraphs(segment, members, where):
+    """Project Q11–20 choices from the items; verify any legacy inline rows."""
+    rows = {}
+    for item in members:
+        n = item.get('number')
+        if n not in range(11, 21) or not item.get('suppress_question_display') or f'[[{n}]]' not in segment:
+            continue
+        options = item.get('options') or []
+        if [option_label(o['label']) for o in options] != ['(A)', '(B)', '(C)', '(D)']:
+            raise ValueError(f'{where}: cloze {n} requires four choices (A) through (D)')
+        rows[n] = f'{n}. ' + ' '.join(f'{option_label(o["label"])} {o["text"]}' for o in options)
+    if not rows:
+        return paragraphs_of(segment)
+    # A single line break before a numbered row also counts. A half-written
+    # group must never silently suppress the remaining rows or print stale ones.
+    segment = re.sub(r'\r?\n[ \t]*(?=1[1-9]\.\s*\(A\)|20\.\s*\(A\))', '\n\n', segment)
+    passage, seen = [], set()
+    for paragraph in paragraphs_of(segment):
+        match = re.match(r'\s*(1[1-9]|20)\.\s*\(A\)', paragraph)
+        if not match:
+            passage.append(paragraph)
+            continue
+        n = int(match[1])
+        if n in seen or n not in rows or ' '.join(paragraph.split()).replace('.(', '. (', 1) != ' '.join(rows[n].split()):
+            raise ValueError(f'{where}: cloze {n} option row is duplicated or differs from item options')
+        seen.add(n)
+    return passage + list(rows.values())
+
+
 def english_segment(owner, segment, members, where, layout):
     """A passage with gaps, its option bank, and cloze rows as aligned choices."""
     by_number = {m.get('number'): m for m in members}
@@ -1011,7 +1055,7 @@ def english_segment(owner, segment, members, where, layout):
                            **({'indent': True} if layout == 'prose' else {})})
             paragraphs.clear()
 
-    for index, text_ in enumerate(paragraphs_of(segment)):
+    for index, text_ in enumerate(cloze_paragraphs(segment, members, where)):
         row = re.match(r'\s*(\d{1,2})\.\s*(\(A\).*)', text_, re.S)
         member = by_number.get(int(row.group(1))) if row else None
         options = (member or {}).get('options') or []
@@ -1214,6 +1258,10 @@ def project_specs(exam, hints, body_width):
             split = (q.get('allow_page_split') or (kind == 'constructed' and len(paragraphs_of(prompt)) > 1 and
                                                    plain_length(block['text']) >= SPLIT_MIN_CHARACTERS))
         siblings = writing_siblings.get(str(q.get('number')), [])
+        if siblings and str(q['number']) == '2' and siblings[0] == q['id'] and not q.get('group_stimulus'):
+            # The second writing task has its own reading page. Keep paragraph
+            # splitting available for an unusually long second task.
+            block['break_before'] = True
         keep_tail = 0
         if len(siblings) > 1:
             # The reading material before 「請分項回答下列問題：」 may continue on the next page;
@@ -1705,6 +1753,8 @@ def record_review(observations, *, state=None, proof=None):
                     raise ValueError(f'{role}: unknown crop {key}; multi-part items use id#n: ' + ', '.join(keyed))
                 intact(part)
                 apply_review(part, note, f'{role} item {key}')
+                # An explicit crop finding supersedes the default page review.
+                part.pop('review_via', None)
             save(targets[role]['items'], report)
     if state:
         refresh_review_hashes(state_path)
@@ -1725,7 +1775,7 @@ def record_review(observations, *, state=None, proof=None):
     return {'status': 'observations-recorded', 'remaining': summary, 'reviews_approved_by_tool': False}
 
 
-def finalize(state_path, output):
+def finalize(state_path, output, *, practice=False):
     started = time.time()
     state_path = Path(state_path).resolve()
     root = state_path.parent
@@ -1764,6 +1814,13 @@ def finalize(state_path, output):
     result = check(state_path)
     if result.get('status') == 'evidence-complete':
         result['delivery'] = deliver(root, state)
+        if practice:
+            try:
+                from hosted_practice import export_practice
+                result['practice'] = export_practice(root, state, result['delivery'])
+            except (OSError, ValueError, KeyError, RuntimeError, ImportError, TypeError) as exc:
+                # An optional companion must neither suppress nor replace the two checked PDFs.
+                result['practice'] = {'status': 'pending', 'errors': [str(exc)]}
     save(output, result)
     event(root, 'finalize', started, status=result['status'])
     return result
@@ -1817,7 +1874,7 @@ def delivery_filename(metadata, paper_id, role):
 
 def deliver(root, state):
     """Copies of the checked booklets to hand over: same pixels and text, no unused font data."""
-    folder = root / 'delivery'
+    folder = inside(root, root / 'delivery')
     folder.mkdir(exist_ok=True)
     exam_path = inside(root, root / state['exam']['path'])
     metadata = read(exam_path)['metadata']
@@ -1828,6 +1885,8 @@ def deliver(root, state):
             raise ValueError('Checked booklet changed before delivery: ' + bundle['file']['path'])
         compact, report = compact_fonts(source.read_bytes())
         target = folder / delivery_filename(metadata, state['paper_id'], role)
+        if target.is_symlink():
+            raise ValueError('Delivery target must not be a symlink')
         target.write_bytes(compact)
         copies[role] = {'path': str(target), 'bytes': len(compact), 'sha256': hashlib.sha256(compact).hexdigest(),
                         'checked_pdf': bundle['file'], 'font_compaction': report}
@@ -1890,6 +1949,8 @@ def main():
     finish = commands.add_parser('finalize')
     finish.add_argument('--state', type=Path, required=True)
     finish.add_argument('--output', type=Path, required=True)
+    finish.add_argument('--practice', action='store_true',
+                        help='Also export a private offline study HTML containing both booklets and answers')
     refresh_parser = commands.add_parser('refresh-evidence',
                                          help='After a content change: draft stale gate reports with unchanged rows retained')
     refresh_parser.add_argument('--state', type=Path, required=True)
@@ -1913,7 +1974,7 @@ def main():
         print(json.dumps({'status': 'pending', 'errors': [str(exc)]}, ensure_ascii=False))
         return 2
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 2 if result.get('status') == 'pending' else 0
+    return 2 if 'pending' in (result.get('status'), result.get('practice', {}).get('status')) else 0
 
 
 if __name__ == '__main__':

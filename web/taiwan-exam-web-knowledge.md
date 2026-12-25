@@ -3,7 +3,7 @@ name: taiwan-exam-generator
 description: Create original Taiwan GSAT and CAP exams with separate question and solution PDFs, verified fixed templates, answer checks, difficulty review, and visual QA. Use for Taiwan exam generation.
 ---
 
-# Taiwan Exam Web Knowledge v2026.09.22.25
+# Taiwan Exam Web Knowledge v2026.12.26.1
 
 This is the Project Knowledge / ordinary-file compatibility bundle. For a new
 native Skill installation, use the multi-file hosted Skill ZIP with its short
@@ -85,10 +85,10 @@ attachments; extract only the selected subject's components.
 [
   {
     "path": "SKILL.md",
-    "bytes": 90210,
-    "sha256": "6e613be15c13a78b21f466f4f9ba733b03bfff76668b4edc1fec5b85b93e9f91",
-    "embedded_bytes": 90210,
-    "embedded_sha256": "6e613be15c13a78b21f466f4f9ba733b03bfff76668b4edc1fec5b85b93e9f91"
+    "bytes": 90559,
+    "sha256": "bd1a9d077625899f4671046a956cb4275d08e51fa0f181a3418d19ecf2ab5a6a",
+    "embedded_bytes": 90559,
+    "embedded_sha256": "bd1a9d077625899f4671046a956cb4275d08e51fa0f181a3418d19ecf2ab5a6a"
   },
   {
     "path": "core/taxonomy.json",
@@ -673,10 +673,10 @@ attachments; extract only the selected subject's components.
   },
   {
     "path": "references/hosted-execution.md",
-    "bytes": 49405,
-    "sha256": "97f4573885a6e910e6b76ee75160587c9df093594048b2f655f638ae2fc1f9ee",
-    "embedded_bytes": 49405,
-    "embedded_sha256": "97f4573885a6e910e6b76ee75160587c9df093594048b2f655f638ae2fc1f9ee"
+    "bytes": 52079,
+    "sha256": "0ce5e398c6de346af08c7fe94d026de281f0e06e1567f2f6b55420b17e7c7729",
+    "embedded_bytes": 52079,
+    "embedded_sha256": "0ce5e398c6de346af08c7fe94d026de281f0e06e1567f2f6b55420b17e7c7729"
   },
   {
     "path": "references/hosted-pdf-production.md",
@@ -875,6 +875,13 @@ attachments; extract only the selected subject's components.
     "embedded_sha256": "00cd4f883c5c521aa21ddc066ff7e8d285677311d6527e8f1a81b9b307459f1f"
   },
   {
+    "path": "scripts/analyze_current_chinese_natural_form.py",
+    "bytes": 13788,
+    "sha256": "f34ca8521bb3719adb089cd68a3f577bc4fd32f203f3a76c28c3fd47a0553c96",
+    "embedded_bytes": 13788,
+    "embedded_sha256": "f34ca8521bb3719adb089cd68a3f577bc4fd32f203f3a76c28c3fd47a0553c96"
+  },
+  {
     "path": "scripts/analyze_current_form_literacy.py",
     "bytes": 12921,
     "sha256": "40bbc05a6ab4b509f3d6468f7cc5c1825fd8cb27f064c5ef5ebfbce35bdd3210",
@@ -883,17 +890,17 @@ attachments; extract only the selected subject's components.
   },
   {
     "path": "scripts/answer_key_patterns.py",
-    "bytes": 6333,
-    "sha256": "f66054e00e0076ee18b45186f3335e92a9ae095ee6377f6a686c62cd4a76b676",
-    "embedded_bytes": 6333,
-    "embedded_sha256": "f66054e00e0076ee18b45186f3335e92a9ae095ee6377f6a686c62cd4a76b676"
+    "bytes": 11092,
+    "sha256": "1976f77064b9a6ac044e35d5de33cde5a6cee82e63387063d11bbed064c7ee8e",
+    "embedded_bytes": 11092,
+    "embedded_sha256": "1976f77064b9a6ac044e35d5de33cde5a6cee82e63387063d11bbed064c7ee8e"
   },
   {
     "path": "scripts/append_items.py",
-    "bytes": 24603,
-    "sha256": "e0fe73c52d209394af4f70244cfdcf50319965a82c8ad6ca95e5538dd1deaa7d",
-    "embedded_bytes": 24603,
-    "embedded_sha256": "e0fe73c52d209394af4f70244cfdcf50319965a82c8ad6ca95e5538dd1deaa7d"
+    "bytes": 25290,
+    "sha256": "dbb6dbee314642943c9de5ae06cf2b9bdc17c1ea59491ff5a59726a5940afa64",
+    "embedded_bytes": 25290,
+    "embedded_sha256": "dbb6dbee314642943c9de5ae06cf2b9bdc17c1ea59491ff5a59726a5940afa64"
   },
   {
     "path": "scripts/audit_item_originality.py",
@@ -918,10 +925,10 @@ attachments; extract only the selected subject's components.
   },
   {
     "path": "scripts/check_paper_plan.py",
-    "bytes": 13697,
-    "sha256": "9d7a2d736ccad061cabcc7f7bbb8b4790af5c04e69998d654694e59f9df1f500",
-    "embedded_bytes": 13697,
-    "embedded_sha256": "9d7a2d736ccad061cabcc7f7bbb8b4790af5c04e69998d654694e59f9df1f500"
+    "bytes": 18580,
+    "sha256": "9d2efb25ba2e496f8b2e503c1fcb1d0cf35ed7a1da35cab62db2a817ea1b7453",
+    "embedded_bytes": 18580,
+    "embedded_sha256": "9d2efb25ba2e496f8b2e503c1fcb1d0cf35ed7a1da35cab62db2a817ea1b7453"
   },
   {
     "path": "scripts/compose_hosted_pdf.py",
@@ -932,10 +939,10 @@ attachments; extract only the selected subject's components.
   },
   {
     "path": "scripts/emit_item_skeleton.py",
-    "bytes": 9693,
-    "sha256": "46d9ee8c5b1e9f39740e4473a9b7b75e096252f4e776e759c26058910e701615",
-    "embedded_bytes": 9693,
-    "embedded_sha256": "46d9ee8c5b1e9f39740e4473a9b7b75e096252f4e776e759c26058910e701615"
+    "bytes": 11442,
+    "sha256": "748b7cfb028d65962994e2f41d6b1f153e2bb57c38db15c6b9627d40390f6652",
+    "embedded_bytes": 11442,
+    "embedded_sha256": "748b7cfb028d65962994e2f41d6b1f153e2bb57c38db15c6b9627d40390f6652"
   },
   {
     "path": "scripts/ensure_pymupdf.py",
@@ -960,17 +967,17 @@ attachments; extract only the selected subject's components.
   },
   {
     "path": "scripts/hosted_body_templates.py",
-    "bytes": 75497,
-    "sha256": "f0250905edad26f1e3528869efa729213c4b1bd7bdceac945bff4e50d36bbe51",
-    "embedded_bytes": 75497,
-    "embedded_sha256": "f0250905edad26f1e3528869efa729213c4b1bd7bdceac945bff4e50d36bbe51"
+    "bytes": 77921,
+    "sha256": "7161e4e122f3ff3a6b4f0ef3988265c0d729af3b4b154015216c566ce99d8ac9",
+    "embedded_bytes": 77921,
+    "embedded_sha256": "7161e4e122f3ff3a6b4f0ef3988265c0d729af3b4b154015216c566ce99d8ac9"
   },
   {
     "path": "scripts/hosted_bundles.py",
-    "bytes": 5492,
-    "sha256": "462c160ff3fc6e5d425e31c301c5ffc1cfa6510cda1b71a8c3ce875676652bd3",
-    "embedded_bytes": 5492,
-    "embedded_sha256": "462c160ff3fc6e5d425e31c301c5ffc1cfa6510cda1b71a8c3ce875676652bd3"
+    "bytes": 5530,
+    "sha256": "9901b547554ee39ea70e597196c74a5c23c457b0cf8f69109d6ac54082430c61",
+    "embedded_bytes": 5530,
+    "embedded_sha256": "9901b547554ee39ea70e597196c74a5c23c457b0cf8f69109d6ac54082430c61"
   },
   {
     "path": "scripts/hosted_calibration.py",
@@ -988,10 +995,10 @@ attachments; extract only the selected subject's components.
   },
   {
     "path": "scripts/hosted_evidence_refresh.py",
-    "bytes": 25445,
-    "sha256": "dac37f1023f576a649d90dba2992eb2c56c245c64d4e3c7d3dea72ae98b54f57",
-    "embedded_bytes": 25445,
-    "embedded_sha256": "dac37f1023f576a649d90dba2992eb2c56c245c64d4e3c7d3dea72ae98b54f57"
+    "bytes": 26634,
+    "sha256": "93010c2e76985d405f6a8930e2ab6e40b12b256a8a9ba3a49d9cd6be392e3c08",
+    "embedded_bytes": 26634,
+    "embedded_sha256": "93010c2e76985d405f6a8930e2ab6e40b12b256a8a9ba3a49d9cd6be392e3c08"
   },
   {
     "path": "scripts/hosted_item_layout.py",
@@ -1009,10 +1016,17 @@ attachments; extract only the selected subject's components.
   },
   {
     "path": "scripts/hosted_math_typeset.py",
-    "bytes": 14731,
-    "sha256": "f5d624a9c699b7d07679b9bf61bebd9db38af1b2978c2b4e6af871a686c55dfc",
-    "embedded_bytes": 14731,
-    "embedded_sha256": "f5d624a9c699b7d07679b9bf61bebd9db38af1b2978c2b4e6af871a686c55dfc"
+    "bytes": 15497,
+    "sha256": "fa55be313e4d9d160673b0977db8c0ffdae34510c49aee9059f4bf1191f8573b",
+    "embedded_bytes": 15497,
+    "embedded_sha256": "fa55be313e4d9d160673b0977db8c0ffdae34510c49aee9059f4bf1191f8573b"
+  },
+  {
+    "path": "scripts/hosted_practice.py",
+    "bytes": 5932,
+    "sha256": "c74a22d827efebc42d4fb509b1b40a6c88edad09e145014b40a5f847d8f4a1a1",
+    "embedded_bytes": 5932,
+    "embedded_sha256": "c74a22d827efebc42d4fb509b1b40a6c88edad09e145014b40a5f847d8f4a1a1"
   },
   {
     "path": "scripts/hosted_run_timing.py",
@@ -1022,11 +1036,18 @@ attachments; extract only the selected subject's components.
     "embedded_sha256": "908126857eefb193a02c0d0b0e52e9d05468d0c0aa75b5bfb669015deffb6089"
   },
   {
+    "path": "scripts/hosted_status.py",
+    "bytes": 20738,
+    "sha256": "e0b87cba7442fff14414a0a188103324eeefa87fc657e4b8a9b797547f0de77a",
+    "embedded_bytes": 20738,
+    "embedded_sha256": "e0b87cba7442fff14414a0a188103324eeefa87fc657e4b8a9b797547f0de77a"
+  },
+  {
     "path": "scripts/hosted_subject_gates.py",
-    "bytes": 11880,
-    "sha256": "7d0858da79edec72074332f51f41211f82f084128c446afbfa03e06eeb30eb6a",
-    "embedded_bytes": 11668,
-    "embedded_sha256": "e718282c4bbec7ab0b1fa224999536be13434902d11844b90037b0f64a468156"
+    "bytes": 13380,
+    "sha256": "b49c8797d7fc263581cd0d5581d0b04c78a647a5e5d77a91ce1e0d986d997d39",
+    "embedded_bytes": 13144,
+    "embedded_sha256": "31a00679097cab73e20ffe6aa3a722a743e7a774e88f599db93eeadfcb76ebc0"
   },
   {
     "path": "scripts/inspect_hosted_pdf.py",
@@ -1037,10 +1058,10 @@ attachments; extract only the selected subject's components.
   },
   {
     "path": "scripts/normalize_figure_asset.py",
-    "bytes": 4324,
-    "sha256": "0eaf8fee55e778120e20b7d9f4b71e66747dd08083b61d72f8fd1c5b0a354194",
-    "embedded_bytes": 4324,
-    "embedded_sha256": "0eaf8fee55e778120e20b7d9f4b71e66747dd08083b61d72f8fd1c5b0a354194"
+    "bytes": 4621,
+    "sha256": "5ee1f2c2619e52ec488ef989a5bad5df33e7ab5471b998a7127026d02456c665",
+    "embedded_bytes": 4621,
+    "embedded_sha256": "5ee1f2c2619e52ec488ef989a5bad5df33e7ab5471b998a7127026d02456c665"
   },
   {
     "path": "scripts/pdf_provenance.py",
@@ -1058,17 +1079,17 @@ attachments; extract only the selected subject's components.
   },
   {
     "path": "scripts/prepare_hosted_review.py",
-    "bytes": 29225,
-    "sha256": "1108822023217e3ace6a92c616da847fbb260c0a1d4fa0b2c6015019d3663af1",
-    "embedded_bytes": 29225,
-    "embedded_sha256": "1108822023217e3ace6a92c616da847fbb260c0a1d4fa0b2c6015019d3663af1"
+    "bytes": 32693,
+    "sha256": "323b2246f765585be28a6354393c216d1254fdfd2e8f96e341b950db45310b41",
+    "embedded_bytes": 32693,
+    "embedded_sha256": "323b2246f765585be28a6354393c216d1254fdfd2e8f96e341b950db45310b41"
   },
   {
     "path": "scripts/prepare_hosted_run.py",
-    "bytes": 39433,
-    "sha256": "c0df4928cda5bebb078c18c0040834d98f5afbe583a868510eb34229e7089488",
-    "embedded_bytes": 39433,
-    "embedded_sha256": "c0df4928cda5bebb078c18c0040834d98f5afbe583a868510eb34229e7089488"
+    "bytes": 40978,
+    "sha256": "71f8e1b3c7b11ff1b74fa4cda92b894c587b75316bac2a84a3815b2723792fd3",
+    "embedded_bytes": 40978,
+    "embedded_sha256": "71f8e1b3c7b11ff1b74fa4cda92b894c587b75316bac2a84a3815b2723792fd3"
   },
   {
     "path": "scripts/read_web_knowledge.py",
@@ -1079,10 +1100,10 @@ attachments; extract only the selected subject's components.
   },
   {
     "path": "scripts/run_hosted_workflow.py",
-    "bytes": 111091,
-    "sha256": "dea25c39a6eb827f401341c48026f67ac93c13e02fcf12686c8fd694c3066317",
-    "embedded_bytes": 111091,
-    "embedded_sha256": "dea25c39a6eb827f401341c48026f67ac93c13e02fcf12686c8fd694c3066317"
+    "bytes": 114903,
+    "sha256": "e29d2cc9d6727da0e2ad4449692f890cc18a2b74c98a294ee40eaa2fe3991f6c",
+    "embedded_bytes": 114903,
+    "embedded_sha256": "e29d2cc9d6727da0e2ad4449692f890cc18a2b74c98a294ee40eaa2fe3991f6c"
   },
   {
     "path": "scripts/safe_rendering.py",
@@ -1100,10 +1121,10 @@ attachments; extract only the selected subject's components.
   },
   {
     "path": "scripts/validate_chinese_natural_scope.py",
-    "bytes": 33063,
-    "sha256": "fdd9bbef28500e925d4dbbc1646262d157c58399311f80c7ca019f0640155b89",
-    "embedded_bytes": 33063,
-    "embedded_sha256": "fdd9bbef28500e925d4dbbc1646262d157c58399311f80c7ca019f0640155b89"
+    "bytes": 34612,
+    "sha256": "96dc9af9dbb5f0d16b43e0903eb3ec23078ba7a940d7232829a1e45c9a036964",
+    "embedded_bytes": 34612,
+    "embedded_sha256": "96dc9af9dbb5f0d16b43e0903eb3ec23078ba7a940d7232829a1e45c9a036964"
   },
   {
     "path": "scripts/validate_current_context.py",
@@ -1128,10 +1149,10 @@ attachments; extract only the selected subject's components.
   },
   {
     "path": "scripts/validate_english_layout_contract.py",
-    "bytes": 28232,
-    "sha256": "df0b537a3663459848f581ea25cb79b729bace3d3042a8731efdcd577bea84f6",
-    "embedded_bytes": 27816,
-    "embedded_sha256": "26dd0a66277aa9deb5d09e5208c614dfb29a4ef37b0ee53abd453057f874e785"
+    "bytes": 28642,
+    "sha256": "47637364e04116978bed12afc54b52618defb548ddffefa76fd5ca52556d6438",
+    "embedded_bytes": 28215,
+    "embedded_sha256": "e1a639e5a660b7115db8a0b910a3f008405f9841decef3ab30711d5fe9dbe6a8"
   },
   {
     "path": "scripts/validate_english_vocabulary_scope.py",
@@ -1184,10 +1205,10 @@ attachments; extract only the selected subject's components.
   },
   {
     "path": "scripts/validate_math_layout_contract.py",
-    "bytes": 23617,
-    "sha256": "25c73a7b6c68666433740edd6240360b0f5b9025e140d56f96a4761ba6afe068",
-    "embedded_bytes": 23266,
-    "embedded_sha256": "5fabc7560b2150b04da6657707c8db14e296ec152cee481fe4c3b8619b13ccca"
+    "bytes": 23765,
+    "sha256": "9eda3c9343d33addf66d816ec242341ae73a270bd5d403ecc386821167aa2fc5",
+    "embedded_bytes": 23412,
+    "embedded_sha256": "f151c401a0e171ca1ea24220139f012103263b4cff8414f3b548eef1ad649547"
   },
   {
     "path": "scripts/validate_natural_layout_contract.py",
@@ -1421,6 +1442,13 @@ attachments; extract only the selected subject's components.
     "embedded_sha256": "d8863fc005514d03bd6eb1e679e79c1621e64f802d538c333e6c4281417d1fab"
   },
   {
+    "path": "templates/practice.html",
+    "bytes": 34647,
+    "sha256": "c883ca0f3991b153b3f2aec07667b4268ae37ffbf0460b32ead7dd12cb90f86f",
+    "embedded_bytes": 34647,
+    "embedded_sha256": "c883ca0f3991b153b3f2aec07667b4268ae37ffbf0460b32ead7dd12cb90f86f"
+  },
+  {
     "path": "templates/question-metadata.csv",
     "bytes": 494,
     "sha256": "06c74e020f6cebece0bd90dbaee3362c1b5611de89443518f62c2c600fe9aaaa",
@@ -1458,6 +1486,12 @@ the hosted route retains all applicable subject and quality requirements.
 Do not print this entire multi-subject manual, executable sources or full data
 maps merely to begin one hosted paper. Use the original template attachments,
 the maintained body renderer and the single hosted render/review pipeline.
+
+On resumption run `python scripts/hosted_status.py --run-dir run` and use its
+next action to verify and continue the saved work. For explicitly requested
+offline self-study, add `--practice` to hosted finalize after real review.
+The optional HTML embeds answers and must stay separate from the student
+booklet. Always provide the two checked PDFs.
 
 Use the repository as the source of truth. The model writes new questions; the Exam Pack, metadata, learned blueprint, and validators decide what is in scope and how the paper is composed.
 
@@ -60411,6 +60445,14 @@ rereading references already read in this conversation: open a phase's reading
 only the first time you enter it. If files have expired,
 recover the actual saved artifacts or report the missing files precisely.
 
+To resume a saved run, use `python scripts/hosted_status.py --run-dir run`.
+If several review states match, pass `--state` with the last state returned by
+`build`. Read `step`, `progress` and `next_action`. Resume a paused clock first.
+The command reads the saved plan, exam, evidence, proof and review files. It
+does not change the clock, write observations or authorize delivery. Resolve
+any inconsistent files before acting. A saved final report still needs a
+current check before handoff. Do not infer a pass from an empty review queue.
+
 Every PDF helper needs PyMuPDF. If the runtime lacks it, or a helper fails with
 `ModuleNotFoundError: pymupdf`, run `python scripts/ensure_pymupdf.py` (the
 preflight runs the same step itself). It first uses any wheel already on disk,
@@ -60495,6 +60537,13 @@ design, curriculum codes and the answer stay per item. A stem that quotes 「…
 from 甲／乙／丙／上文 must quote the material as printed; the saver rejects a
 quotation the material does not contain.
 
+Verify choice keys against the options as printed. Prefer one label for
+single-choice and an array of labels for multiple-choice. Bracketed labels
+and compact combinations such as `(2)(4)` and `AC` are recognized. Repair
+duplicate options, repeated or unknown labels and selection counts that
+disagree with the key before the next batch. The same parser serves the
+final gate and self-study. A valid label still requires a real second solve.
+
 Read `reading/authoring.md` before creating content. Use the selected paper
 profile's actual scored slots, response forms, printed directions, score and
 duration. The generated paper uses `schemas/exam.schema.json`: questions contain
@@ -60530,6 +60579,16 @@ applicable, four-band points/counts, answer counts, visual floors and total time
 These are planning checks, never a reason to distort the eventual correct key.
 The plan is separate from student content and review evidence. Scored subparts
 have separate slot IDs even when their printed question number is shared.
+Use the authoring slots returned by the skeleton. 國綜 32（2） has one
+four-point response with two rubric components. Keep ①② in that prompt and
+the two criteria in its solution. Set the shared `number_stem` on （1）.
+Keep `subpart_label` （2） and the distinct solution `answer_label` 32（2）.
+In 自然 retain the generated layout version 5 and update the choice counts
+if the planned mix changes. Count numbered questions in the mixed section.
+Plan at least 16 visuals needed for the answers, including a real photograph.
+For 國綜 and 自然, record the three `subject_innovation_review` findings
+after reviewing the whole paper. Each passing finding starts with `pass:`
+followed by a concrete observation of at least eight characters.
 
 Use `emit_item_skeleton.py --subject SUBJECT --number N` for the exact slot and
 Math A/B profile targets/minimum decisions. Its null/pending fields need actual
@@ -60622,7 +60681,9 @@ by `answer_format`; `visual_asset` printed once per shared file, `visual_layout:
 side-right`, `inline_assets`; one `第 X 至 Y 題為題組` label per group of different
 numbers; `group_stimulus` and `group_stimulus_page_splits`; English `[[n]]` gaps,
 `*italic*`, `stimulus_layout`, a lettered option bank printed once and cloze
-option rows aligned after their passage; Natural Science `（應選n項）` generated
+option rows aligned after their passage (keep options on each cloze item,
+never repeat them inside the passage). Use the objective offline anchor
+for English `fill_in` items. Natural Science `（應選n項）` generated
 from `required_selection_count` (never typed in the prompt); Social Studies
 `response_format_table`; `continuation_pages`; answer reasoning/explanations.
 An item with `suppress_question_display` is `covers`ed by the block that prints
@@ -61023,6 +61084,19 @@ of the checked booklets without unused font data, kept only when every page
 renders the same pixels and text (typically about 1 MB instead of 20–40 MB). Disclose
 the actual review mode. `evidence-complete` means recorded evidence is complete
 and current, not official certification or empirical psychometric validation.
+
+### Optional personal practice
+
+Only if requested, append `--practice` to the same finalize command. After
+both booklets pass, it also writes `{考試}_{科目}_{paper_id}_自習.html` for
+offline study. Provide `practice.path` only when `practice.status` is `ready`.
+The file embeds the answer key and full page images from both checked PDFs.
+Disclose this before sharing it. Keep it separate from the student booklet
+and never offer it in lieu of either PDF. It counts exact choice matches,
+leaves other responses for self-review and does not estimate a formal score.
+If this optional export fails, preserve the checked PDFs and report the
+practice error. The blank `templates/practice.html` also works independently
+beside an existing paper, with manually entered keys and no embedded material.
 
 ## Time and continuation
 
@@ -67729,6 +67803,285 @@ Any later paper request:
 }
 </canonical-source>
 
+<canonical-source path="scripts/analyze_current_chinese_natural_form.py">
+#!/usr/bin/env python3
+"""Measure current GSAT 國綜/自然 page geometry and item-surface patterns.
+
+The report contains aggregate measurements only.  It never exports question
+wording, option wording, numeric tuples, or source-question identifiers, so it
+is safe to use as an authoring reference after the analysis pass is locked.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import statistics
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+import pymupdf
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ROC_YEARS = tuple(range(111, 116))
+ITEM_RE = re.compile(r"(?m)^\s*(\d{1,2})\s*[\.、]\s+")
+OPTION_RE = re.compile(r"\([A-E]\)")
+SOURCE_CUE_RE = re.compile(r"改寫自|節錄自|資料來源|引自|出自|據.+?(?:報告|資料|研究|網站)")
+PROMPT_CUES = {
+    "依據／根據": re.compile(r"依據|根據|依圖|依表|由圖|由表"),
+    "最適當": re.compile(r"最適當|最合理|最可能"),
+    "可推知": re.compile(r"可推知|推論|研判"),
+    "證據評估": re.compile(r"支持|證據|限制|無法|不足"),
+    "實驗設計": re.compile(r"實驗|控制變因|對照|重複|操作變因|應變變因"),
+    "計算／估算": re.compile(r"計算|估計|估算|最接近|約為"),
+    "跨文本": re.compile(r"甲、乙|甲乙|二文|兩文|共同|比較"),
+}
+
+
+def quantiles(values: list[float]) -> dict[str, float | None]:
+    if not values:
+        return {"min": None, "p10": None, "p25": None, "median": None, "p75": None, "p90": None, "max": None}
+    values = sorted(values)
+
+    def q(p: float) -> float:
+        pos = (len(values) - 1) * p
+        lo, hi = math.floor(pos), math.ceil(pos)
+        if lo == hi:
+            return values[lo]
+        return values[lo] + (values[hi] - values[lo]) * (pos - lo)
+
+    return {
+        "min": round(values[0], 3),
+        "p10": round(q(0.10), 3),
+        "p25": round(q(0.25), 3),
+        "median": round(q(0.50), 3),
+        "p75": round(q(0.75), 3),
+        "p90": round(q(0.90), 3),
+        "max": round(values[-1], 3),
+    }
+
+
+def official_question_files(subject: str) -> list[tuple[int, Path, str]]:
+    metadata = ROOT / "exam_packs" / "學測" / "subjects" / subject / "metadata" / "papers.jsonl"
+    rows = [json.loads(line) for line in metadata.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+    selected: list[tuple[int, Path, str]] = []
+    for row in rows:
+        if row.get("source_kind") != "official_past_exam":
+            continue
+        gregorian = int(row.get("year") or 0)
+        roc = gregorian - 1911
+        if roc not in ROC_YEARS:
+            continue
+        question_files = [x for x in row.get("source_files") or [] if x.get("role") == "question"]
+        if not question_files:
+            continue
+        # 國文 metadata also contains 國寫.  國綜 is the 12-page question file.
+        if subject == "國文" and max(int(x.get("page_count") or 0) for x in question_files) < 10:
+            continue
+        entry = max(question_files, key=lambda x: int(x.get("page_count") or 0))
+        selected.append((roc, ROOT / entry["relative_path"], row["paper_id"]))
+    return sorted(selected)
+
+
+def page_metrics(page: pymupdf.Page, page_number: int) -> dict[str, Any]:
+    text = page.get_text("text") or ""
+    compact = re.sub(r"\s+", "", text)
+    height = float(page.rect.height)
+    content_top = 65.0
+    # Keep running footers/page numbers out of the density measurement.  The
+    # earlier 52 pt cut still admitted the footer rule in Chromium output and
+    # falsely made a nearly empty page look 100% full.
+    content_bottom = height - 78.0
+    blocks = []
+    for block in page.get_text("blocks"):
+        x0, y0, x1, y1, block_text = block[:5]
+        block_compact = re.sub(r"\s+", "", str(block_text))
+        if y1 <= content_top or y0 >= content_bottom:
+            continue
+        if not block_compact:
+            continue
+        # Fixed running furniture is short, small and repeated at the page
+        # edges.  It is not question content and must never satisfy density.
+        if y0 > height - 115.0 and len(block_compact) < 70:
+            continue
+        blocks.append((max(content_top, y0), min(content_bottom, y1)))
+    # Purposeful response lines and figures occupy the printable frame even
+    # when they carry no PDF text.  Count their geometry, while retaining the
+    # same header/footer clipping window so a repeated page rule cannot make a
+    # blank page appear full.
+    drawings = page.get_drawings()
+    for drawing in drawings:
+        rect = drawing.get("rect")
+        if rect is None or rect.y1 <= content_top or rect.y0 >= content_bottom:
+            continue
+        fill = drawing.get("fill")
+        stroke = drawing.get("color")
+        # Chromium paints white page/background rectangles into the PDF.  They
+        # are not visible content and must never satisfy the density gate.
+        if stroke is None and isinstance(fill, tuple) and fill and min(fill) >= 0.98:
+            continue
+        blocks.append((max(content_top, float(rect.y0)), min(content_bottom, float(rect.y1))))
+    images = page.get_images(full=True)
+    for image in images:
+        try:
+            rects = page.get_image_rects(image[0])
+        except Exception:
+            rects = []
+        for rect in rects:
+            if rect.y1 <= content_top or rect.y0 >= content_bottom:
+                continue
+            blocks.append((max(content_top, float(rect.y0)), min(content_bottom, float(rect.y1))))
+    used_bottom = max((b[1] for b in blocks), default=content_top)
+    used_top = min((b[0] for b in blocks), default=content_top)
+    used_ratio = max(0.0, min(1.0, (used_bottom - content_top) / (content_bottom - content_top)))
+    occupied_span_ratio = max(0.0, min(1.0, (used_bottom - used_top) / (content_bottom - content_top)))
+    item_numbers = [int(x) for x in ITEM_RE.findall(text)]
+    item_starts = list(ITEM_RE.finditer(text))
+    item_lengths: list[int] = []
+    for index, match in enumerate(item_starts):
+        end = item_starts[index + 1].start() if index + 1 < len(item_starts) else len(text)
+        item_lengths.append(len(re.sub(r"\s+", "", text[match.start():end])))
+    return {
+        "page": page_number,
+        "compact_chars": len(compact),
+        "item_start_count": len(item_numbers),
+        "item_lengths": item_lengths,
+        "option_marker_count": len(OPTION_RE.findall(text)),
+        "source_cue_count": len(SOURCE_CUE_RE.findall(text)),
+        "used_bottom_ratio": round(used_ratio, 3),
+        "occupied_span_ratio": round(occupied_span_ratio, 3),
+        "vector_drawing_count": len(drawings),
+        "embedded_image_count": len(images),
+        "prompt_cue_counts": {name: len(pattern.findall(text)) for name, pattern in PROMPT_CUES.items()},
+    }
+
+
+def paper_metrics(roc: int, path: Path) -> dict[str, Any]:
+    doc = pymupdf.open(path)
+    pages = [page_metrics(page, i + 1) for i, page in enumerate(doc)]
+    # The first PDF page is the first numbered content page in official files.
+    return {
+        "roc_year": roc,
+        "page_count": len(doc),
+        "pages": pages,
+        "aggregate": {
+            "compact_chars": sum(p["compact_chars"] for p in pages),
+            "item_starts": sum(p["item_start_count"] for p in pages),
+            "option_markers": sum(p["option_marker_count"] for p in pages),
+            "source_cues": sum(p["source_cue_count"] for p in pages),
+            "pages_with_visual_signal": sum(bool(p["vector_drawing_count"] or p["embedded_image_count"]) for p in pages),
+            "pages_below_60pct_used": sum(p["used_bottom_ratio"] < 0.60 for p in pages),
+        },
+    }
+
+
+def subject_report(subject: str) -> dict[str, Any]:
+    files = official_question_files(subject)
+    papers = [paper_metrics(roc, path) for roc, path, _ in files]
+    all_pages = [page for paper in papers for page in paper["pages"]]
+    # Official files include their cover as PDF page 1.  Geometry envelopes for
+    # question pages must exclude it; otherwise the cover masks under-filled
+    # interior pages in a candidate.
+    content_pages = [page for paper in papers for page in paper["pages"][1:]]
+    non_terminal_pages = [page for paper in papers for page in paper["pages"][1:-1]]
+    item_lengths = [length for page in content_pages for length in page["item_lengths"] if length > 0]
+    cue_totals = Counter()
+    for page in all_pages:
+        cue_totals.update(page["prompt_cue_counts"])
+    return {
+        "subject": "國綜" if subject == "國文" else subject,
+        "corpus": "official GSAT ROC 111-115 question papers",
+        "paper_count": len(papers),
+        "page_count": len(all_pages),
+        "papers": papers,
+        "page_compact_chars": quantiles([float(p["compact_chars"]) for p in content_pages]),
+        "page_used_bottom_ratio": quantiles([float(p["used_bottom_ratio"]) for p in content_pages]),
+        "non_terminal_page_used_bottom_ratio": quantiles([float(p["used_bottom_ratio"]) for p in non_terminal_pages]),
+        "item_surface_chars": quantiles([float(x) for x in item_lengths]),
+        "item_starts_per_page": quantiles([float(p["item_start_count"]) for p in content_pages]),
+        "pages_with_visual_signal_ratio": round(sum(bool(p["vector_drawing_count"] or p["embedded_image_count"]) for p in content_pages) / max(1, len(content_pages)), 3),
+        "prompt_cue_totals": dict(cue_totals),
+        "method_limits": [
+            "PDF text-layer segmentation is heuristic and must be paired with rendered-page review.",
+            "Vector drawings include page rules and therefore indicate visual signal, not semantic figure type.",
+            "The report exports aggregate geometry only; it is not a source-text substitute.",
+        ],
+    }
+
+
+def markdown(report: dict[str, Any]) -> str:
+    lines = [
+        "# Current GSAT 國綜 and 自然 Form Envelope",
+        "",
+        "This file is generated from the official ROC 111–115 question PDFs. It contains aggregate measurements only and is safe for the writing pass.",
+        "",
+        "## Release-blocking implications",
+        "",
+        "- A page whose body ends unusually early is not acceptable merely because the PDF has the official page count. Compare every non-terminal page against the subject envelope below and inspect it visually.",
+        "- New materials must be traceable to a frozen source record. Originality means a new selection, evidence combination, representation, and question mechanism; it does not authorize unattributed model-authored reading passages.",
+        "- A source title or distinctive phrase must be screened against the full local official/mock corpus before selection. A source previously used in a supplied paper is ineligible unless the new excerpt and operation are independently approved.",
+        "- Student-facing wording must not contain `自擬`, `本卷自擬`, or a fabricated-source label. Derived values require an audit-only transformation record tied to published input data.",
+        "",
+    ]
+    for subject in report["subjects"]:
+        lines.extend([
+            f"## {subject['subject']}",
+            "",
+            f"- Corpus: {subject['paper_count']} papers / {subject['page_count']} pages.",
+            f"- Compact characters per page: `{subject['page_compact_chars']}`.",
+            f"- Used-bottom ratio, all pages: `{subject['page_used_bottom_ratio']}`.",
+            f"- Used-bottom ratio, excluding each paper's final page: `{subject['non_terminal_page_used_bottom_ratio']}`.",
+            f"- Heuristic item surface length: `{subject['item_surface_chars']}`.",
+            f"- Item starts per page: `{subject['item_starts_per_page']}`.",
+            f"- Pages with a visual signal: `{subject['pages_with_visual_signal_ratio']}`.",
+            f"- Prompt cue totals: `{subject['prompt_cue_totals']}`.",
+            "",
+            "Per-year density checks:",
+            "",
+        ])
+        for paper in subject["papers"]:
+            a = paper["aggregate"]
+            lines.append(
+                f"- ROC {paper['roc_year']}: {paper['page_count']} pages; {a['compact_chars']} compact characters; "
+                f"{a['item_starts']} item starts; {a['pages_below_60pct_used']} pages below 60% used; "
+                f"{a['pages_with_visual_signal']} pages with visual signal."
+            )
+        lines.append("")
+    lines.extend([
+        "## How to use this envelope",
+        "",
+        "During drafting, use only these aggregates plus the subject blueprint and source registry. During QA, render the candidate, measure it with the companion density validator, then inspect every page. Density is a rejection signal, not permission to cram or shrink type.",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--json", type=Path, default=ROOT / "output" / "analysis" / "current-chinese-natural-form.json")
+    parser.add_argument("--markdown", type=Path, default=ROOT / "references" / "current-gsat-chinese-natural-form.md")
+    args = parser.parse_args()
+    report = {
+        "schema_version": 1,
+        "years": list(ROC_YEARS),
+        "subjects": [subject_report("國文"), subject_report("自然")],
+    }
+    args.json.parent.mkdir(parents=True, exist_ok=True)
+    args.markdown.parent.mkdir(parents=True, exist_ok=True)
+    args.json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    args.markdown.write_text(markdown(report), encoding="utf-8")
+    print(json.dumps({"status": "ok", "json": str(args.json), "markdown": str(args.markdown)}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+</canonical-source>
+
 <canonical-source path="scripts/analyze_current_form_literacy.py">
 #!/usr/bin/env python3
 """Measure the ROC 111-115 reading load and shared-stimulus structure of every current-form subject.
@@ -68042,7 +68395,7 @@ if __name__ == "__main__":
 
 <canonical-source path="scripts/answer_key_patterns.py">
 #!/usr/bin/env python3
-"""Reject answer keys that are visibly mechanical.
+"""Resolve printed choices and reject answer keys that are visibly mechanical.
 
 A hosted English paper keyed its vocabulary 1-4-3-2-1-4-3-2-1-4, its cloze
 D-A-C-B-A-D-C-B-A-D, its completion bank A through J in order, its discourse
@@ -68053,11 +68406,113 @@ the final printed label order, on every surface, for every subject.
 from __future__ import annotations
 
 from collections import Counter
+import re
 
 MIN_POPULATION_MULTIPLE = 2   # a population needs 2 x label-count answers before counts are judged
 MONOTONE_RUN = 5              # A,B,C,D,E or 5,4,3,2,1 in a row (a shared option bank)
 CYCLE_REPEATS = 3
 NO_REPEAT_SUSPECT = 16        # P(no adjacent repeat in 16 random 4-option answers) is about 1.3%
+
+
+def _label(value):
+    """Compare the labels as printed, irrespective of the optional surrounding brackets."""
+    if type(value) not in (int, str):
+        raise ValueError('each option label must be a string or integer')
+    label = str(value).strip()
+    if label.startswith(('(', '（')) and label.endswith((')', '）')):
+        label = label[1:-1].strip()
+    if not label or re.search(r'[()（）,，、;；\s]', label):
+        raise ValueError(f'empty or malformed option label {value!r}')
+    return label
+
+
+def choice_options(question):
+    """Read explicit options or a legacy English bank printed only in the passage."""
+    options = question.get('options')
+    number = question.get('number')
+    if (options or question.get('type') != 'single_choice' or not question.get('suppress_question_display')
+            or type(number) is not int or not 11 <= number <= 34):
+        return options or []
+    stimulus = question.get('group_stimulus')
+    if not isinstance(stimulus, str) or f'[[{number}]]' not in stimulus:
+        return []
+    # 綜合測驗 prints one numbered row per gap. 文意選填 and 篇章結構 print
+    # a single bank after the entire passage. Never infer labels from the key.
+    if number <= 20:
+        match = re.search(rf'(?m)^[ \t]*{number}\.[ \t]*(\(A\).*)$', stimulus)
+    else:
+        match = re.search(r'(?ms)^[ \t]*(\(A\).*)$', stimulus)
+    if not match:
+        return []
+    parts = re.split(r'\(([A-Z])\)', match.group(1))
+    labels = ''.join(parts[1::2])
+    allowed = ('ABCD',) if number <= 20 else ('ABCDEFGHIJ',) if number <= 30 else ('ABCD', 'ABCDE')
+    if labels not in allowed:
+        return []
+    return [{'label': label, 'text': text.strip()} for label, text in zip(labels, parts[2::2])]
+
+
+def choice_labels(question):
+    """Return the distinct, unbracketed labels in printed order."""
+    options = choice_options(question)
+    if not isinstance(options, list) or len(options) < 2 or any(not isinstance(o, dict) for o in options):
+        raise ValueError('a choice item requires at least two printed options')
+    labels = [_label(o.get('label')) for o in options]
+    if len(set(labels)) != len(labels):
+        raise ValueError(f'duplicate printed option label in {labels}')
+    return labels
+
+
+def option_text(option):
+    text = option.get('text') if isinstance(option, dict) else None
+    return text['rich'] if isinstance(text, dict) and set(text) == {'rich'} else text
+
+
+def option_text_errors(labels, options):
+    """Compare repeated spaces without conflating "a part" and "apart" or erasing exponents."""
+    seen = {}
+    for label, option in zip(labels, options):
+        text = option_text(option)
+        text = ' '.join(text.split()) if isinstance(text, str) else ''
+        if not re.sub(r'</?(?:i|b|sub|sup|u)>', '', text).strip():
+            yield f'option ({label}) has no printed text'
+        elif text in seen:
+            yield f'duplicate options ({seen[text]}) and ({label}) have identical text'
+        else:
+            seen[text] = label
+
+
+def choice_key(question, value):
+    """Decode the entire answer without dropping unknown labels or counting one label twice.
+
+    Lists and integers represent individual labels. A string can also contain
+    separated labels, adjacent brackets, or a compact key such as AC.
+    """
+    kind = question.get('type')
+    if kind not in ('single_choice', 'multiple_choice'):
+        raise ValueError('choice keys apply only to single_choice and multiple_choice')
+    labels = choice_labels(question)
+    if isinstance(value, str):
+        key = value.strip()
+        if kind == 'multiple_choice' and all(len(label) == 1 for label in labels) and key.isalnum():
+            parts = list(key)
+        else:
+            key = re.sub(r'[(（]\s*([^\s()（）]+)\s*[)）]', r'(\1)', key)
+            parts = re.split(r'\s*[,，、;；]\s*|\s+|(?<=\))(?=\()', key)
+    else:
+        parts = value if isinstance(value, list) else [value]
+    selected = [_label(part) for part in parts]
+    if not selected or any(label not in labels for label in selected):
+        raise ValueError(f'{kind.replace("_", "-")} key {value!r} is not a printed option label or list of labels '
+                         f'({", ".join(labels)})')
+    if len(set(selected)) != len(selected):
+        raise ValueError(f'key {value!r} repeats an option label')
+    if kind == 'single_choice' and len(selected) != 1:
+        raise ValueError('a single-choice key must contain exactly one label')
+    count = question.get('required_selection_count')
+    if count is not None and (type(count) is not int or len(selected) != count):
+        raise ValueError(f'required_selection_count {count!r} cue disagrees with verified key {value!r}')
+    return selected
 
 
 def _single_choice_populations(exam):
@@ -68066,9 +68521,10 @@ def _single_choice_populations(exam):
     for question in exam.get('questions') or []:
         if not isinstance(question, dict) or question.get('type') != 'single_choice':
             continue
-        labels = tuple(str(o.get('label')) for o in question.get('options') or [] if isinstance(o, dict))
-        answer = str((answers.get(question.get('id')) or {}).get('final_answer') or '')
-        if len(labels) < 2 or len(set(labels)) != len(labels) or answer not in labels:
+        try:
+            labels = tuple(choice_labels(question))
+            answer, = choice_key(question, (answers.get(question.get('id')) or {}).get('final_answer'))
+        except ValueError:  # Reported per item by the answer validator.
             continue
         populations.setdefault(labels, []).append((question.get('number'), answer, question))
     return populations
@@ -68183,6 +68639,7 @@ import json
 import re
 from pathlib import Path
 
+from answer_key_patterns import choice_key
 from hosted_item_triage import crop_reasons, needs_crop
 from hosted_subject_gates import item_messages, subject_gate_errors
 from run_hosted_workflow import (authoring_issues, checkpoint, figure_pagination_risks, inside, read, record, save,
@@ -68398,7 +68855,10 @@ def answer_position_drift(root, questions, answers):
         if not expected or question.get('type') not in {'single_choice', 'multiple_choice'}:
             continue
         final = by_answer.get(question['id'], {}).get('final_answer')
-        actual = sorted(str(v).strip('()（）') for v in (final if isinstance(final, list) else [final]) if v is not None)
+        try:
+            actual = sorted(choice_key(question, final))
+        except ValueError:
+            continue  # A malformed key is a subject-gate error, not a reason to permute the options.
         if actual != sorted(expected):
             drift.append({'id': question['id'], 'planned': sorted(expected), 'saved': actual})
     return drift
@@ -68554,6 +69014,14 @@ def append(run_dir, batch, *, state=None, plan=None, replace=False):
         report['current_context_note'] = ('Verified recent sources and tagged Taiwan/hazard/climate contexts so far against '
                                           'the subject floor (references/current-form-topicality.md); plan the remaining '
                                           'recent items now, not after the paper is paginated.')
+    if exam['metadata'].get('subject') == '自然':
+        from validate_chinese_natural_scope import natural_theme_progress
+        report['natural_theme_attention'] = natural_theme_progress(exam['questions'])
+        if report['natural_theme_attention']:
+            report['natural_theme_note'] = (
+                'Each scored subpart counts once under the second character of its first learning-content code. '
+                'Review the assessed skill and choose other material for crowded themes. '
+                'Do not reorder codes to change the tally.')
     absolute = absolute_claim_options(questions)
     if absolute:
         report['absolute_claim_options'] = absolute
@@ -69285,6 +69753,7 @@ from collections import Counter
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -69294,8 +69763,55 @@ STRANDS={'number_and_algebra','functions_and_models','geometry_and_space',
          'data_and_statistics','counting_and_probability'}
 # Planning floors mirror visual-generation.md. These are product minima, not
 # claims about official frequencies or proof that a planned visual is useful.
-VISUAL_FLOORS={'數學A':(4,3,2,0,0),'數學B':(4,3,2,0,0),'自然':(8,2,4,4,1),
-               '社會':(10,2,4,3,2),'英文':(3,2,2,0,1)}
+from validate_visual_item_contract import PROVISIONAL_FLOORS
+VISUAL_FLOORS={name:tuple(rule.get(key,0) for key in ('count','sections','kinds','domains','sourced_photos'))
+               for name,rule in PROVISIONAL_FLOORS.items()}
+
+
+def option_labels(subject, count):
+    if subject in {'數學A','數學B'}:
+        return [str(i+1) for i in range(count)]
+    return [chr(ord('A')+i) for i in range(count)]
+
+
+def printed_subpart(slot, siblings):
+    """Keep official ids, prefixing named parts with their printed order."""
+    name=str(slot['subpart_id'])
+    if re.match(r'^(?:\d+|[a-z])(?:$|[-_.])',name):
+        return name
+    return f'{siblings.index(slot)+1}-{name}'
+
+
+def section_rows(subject, official, metadata):
+    rows=[{'id':s['id'],'title':s['title'],'instructions':[s['instructions_pattern']]} for s in official['sections']]
+    if subject in {'數學A','數學B'}:
+        from validate_math_layout_contract import HEADINGS
+        titles=HEADINGS[subject]
+        rows.insert(0,{'id':'part-one','instructions':[]})
+    elif subject=='國綜':
+        from validate_chinese_layout_contract import OFFICIAL_HEADINGS
+        titles=OFFICIAL_HEADINGS
+        rows.insert(0,{'id':'part-one','instructions':[]})
+    elif subject=='英文':
+        from validate_english_layout_contract import OFFICIAL_HEADINGS
+        titles=OFFICIAL_HEADINGS
+        metadata.update(scoring_note='第壹部分62分，第貳部分10分，第參部分28分。',
+                        section_header_previews={'2':rows[1]['id']})
+        rows.insert(0,{'id':'vocabulary','instructions':[]})
+        rows.insert(7,{'id':'part-three','instructions':[]})
+    elif subject=='國寫':
+        titles=['非選擇題（共二大題，占50分）']
+    elif subject in {'自然','社會'}:
+        titles=[]
+        for row,part in zip(rows,('壹','貳')):
+            total=sum(slot['score'] for slot in official['evidence']['structure_review']['slots']
+                      if slot['section_id']==row['id'])
+            titles.append(f"第{part}部分、{row['title']}（占{total:g}分）")
+    else:
+        return rows
+    for row,title in zip(rows,titles,strict=True):
+        row['title']=title
+    return rows
 
 def number(value, minimum=0):
     return type(value) in (int,float) and math.isfinite(value) and value>minimum
@@ -69306,17 +69822,43 @@ def profile(subject, root=ROOT):
     if row is None:raise ValueError('Unknown GSAT subject')
     return max(row['years'],key=lambda y:y['roc_year'])['paper_profile'],hashlib.sha256(raw).hexdigest()
 
+def authoring_slots(subject, official):
+    """Project the source's scoring components onto printed response units."""
+    slots=official['evidence']['structure_review']['slots']
+    if subject!='國綜':
+        return slots
+    # 115 records the two ①② rubric components of （2） separately.
+    # Preserve the source profile and combine only a complete adjacent pair.
+    result=[]
+    for s in slots:
+        if s.get('subpart_id')=='2-2' and result:
+            first=result[-1]
+            if (first.get('subpart_id')=='2-1' and first['number']==s['number']
+                    and first['section_id']==s['section_id']
+                    and first['type']==s['type']=='constructed_response'):
+                combined=dict(first,id=f"q{s['number']}-2",subpart_id='2',score=first['score']+s['score'])
+                if first.get('maximum_characters') and s.get('maximum_characters'):
+                    combined['maximum_characters']=first['maximum_characters']+s['maximum_characters']
+                result[-1]=combined
+                continue
+        result.append(s)
+    return result
+
+
 def skeleton(subject, paper_id, year, root=ROOT):
     """Copy structure only. All author choices remain unset, never ready/pass."""
     official,_=profile(subject,root)
     items=[]
     populations=[]
-    for s in official['evidence']['structure_review']['slots']:
+    slots=authoring_slots(subject,official)
+    for s in slots:
         item={k:s.get(k) for k in ('id','number','section_id','type','score')}
-        if s.get('subpart_id') is not None:item['subpart_id']=s['subpart_id']
+        if s.get('subpart_id') is not None:
+            siblings=[q for q in slots if q['number']==s['number'] and q.get('subpart_id')]
+            item['subpart_id']=printed_subpart(s,siblings)
         item.update(slot_id=s['id'],band=None,expected_minutes=None,visual_plan=None)
         if s.get('option_count'):
-            labels=[str(n) for n in range(1,s['option_count']+1)]
+            labels=option_labels(subject,s['option_count'])
             item.update(option_labels=labels,planned_correct_labels=[])
             if labels not in populations:populations.append(labels)
         items.append(item)
@@ -69328,8 +69870,29 @@ def skeleton(subject, paper_id, year, root=ROOT):
                                        'shared_reading_minutes':0}}
     if subject=='數學B':metadata['content_distribution_plan']={'strand_bands':{
         s:{'minimum':2,'maximum':6,'question_ids':[]} for s in sorted(STRANDS)}}
+    if subject=='自然':
+        # The second part counts numbered items, even if its scoring ledger
+        # splits a written response across several independently scored rows.
+        section1,section2=(s['id'] for s in official['sections'])
+        def counts(section):
+            return Counter(dict((s['number'],s['type']) for s in slots if s['section_id']==section).values())
+        first,mixed=counts(section1),counts(section2)
+        metadata['layout_contract_version']=5
+        metadata['natural_choice_form_contract']={
+            'profile_roc_year':official['year']-1911,
+            'first_part_score':sum(s['score'] for s in slots if s['section_id']==section1),
+            'first_part_item_score':slots[0]['score'],
+            'first_part_single_choice_count':first['single_choice'],
+            'first_part_multiple_choice_count':first['multiple_choice'],
+            'mixed_part_single_choice_count':mixed['single_choice'],
+            'mixed_part_multiple_choice_count':mixed['multiple_choice'],
+            'mixed_part_constructed_response_count':mixed['constructed_response'],
+            'option_labels':option_labels(subject,5),
+            'multiple_selection_cue':'（應選n項）',
+            'cover_scoring_rules':['single_choice_all_or_zero','multiple_choice_n_minus_2k_over_n'],
+        }
     return {'metadata':metadata,'instructions':[],
-            'sections':[{'id':s['id'],'title':s['title'],'instructions':[s['instructions_pattern']]} for s in official['sections']],
+            'sections':section_rows(subject,official,metadata),
             'items':items,'answer_distribution_plan':[{'option_labels':labels,'single_counts':{},'multiple_inclusion_counts':{}} for labels in populations]}
 
 def validate(plan, root=ROOT):
@@ -69342,8 +69905,14 @@ def validate(plan, root=ROOT):
     ids=[q.get('id') for q in items]
     if any(not isinstance(i,str) or not i.strip() for i in ids) or len(set(ids))!=len(ids):
         errors.append('item IDs must be nonempty and unique')
-    slots={s['id']:s for s in official['evidence']['structure_review']['slots']}
+    slots={s['id']:s for s in authoring_slots(subject,official)}
     assigned=[q.get('slot_id',f"q{q.get('number')}") for q in items]
+    if subject == '國綜':
+        # Resume saved plans that still carry a row per scoring criterion.
+        # Only a complete original ledger is valid. No mixed or partial pairs.
+        ledger={s['id']:s for s in official['evidence']['structure_review']['slots']}
+        if Counter(assigned)==Counter(ledger.keys()):
+            slots=ledger
     if Counter(assigned)!=Counter(slots.keys()):errors.append('plan must cover each official scored slot exactly once')
     for q,sid in zip(items,assigned):
         slot=slots.get(sid)
@@ -69795,6 +70364,7 @@ import re
 
 from validate_math_difficulty_design import profile_for, profile_targets, required_decisions
 from validate_paper_difficulty_balance import BANDS
+from check_paper_plan import authoring_slots, option_labels, printed_subpart
 
 ROOT=Path(__file__).resolve().parents[1]
 SUBJECTS=('國綜','英文','數學A','數學B','自然','社會','國寫')
@@ -69823,9 +70393,18 @@ def skeleton(subject,number=None,subpart=None,slot_id=None):
     source=next(row for row in json.loads(raw)['subjects'] if row['subject']==subject)
     year=max(source['years'],key=lambda row:row['roc_year'])
     profile=year['paper_profile']
-    slots=profile['evidence']['structure_review']['slots']
+    slots=authoring_slots(subject,profile)
+    if subject=='國綜' and slot_id is not None and not any(s['id']==slot_id for s in slots):
+        # Keep explicit lookups of historic rubric IDs available to old drafts.
+        slots=profile['evidence']['structure_review']['slots']
     matches=[slot for slot in slots if (slot['id']==slot_id if slot_id is not None else slot['number']==number)]
-    if subpart is not None:matches=[slot for slot in matches if slot.get('subpart_id')==str(subpart)]
+    if subpart is not None:
+        siblings=[s for s in matches if s.get('subpart_id')]
+        matches=[s for s in siblings if str(subpart) in {str(s['subpart_id']),printed_subpart(s,siblings)}]
+        if not matches and str(subpart).isdigit() and 1<=int(subpart)<=len(siblings):
+            candidate=siblings[int(subpart)-1]
+            if printed_subpart(candidate,siblings)==f"{subpart}-{candidate['subpart_id']}":
+                matches=[candidate]
     if len(matches)!=1:
         raise ValueError('No unique current numbered slot; use --subpart for a grouped writing item or inspect the subject profile')
     slot=matches[0]
@@ -69836,15 +70415,35 @@ def skeleton(subject,number=None,subpart=None,slot_id=None):
         # gets its printed ordinal in front so it cannot sort before "plot".
         siblings=[s for s in slots if s['number']==number and s.get('subpart_id')]
         ordinal=next(i for i,s in enumerate(siblings,1) if s['id']==slot['id'])
-        sub=str(slot['subpart_id'])
-        question['subpart_id']=sub if re.match(r'^(?:\d+|[a-z])(?:$|[-_.])',sub) else f'{ordinal}-{sub}'
+        question['subpart_id']=printed_subpart(slot,siblings)
         # The printed label follows the official form: (1), (2), and (2)①/(2)② for
         # a split second part. A hosted run rebuilt its part-two layout twice to
         # discover this from a "duplicate label" refusal.
         question['answer_label']=subpart_label(question['subpart_id'])
+        if subject=='國綜' and question['subpart_id'] in ('1','2') and slot['type']=='constructed_response':
+            question['subpart_label']='（'+question['subpart_id']+'）'
+            # A solution page can contain （1） from several different questions.
+            question['answer_label']=str(slot['number'])+question['subpart_label']
+            if question['subpart_id']=='1':
+                question['number_stem']=None
     if number is None:
         section=next(s for s in profile['sections'] if s['id']==slot['section_id'])
         question['number_display']=slot.get('printed_label') or section['title']
+        if subject=='英文' and slot['id'].startswith('translation-'):
+            question['number_display']=slot['id'].split('-')[-1]+'.'
+    if subject=='英文' and number is not None:
+        if 1<=number<=20:
+            question['option_layout']='row-4'
+        if 11<=number<=20:
+            question['page']=3
+        if 11<=number<=34:
+            question['suppress_question_display']=True
+        if 35<=number<=49 and slot.get('option_count'):
+            question['option_layout']='stack'
+        if number==47:
+            question['number_display']='47-48'
+        if number==48:
+            question['suppress_question_display']=True
     if subject=='國寫':
         # The official booklet prints 一、／二、 on their own line above each 大題 and no
         # number column; 問題（二） carries no label. A hosted paper skeleton without these
@@ -69857,7 +70456,7 @@ def skeleton(subject,number=None,subpart=None,slot_id=None):
             question['number_display']=f'{numeral}、'
             question['answer_label']=f'{numeral}、'
     question.update(prompt=None,group_stimulus=None,visual_asset=None,expected_minutes=None,
-                    options=[{'label':str(i),'text':None} for i in range(1,slot.get('option_count',0)+1)])
+                    options=[{'label':label,'text':None} for label in option_labels(subject,slot.get('option_count',0))])
     design={'band':None,'content_sha256':None,'basis':None,'confidence':None,
             'short_route':None,'misconception':None,'linked_decisions':[],
             'bottleneck':[],'expected_minutes':None,'shortcut_status':'pending'}
@@ -69874,6 +70473,8 @@ def skeleton(subject,number=None,subpart=None,slot_id=None):
         target=targets.get(number,{})
         p=target.get('p_center')
         minimum=required_decisions(p,number,slot['type'],subject)
+        if subject=='數學B':
+            minimum=max(3,minimum)
         metric='constructed_response' if slot['type']=='constructed_response' else (
             'score_rate' if slot['type']=='multiple_choice' else 'answer_rate')
         design.update(target_p_center=p,target_p_range=target.get('p_range'),
@@ -70896,7 +71497,9 @@ WRITING_MATERIAL_LABEL = re.compile(r'^\s*[甲乙丙丁戊]\s*$')
 # A score group never breaks inside (國寫 111 wraps 「（占4分）」 whole; 數學 prints
 # 「（非選擇題，8分）」): hosted papers printed 「（占」 or 「（4」 at a line end and 「分）」
 # on the next. 115 國寫 does break 「（至多／19 行）」, so only scores are kept whole.
-SCORE_GROUP = re.compile(r'（(?:占|(?:單選題|多選題|選填題|非選擇題)，)?(?:\s|<[^>]+>|[0-9])+分）')
+SCORE_GROUP = re.compile(
+    r'（(?:(?:占|(?:單選題|多選題|選填題|非選擇題)，)?(?:\s|<[^>]+>|[0-9])+分'
+    r'|應選(?:\s|<[^>]+>|[0-9])+項)）')
 
 
 def lstripped(value):
@@ -70946,11 +71549,20 @@ def _writing_stem(block):
     ordinary indented 明體 paragraph.
     """
     value = block.get('text', '')
+    # A bare newline still starts a new role at an instruction or a task.
+    # Do not promote ordinary hard breaks (e.g. within a poem) to paragraphs.
+    ask = r'請[^\n<]{0,14}問題[：:]'
+    def separate_tasks(raw, br):
+        boundary = re.escape(br) + r'[ \t]*'
+        raw = re.sub(boundary + rf'(?={ask}|問題[（(])', br * 2, raw)
+        return re.sub(rf'({ask})[ \t]*{boundary}', r'\g<1>' + br * 2, raw)
     if isinstance(value, dict):
-        pieces = [{'rich': p} for p in re.split(r'(?:<br>\s*){2,}', value['rich']) if p.strip()]
+        raw = separate_tasks(value['rich'], '<br>')
+        pieces = [{'rich': p} for p in re.split(r'(?:<br>\s*){2,}', raw) if p.strip()]
         plains = [html.unescape(re.sub('<[^>]+>', '', p['rich'])) for p in pieces]
     else:
-        pieces = [p for p in PARAGRAPH_BREAK.split(str(value)) if p.strip()]
+        raw = separate_tasks(str(value).replace('\r\n', '\n'), '\n')
+        pieces = [p for p in PARAGRAPH_BREAK.split(raw) if p.strip()]
         plains = list(pieces)
     return ''.join(_writing_paragraph(piece, plain) for piece, plain in zip(pieces, plains))
 
@@ -71349,9 +71961,10 @@ def _fragment_html(block, archive, index, width, font_metric, images, image_heig
         # The grid never starts a line alone or leaves 「。」 for the next one: it keeps
         # the token before it (「Q =」, 「為」) and the punctuation after it (hosted 數B
         # papers dropped 13, 14 and 17's grids to a new line with a lone 「。」).
-        head,tail=split_tail(before)
+        prefix,suffix=split_tail(before.rstrip())
+        after=after.lstrip()
         lead=re.match(r'(?:[。，、．.；：）)！？]|<span class="latin">[.,;:)]+</span>)*',after).group(0)
-        stem=head+f'<span style="white-space:nowrap">{tail}{rail}{lead}</span>'+after[len(lead):]
+        stem=prefix+f'<span style="white-space:nowrap">{suffix}{rail}{lead}</span>'+after[len(lead):]
     elif '{{answer}}' in stem: raise ValueError('Answer position token requires a fill block')
     if 'label' in block:
         label=text(block['label']) if head else ''
@@ -71370,7 +71983,7 @@ def _fragment_html(block, archive, index, width, font_metric, images, image_heig
                 raise ValueError('score_in_text requires the printed text to state the actual score')
         elif tail and not block.get('english_task'):
             # The score closes the item text, before any figure or response area.
-            stem+=f'<span class="score">（{score:g}分）</span>'
+            stem+=f'<span class="score" style="white-space:nowrap">（{score:g}分）</span>'
         if block.get('english_task'):
             stem=english_task_markup(block,label if head else '',stem)
     if block.get('subpart'):
@@ -71395,7 +72008,9 @@ def _fragment_html(block, archive, index, width, font_metric, images, image_heig
             text_width=width-189-(number_pitch() if column else 0)
             stem=f'<table><tr><td style="width:{text_width:g}pt">{stem}</td><td style="width:185pt" class="figure">{image_box}</td></tr></table>'
         elif kind=='fill':
-            stem=numbered_row(label,stem,width)+f'<div class="figure">{image_box}</div>'
+            # MuPDF ignores the descent of a middle-aligned answer image in
+            # the preceding table. Reserve the lower half of the grid.
+            stem=numbered_row(label,stem,width)+f'<div class="figure" style="padding-top:{h/2:g}pt">{image_box}</div>'
         else:stem+=f'<div class="figure">{image_box}</div>'
     option_block=''
     if kind in {'choice','multiple'} and tail:
@@ -71431,10 +72046,17 @@ def _fragment_html(block, archive, index, width, font_metric, images, image_heig
             option_block='<div class="optionlist">'+''.join(f'<p>{row}</p>' for row in rows)+'</div>'
         else:
             alt=(width-number_pitch())/columns
-            cells=[padded_cell(row,option_pitch(columns) if columns>2 or _subject!='英文' else alt,alt=alt,wrap=wrap,
+            pitch=option_pitch(columns) if columns>2 or _subject!='英文' else alt
+            if columns==2 and _subject in {'自然','社會','國綜'} and _measure_css is not None:
+                pitch=_paired_pitch([_cell_advance(row,archive,wrap) for row in rows],pitch,alt*2) or pitch
+            cells=[padded_cell(row,pitch,alt=alt,wrap=wrap,
                                mode='last' if (j+1)%columns==0 or j==len(rows)-1 else '') for j,row in enumerate(rows)]
-            option_block=(f'<div class="optionlist"><table class="options" style="width:auto">'
-                          +''.join('<tr>'+''.join(cells[j:j+columns])+'</tr>' for j in range(0,len(cells),columns))+'</table></div>')
+            # A shared MuPDF table can reuse the first row's content width
+            # with a later row's padding. A longer C then overprints D.
+            # Give each row its own tabs, all at the same measured pitch.
+            row_html=['<tr>'+''.join(cells[j:j+columns])+'</tr>' for j in range(0,len(cells),columns)]
+            option_block=('<div class="optionlist">'+''.join(
+                '<table class="options" style="width:auto">'+row+'</table>' for row in row_html)+'</div>')
     if kind=='solution':
         result=(f'<div class="heading">{label}</div>' if head else '')+stem
     elif kind=='fill':
@@ -71490,6 +72112,17 @@ RANGE_LABEL = re.compile(r'\d{1,2}\s*[-–]\s*\d{1,2}')
 HINT_LABEL = re.compile(r'^((?:<span class="kai">)?)提示[：︰]')
 
 
+def _paired_pitch(widths, tab, available):
+    """Use one common tab for all pairs. A final unpaired option has a whole row."""
+    if None in widths:
+        return None
+    for pitch in (tab,available/2):
+        if all(w <= (available-pitch if j%2 else available if j==len(widths)-1 else pitch)
+               for j,w in enumerate(widths)):
+            return pitch
+    return None
+
+
 def english_columns(inners, columns, archive, wrap, width):
     """Columns that hold every option on one line at the official tab.
 
@@ -71499,9 +72132,14 @@ def english_columns(inners, columns, archive, wrap, width):
     line (once three and two, all short); a hosted 數A paper set 13-15-character options
     three abreast and wrapped 「相／等」 and a fraction inside their cells, so options that
     overrun their tab print one per line."""
-    minimum = 3 if _subject == '英文' else 2 if _subject in {'數學A', '數學B'} else None
+    minimum = 3 if _subject == '英文' else 2 if _subject in {'數學A', '數學B', '自然', '社會', '國綜'} else None
     if minimum is None or columns < minimum or _measure_css is None:
         return columns
+    # Width measurement here precedes substitution of stacked fractions and
+    # overbars. Only short mathematical choices share a row in the booklets.
+    if _subject in {'數學A','數學B'} and len(inners)>columns and any(
+            re.search('[㐀-鿿]', inner) or '{{' in inner for inner in inners):
+        return 1
     widths = [_cell_advance(inner, archive, wrap) for inner in inners]
     if any(w is None for w in widths):
         return columns
@@ -71509,6 +72147,8 @@ def english_columns(inners, columns, archive, wrap, width):
     def fits(count):
         # 英文 two abreast sits at the half-width tab (alt pitch), as 115 prints 17 and 20.
         pitch = option_pitch(count) if count > 2 or _subject != '英文' else (width - number_pitch()) / 2
+        if count==2 and _subject in {'自然','社會','國綜'}:
+            return _paired_pitch(widths,pitch,width-number_pitch()) is not None
         last = width - number_pitch() - (count - 1) * pitch  # the right column ends at the margin
         return all(w <= (last if (j + 1) % count == 0 else pitch) for j, w in enumerate(widths))
 
@@ -71783,6 +72423,9 @@ def render(spec, output, layout_path, font, *, asset_root, proof=False, reading_
             fresh_page=True
             i=0
             while i<len(work):
+                if not fresh_page and work[i].get('break_before') and work[i].get('_head', True):
+                    close_page()
+                    page=doc.new_page(width=595.28,height=841.89);y=top;fresh_page=True
                 y=snap_block_top(y)
                 # `break_after`: a section heading that fits closes the current page and
                 # its material starts the next one (英文 「二、綜合測驗」 under 詞彙題 10,
@@ -72007,7 +72650,7 @@ def bundle_for(path):
     """The bundle a member travels in, or None when it stays a separate file."""
     if path in LOOSE_FILES or path.startswith(LOOSE_PREFIXES):
         return None
-    if PurePosixPath(path).suffix not in TEXT_SUFFIXES:
+    if PurePosixPath(path).suffix not in TEXT_SUFFIXES and path != 'templates/practice.html':
         return None
     return BUNDLE_DIR + ('references.json' if path.endswith('.md') else 'data.json')
 
@@ -72309,6 +72952,7 @@ import re
 import pymupdf
 
 from check_hosted_run import ITEM_GATES, PAPER_GATES
+from hosted_calibration import anchor_errors
 from hosted_blind_review import packet, review_errors, REVIEW_MODES
 
 HISTORY = 'exam-history.json'
@@ -72447,6 +73091,23 @@ def evidence_gaps(root, state, exam):
                         problems.append('blind packet is not valid JSON')
             if not report.get('author_context'):
                 problems.append('author_context is missing')
+            embedded = [row for row in rows if isinstance(row.get('anchor'), dict)
+                        and row['anchor'].get('kind') == 'embedded-calibration']
+            if embedded:
+                calibration_path = root / ((state.get('calibration') or {}).get('path') or 'calibration.json')
+                try:
+                    calibration = _read(calibration_path)
+                    if not isinstance(calibration, dict) or not calibration.get('subject'):
+                        raise ValueError('missing subject')
+                    questions = {str(q['id']): q for q in exam.get('questions', [])}
+                    for row in embedded:
+                        key = str(row.get('id'))
+                        if key not in questions:
+                            continue
+                        problems.extend(f'{key}: {reason}' for reason in
+                                        anchor_errors(questions[key], row['anchor'], calibration))
+                except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+                    problems.append(f'offline calibration missing or invalid: {error}')
             # The final checker's own difficulty rules, now at every checkpoint: two hosted
             # 數學 runs first learned at finalize that a row called routine was labelled 中偏難.
             problems.extend(error.split(': ', 1)[-1] if error.startswith('difficulty: ') else error
@@ -73244,6 +73905,7 @@ import re
 import pymupdf
 
 TOKEN = re.compile(r'\{\{(frac|sqrt|vec|seg)(\.s)?:([^{}]*)\}\}')
+INLINE_TOKEN = re.compile(TOKEN.pattern + r'(?:<sup>(?:<span class="latin">)?(\d+)(?:</span>)?</sup>)?')
 FUNCTIONS = {'sin', 'cos', 'tan', 'cot', 'sec', 'csc', 'log', 'ln', 'lim', 'max', 'min', 'exp', 'gcd', 'lcm', 'deg', 'mod'}
 # A fraction or radical operand: coefficient radicals, π multiples, coefficient
 # variables, decimals, a single letter, or one parenthesised group.
@@ -73422,6 +74084,22 @@ class Accent:
         self.inner.paint(page, x + .05 * s, base)
 
 
+class Power:
+    """Paint a numeric exponent in the same inline box as its base."""
+
+    def __init__(self, base, digits, size, fonts):
+        self.base = base
+        self.exp = Glyphs(digits, size * SCRIPT_SCALE, fonts)
+        self.rise = size * .43
+        self.w = base.w + self.exp.w
+        self.asc = max(base.asc, self.rise + self.exp.asc)
+        self.desc = base.desc
+
+    def paint(self, page, x, baseline):
+        self.base.paint(page, x, baseline)
+        self.exp.paint(page, x + self.base.w, baseline - self.rise)
+
+
 class Heading:
     """A part heading: 13 pt, letter-spaced and stroke-bold, as the booklets print it."""
     def __init__(self, text, size, spacing, fonts):
@@ -73464,8 +74142,11 @@ class Typesetter:
     def tokens(self, markup: str, archive) -> str:
         def replace(match):
             size = self.size * (SCRIPT_SCALE if match.group(2) else 1)
-            return self._placeholder(build(match.group(1), match.group(3), size, self.fonts), archive)
-        return TOKEN.sub(replace, markup)
+            box = build(match.group(1), match.group(3), size, self.fonts)
+            if match.group(4):
+                box = Power(box, match.group(4), size, self.fonts)
+            return self._placeholder(box, archive)
+        return INLINE_TOKEN.sub(replace, markup)
 
     def heading(self, text: str, size: float, spacing: float, archive) -> str:
         return self._placeholder(Heading(text, size, spacing, self.fonts), archive)
@@ -73541,6 +74222,131 @@ def identifier_markup(run: str, context: str, start: int) -> str:
             return f'<span class="var">{word}</span>'
         return word
     return re.sub(r'[A-Za-z]+', letters, run)
+</canonical-source>
+
+<canonical-source path="scripts/hosted_practice.py">
+"""Optional self-study companion for finalized booklets. Never a paper renderer or a grading authority."""
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+from pathlib import Path
+import re
+from tempfile import NamedTemporaryFile
+
+import pymupdf
+
+from answer_key_patterns import choice_key, choice_labels
+
+TEMPLATE = Path(__file__).resolve().parents[1] / 'templates' / 'practice.html'
+SLOT = '<script type="application/json" id="paper">null</script>'
+
+
+def checked_file(root, ref):
+    path = (root / ref['path']).resolve()
+    if not path.is_relative_to(root):
+        raise ValueError('Practice input outside this run')
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != ref['sha256']:
+        raise ValueError('Practice input has changed: ' + path.name)
+    return data
+
+
+def page_map(review, count):
+    """Retain the first actual PDF page for each item, including groups and continuations."""
+    pages = {}
+    for part in review['parts']:
+        number = part['page']
+        if type(number) is not int or not 1 <= number <= count:
+            raise ValueError('Invalid booklet page number')
+        for key in [part['id'], *part.get('covers', [])]:
+            pages[key] = min(number, pages.get(key, number))
+    return pages
+
+
+def practice_items(exam, maps):
+    """Allowlist student-visible data. Never copy audit notes, source paths or hidden hints."""
+    sections = {s['id']: s['title'] for s in exam.get('sections', [])}
+    answers = {a['question_id']: a for a in exam['answers']}
+    if not exam['questions'] or len(answers) != len(exam['answers']):
+        raise ValueError('Expected one answer per practice item')
+    items = []
+    for question in exam['questions']:
+        qid = question['id']
+        answer = answers.pop(qid)
+        number = question.get('number')
+        label = question.get('answer_label') or question.get('number_display')
+        if number is not None and exam['metadata']['subject'] != '國寫':
+            label = str(number)
+            if question.get('subpart_id'):
+                # The printed label may already include the number, e.g. 32（2） or 38(a).
+                part = str(question.get('answer_label') or '').strip() or f"（{question['subpart_id']}）"
+                label = part if re.match(rf'{re.escape(label)}\s*[(（]', part) else label + part
+        if not label:
+            raise ValueError('Missing printed label for ' + qid)
+        item = {'label': str(label), 'section': sections.get(question['section_id'], ''),
+                'question': maps['question'][qid], 'solution': maps['solution'][qid],
+                'options': [], 'key': None, 'multi': False}
+        if question.get('type') in ('single_choice', 'multiple_choice'):
+            item.update(options=choice_labels(question), multi=question['type'] == 'multiple_choice',
+                        key=choice_key(question, answer['final_answer']))
+        items.append(item)
+    if answers:
+        raise ValueError('Unexpected answers in practice data')
+    return items
+
+
+def embed(template, payload):
+    # JSON is read as data. Even a literal HTML end tag in a title must stay in that data element.
+    if template.count(SLOT) != 1:
+        raise ValueError('Unexpected practice template')
+    raw = json.dumps(payload, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+    escaped = raw.replace('&', r'\u0026').replace('<', r'\u003c').replace('>', r'\u003e')
+    return template.replace(SLOT, SLOT.replace('null', escaped))
+
+
+def export_practice(root, state, delivery):
+    """Called only after finalize has passed the evidence gate and delivered both PDFs."""
+    root = Path(root).resolve()
+    exam = json.loads(checked_file(root, state['exam']))
+    maps, pages = {}, {}
+    for role in ('question', 'solution'):
+        bundle = state['pdfs'][role]
+        if delivery[role]['checked_pdf'] != bundle['file']:
+            raise ValueError('Booklet does not match the checked run')
+        review = json.loads(checked_file(root, bundle['item_review']))
+        if review['pdf_sha256'] != bundle['file']['sha256']:
+            raise ValueError('Stale booklet page references')
+        # Show the complete saved pages, including figures and math. Do not re-typeset exam content.
+        with pymupdf.open(stream=checked_file(root, delivery[role]), filetype='pdf') as doc:
+            maps[role] = page_map(review, len(doc))
+            pages[role] = []
+            for page in doc:
+                pix = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False)
+                pages[role].append(base64.b64encode(pix.tobytes('png')).decode('ascii'))
+    metadata = exam['metadata']
+    payload = {'title': f"{metadata.get('exam', '學測')} {metadata['subject']} · {state['paper_id']}",
+               'id': state['exam']['sha256'], 'items': practice_items(exam, maps), 'pages': pages}
+    content = embed(TEMPLATE.read_text(encoding='utf-8'), payload).encode('utf-8')
+    source = Path(delivery['question']['path'])
+    target = source.with_name(source.stem.rsplit('_', 1)[0] + '_自習.html')
+    if target.parent.resolve() != root / 'delivery' or target.is_symlink():
+        raise ValueError('Invalid practice destination')
+    if target.exists() and target.read_bytes() != content:
+        raise ValueError('Preserve the previous practice file before replacing it: ' + target.name)
+    if not target.exists():
+        handle = NamedTemporaryFile(dir=target.parent, delete=False)
+        temp = Path(handle.name)
+        try:
+            with handle:
+                handle.write(content)
+            temp.replace(target)
+        finally:
+            temp.unlink(missing_ok=True)
+    return {'status': 'ready', 'path': str(target), 'bytes': len(content),
+            'sha256': hashlib.sha256(content).hexdigest(), 'items': len(payload['items']),
+            'contains_answers': True, 'purpose': 'private-self-study'}
 </canonical-source>
 
 <canonical-source path="scripts/hosted_run_timing.py">
@@ -73777,6 +74583,403 @@ if __name__ == '__main__':
     print(json.dumps(summary(report, workflow_events(path.parent)), indent=2))
 </canonical-source>
 
+<canonical-source path="scripts/hosted_status.py">
+#!/usr/bin/env python3
+"""Find the next unfinished action in a hosted run without writing or approving anything."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+from check_hosted_run import ITEM_GATES, PAPER_GATES
+from check_paper_plan import validate as validate_plan
+from fetch_hosted_template_assets import DEFAULT_MAP, production_records
+from hosted_evidence_refresh import HISTORY, evidence_gaps
+from hosted_item_triage import crop_required_ids
+from prepare_hosted_review import canonical_sha, crop_keys, item_hashes
+from run_hosted_workflow import content_identity, current_generated_spec, digest, inside, read, record
+
+
+ROLES = ('question', 'solution')
+
+
+def _file(root, name):
+    """All saved artifact references are relative to the run, even after relocation."""
+    if not name or Path(name).is_absolute():
+        raise ValueError(f'Expected a run-relative artifact path: {name!r}')
+    return inside(root, root / name)
+
+
+def _object(path):
+    try:
+        data = read(path)
+    except ValueError as exc:
+        raise ValueError(f'Invalid JSON in {path.name}: {exc}') from exc
+    if not isinstance(data, dict):
+        raise ValueError(f'Expected a JSON object in {path.name}')
+    return data
+
+
+def _same_paper(data, preflight, label):
+    for key in ('paper_id', 'subject'):
+        if not preflight[key] or data.get(key) != preflight[key]:
+            raise ValueError(f'{label}: {key} differs from preflight.json')
+
+
+def _resources(root, preflight):
+    """Verify local preflight resources without discovering fonts, downloading or rendering."""
+    for key in ('calibration', 'body_font', 'kai_font'):
+        saved = preflight.get(key) or {}
+        if not saved.get('path'):
+            continue
+        # A supplied font can live outside this run. Never open it from a report.
+        path = Path(saved['path'])
+        if path.is_absolute() and saved.get('source') == 'supplied' and not path.is_relative_to(root):
+            continue
+        if digest(inside(root, root / path)) != saved['sha256']:
+            raise ValueError('Preflight artifact changed: ' + saved['path'])
+    if preflight.get('cache_inputs'):
+        directory = _file(root, preflight['template_asset_dir'])
+        subjects = {s['subject']: s for s in _object(DEFAULT_MAP)['subjects']}
+        for row in production_records(subjects[preflight['subject']]):
+            path = inside(root, directory / (row['component'] + '.pdf'))
+            if digest(path) != row['sha256']:
+                raise ValueError('Preflight template changed: ' + path.name)
+
+
+def _state(root, requested, preflight, exam_record, timing_record):
+    # A build creates a new sibling of run-state.json. Its review files change
+    # after that build. Neither filename sorting nor file timestamps prove lineage.
+    if requested is not None:
+        paths = [inside(root, requested)]
+    else:
+        paths = [_file(root, p.name) for p in sorted(root.glob('*-review-run-state.json'))]
+        initial = _file(root, 'run-state.json')
+        if initial.exists():
+            paths.append(initial)
+    candidates = {}
+    for path in paths:
+        if path.parent != root:
+            raise ValueError('The selected state must be directly inside the run')
+        data = _object(path)
+        _same_paper(data, preflight, path.name)
+        if data.get('schema_version') != 1:
+            raise ValueError(f'Unsupported run state: {path.name}')
+        for key in ('review_mode', 'calibration', 'template_asset_dir'):
+            if key in data and data[key] != preflight.get(key):
+                raise ValueError(f'{path.name}: {key} differs from preflight.json')
+        if preflight.get('require_independent_review') and not data.get('require_independent_review'):
+            raise ValueError(f'{path.name} lost the independent review requirement')
+        if data.get('exam') and data['exam']['path'] != 'exam.json':
+            raise ValueError(f'{path.name}: expected exam.json')
+        candidates[path] = data
+    if not candidates:
+        return None, {}
+    reviews = {p: s for p, s in candidates.items() if s.get('pdfs')}
+    if (reviews and any(s.get('exam') == exam_record for s in candidates.values())
+            and not any(s.get('exam') == exam_record for s in reviews.values())):
+        raise ValueError('Only the initial checkpoint tracks this revision. Verify the latest review --state '
+                         'before reconciling the saved work.')
+    pool = reviews or candidates
+    for key, binding in (('exam', exam_record), ('timing', timing_record)):
+        matches = {p: s for p, s in pool.items() if s.get(key) == binding}
+        pool = matches or pool
+    if len(pool) > 1:
+        raise ValueError('Multiple possible review states. Select the latest returned --state: '
+                         + ', '.join(p.name for p in list(pool)[:6]))
+    return next(iter(pool.items()))
+
+
+def _progress(root, preflight, exam, out):
+    ids = [q['id'] for q in exam['questions']]
+    answers = [a['question_id'] for a in exam['answers']]
+    out['progress'] = progress = {'saved': len(ids), 'answers': len(answers)}
+    if (not all(isinstance(i, str) and i.strip() for i in ids)
+            or len(set(ids)) != len(ids) or len(answers) != len(ids) or set(answers) != set(ids)):
+        raise ValueError('exam.json needs unique question IDs and exactly one matching answer per ID')
+    path = _file(root, 'paper-plan.json')
+    if not path.exists():
+        progress['planned'] = None
+        return
+    plan = _object(path)
+    _same_paper(plan['metadata'], preflight, path.name)
+    # plan-check.json does not bind its input hash. Recompute from the current plan.
+    problems = validate_plan(plan)['errors']
+    if problems:
+        out['plan_errors'] = problems[:3]
+        return
+    planned = {row['id']: row for row in plan['items']}
+    saved = set(ids)
+    missing = [i for i in planned if i not in saved]
+    progress.update(planned=len(planned), remaining=len(missing), next_ids=missing[:4])
+    unexpected = [q['id'] for q in exam['questions'] if q['id'] not in planned or any(
+        q.get(key) != planned[q['id']].get(key) for key in ('number', 'section_id', 'type', 'score'))]
+    if unexpected:
+        out['plan_errors'] = ['Reconcile saved IDs or slot assignments: ' + ', '.join(unexpected[:6])]
+
+
+def _evidence(root, state, exam):
+    # evidence_gaps reads reports on disk, including unregistered work. Check
+    # every path it follows before use and flag work that still needs checkpoint.
+    _file(root, HISTORY)
+    unregistered = {}
+    for gate in ITEM_GATES + PAPER_GATES:
+        saved = state.get('checks', {}).get(gate, {})
+        path = _file(root, saved.get('path') or gate + '.json')
+        if not path.is_file():
+            continue
+        if gate == 'difficulty':
+            packet = _object(path).get('blind_packet') or {}
+            if packet.get('path'):
+                _file(root, packet['path'])
+        if record(root, path) != saved:
+            unregistered[gate] = 'unregistered'
+    gaps = evidence_gaps(root, state, exam)
+    for gate in gaps['attention']:
+        unregistered[gate] = gaps['gates'][gate]['status']
+    return unregistered
+
+
+def _proofs(root, state, exam, out):
+    """Find outstanding early crops using the same per-item bindings as proof."""
+    required = set(crop_required_ids(exam))
+    history = _file(root, HISTORY)
+    if history.is_file():
+        first = next((batch for batch in _object(history)['exams'].values() if batch), {})
+        if len(first) <= 6:
+            required.update(first)
+    hashes = [item_hashes(exam, role) for role in ROLES]
+    wanted = {qid: canonical_sha([h[qid] for h in hashes]) for qid in hashes[0]}
+    manifests = [_file(root, p.relative_to(root)) for p in root.glob('*/proof-manifest.json')]
+    # The newest proof of a given item supersedes older pending crops.
+    for path in sorted(manifests, key=lambda p: p.stat().st_mtime_ns, reverse=True):
+        manifest = _object(path)
+        if manifest.get('paper_id') != state['paper_id']:
+            continue
+        matches = {i for i, sha in manifest['item_sha256'].items() if i in wanted and wanted[i] == sha}
+        if not matches:
+            continue
+        pending = []
+        covered = matches.copy()
+        for role in ROLES:
+            report = _object(inside(root, path.parent / (role + '-items.json')))
+            if report['paper_id'] != state['paper_id'] or report['role'] != role:
+                raise ValueError(f'Wrong proof: {path.parent.name}/{role}')
+            parts = report['parts']
+            covered.intersection_update(i for part in parts for i in [part['id'], *part.get('covers', [])])
+            for part, key in zip(parts, crop_keys(parts)):
+                if not matches.intersection([part['id'], *part.get('covers', [])]):
+                    continue
+                image = _file(root, part['raster_path'])
+                if digest(image) != part['raster_sha256']:
+                    raise ValueError('Proof image changed: ' + part['raster_path'])
+                if part['status'] != 'pass' or not part.get('observations'):
+                    pending.append({'role': role, 'items': key, 'image': str(image)})
+        if pending:
+            out.update(proof_dir=str(path.parent), pending_crops=len(pending), next_crops=pending[:6])
+            return
+        for i in covered:
+            del wanted[i]
+    out['proof_recommended'] = [i for i in wanted if i in required][:4]
+
+
+def _page_plan(root, state):
+    for path in root.glob('*/page-plan.json'):
+        plan = _object(inside(root, path))
+        if (plan.get('kind') != 'hosted-page-plan' or plan.get('paper_id') != state['paper_id']
+                or plan.get('exam') != state['exam']):
+            continue
+        for role in ROLES:
+            saved = plan['specs'][role]
+            spec = _file(root, saved['path'])
+            if not spec.is_file() or record(root, spec) != saved:
+                break
+            body = _object(spec)
+            current_generated_spec(body, state)
+            hints = body.get('hints')
+            if hints and record(root, _file(root, hints['path'])) != hints:
+                break
+        else:
+            return str(path)
+    return None
+
+
+def _final_report(root, state, timing, out):
+    """Recognize a saved result, never make a delivery decision or rerender PDFs."""
+    path = _file(root, 'final-check.json')
+    if not path.is_file() or timing.get('active') or timing.get('paused'):
+        return False
+    result = _object(path)
+    if result.get('paper_id') != state['paper_id'] or result.get('status') != 'evidence-complete':
+        out['last_final_errors'] = result.get('errors', [])[:3]
+        return False
+    if result.get('errors') != [] or state['timing'] != record(root, _file(root, 'generation-timing.json')):
+        return False
+    for role in ROLES:
+        bundle = state['pdfs'][role]
+        for key in ('item_review', 'visual_review'):
+            if bundle[key] != record(root, _file(root, bundle[key]['path'])):
+                return False
+        copy = result['delivery'][role]
+        target = inside(root, root / copy['path'])
+        if (target.parent != root / 'delivery' or copy['checked_pdf'] != bundle['file']
+                or not target.is_file() or digest(target) != copy['sha256']):
+            return False
+    if 'practice' in result:
+        companion = result['practice']
+        out['practice'] = 'pending'
+        if companion.get('status') == 'ready':
+            target = inside(root, root / companion['path'])
+            if target.parent == root / 'delivery' and target.is_file() and digest(target) == companion['sha256']:
+                out['practice'] = 'unchanged'
+            else:
+                out['practice'] = 'missing-or-changed'
+    out['final_report'] = str(path)
+    return True
+
+
+def _inspect(root, requested, out):
+    def step(name, action, status='resume'):
+        if out.get('paused') and out.get('state'):
+            action = 'Resume with clock --operation resume on this state first. ' + action
+        return {**out, 'status': status, 'step': name, 'next_action': action}
+
+    path = _file(root, 'preflight.json')
+    if not path.is_file():
+        return step('preflight', 'Recover preflight.json or run prepare_hosted_run.py with the same paper ID and subject.')
+    preflight = _object(path)
+    out.update(paper_id=preflight['paper_id'], subject=preflight['subject'], review_mode=preflight.get('review_mode'),
+               require_independent_review=preflight.get('require_independent_review', False))
+    if 'record_sha256' in preflight:
+        bound = {k: v for k, v in preflight.items() if k != 'record_sha256'}
+        if hashlib.sha256(json.dumps(bound, ensure_ascii=False, sort_keys=True).encode()).hexdigest() != preflight['record_sha256']:
+            raise ValueError('preflight.json changed. Verify resources with prepare_hosted_run.py')
+    if preflight.get('status') != 'ready-for-authoring' or preflight.get('errors'):
+        out['errors'] = preflight.get('errors', [])[:3]
+        return step('preflight', preflight.get('next_action') or 'Resolve preflight errors before drafting.', 'attention')
+    _resources(root, preflight)
+
+    clock = _file(root, 'generation-timing.json')
+    timing = _object(clock)
+    if timing['paper_id'] != preflight['paper_id']:
+        raise ValueError('generation-timing.json belongs to another paper')
+    out.update(paused=bool(timing.get('paused')), phase=(timing.get('active') or timing.get('paused') or {}).get('phase'))
+    path = _file(root, 'exam.json')
+    saved = record(root, path) if path.exists() else None
+    selected, state = _state(root, requested, preflight, saved, record(root, clock))
+    if selected:
+        out['state'] = str(selected)
+    exam = _object(path) if saved else {'questions': [], 'answers': []}
+    if saved:
+        _same_paper(exam['metadata'], preflight, path.name)
+    elif state.get('exam') or state.get('pdfs'):
+        raise ValueError('Recover the missing exam.json for this checkpoint before continuing')
+    _progress(root, preflight, exam, out)
+    if not selected or saved != state.get('exam'):
+        if saved:
+            return step('checkpoint', 'Verify the uncheckpointed exam.json. Replay only the identical interrupted batch '
+                        'or checkpoint the confirmed changes on the latest state. Preserve all reviews.')
+        return step('checkpoint', 'Inspect the preflight proof images once, then checkpoint --phase authoring.')
+    if out.get('plan_errors'):
+        return step('plan', 'Reconcile paper-plan.json with the saved work and run check_paper_plan.py. Keep valid items.')
+    progress = out['progress']
+    if not saved:
+        if progress['planned'] is None:
+            return step('plan', 'Create paper-plan.json with check_paper_plan.py --skeleton, complete it and check it.')
+        return step('author', 'Save the first original batch with append_items.py --plan and review its proof.')
+
+    identity = content_identity(root, state)
+    lock = _file(root, 'content-lock.json')
+    out['content_lock'] = ('absent' if not lock.exists() else
+                           'matches' if _object(lock)['identity'] == identity else 'changed')
+    attention = out['evidence_attention'] = _evidence(root, state, exam)
+    pdfs = state.get('pdfs', {})
+    if pdfs and set(pdfs) != set(ROLES):
+        raise ValueError('Incomplete review state. Recover both booklet records')
+    current = bool(pdfs) and all(b.get('exam_sha256') == saved['sha256'] for b in pdfs.values())
+    out['booklets'] = 'stale' if pdfs else 'absent'
+    if current:
+        from prepare_hosted_review import pending_reviews
+        pending = pending_reviews(selected)
+        out.update(booklets='current', pending_reviews=pending['counts'])
+        blocked = {}
+        for role, bundle in pdfs.items():
+            scan = _object(_file(root, bundle['inspection']['path']))
+            pages = [p['page'] for p in scan['pages'] if 'large-bottom-void-review' in p['issues']
+                     or p['page'] in scan.get('blocking_pages', [])]
+            if pages:
+                blocked[role] = pages
+        if blocked:
+            out['repair_before_review'] = blocked
+            return step('repair-pages', 'Keep existing observations and repair the indicated inspection defects before '
+                        'further review. Plan and rebuild from this state into a new directory.')
+        if pending['review_batches']:
+            out['next_batch'] = pending['review_batches'][0]
+            return step('review-pages', 'Inspect unresolved pages and crops at readable scale. Record real findings '
+                        'with record-review --state before repairing this build.')
+    elif out['content_lock'] != 'matches':
+        _proofs(root, state, exam, out)
+        if out.get('pending_crops'):
+            return step('review-proof', 'Inspect pending crops and record actual findings with record-review --proof.')
+        if out.get('proof_recommended'):
+            return step('proof', 'Project specs from exam.json and proof the listed items in a new output directory.')
+    if progress.get('remaining'):
+        return step('author', 'Resolve saved batch checks, then author the next missing IDs with append_items.py.')
+    if progress['planned'] is None and not current and out['content_lock'] == 'absent':
+        return step('plan', 'Recover paper-plan.json or check the original slot plan against saved IDs before continuing.')
+    if 'stale' in attention.values():
+        drafts = [g for g, v in attention.items() if v == 'stale' and _file(root, g + '.draft.json').is_file()]
+        if drafts:
+            out['existing_drafts'] = drafts
+            return step('review-content', 'Preserve existing drafts. Verify their exam hashes and complete only pending '
+                        'reviews before saving the actual gate reports. Do not overwrite work with refresh-evidence.')
+        return step('refresh-evidence', 'Use refresh-evidence to retain unchanged rows. Review changed items and paper gates.')
+    if attention:
+        if set(attention.values()) == {'unregistered'}:
+            return step('checkpoint', 'Register the saved reports with checkpoint --state. Keep the original reviews.')
+        return step('review-content', 'Finish the indicated checks and real answer-free review. Checkpoint the reports.')
+    if out['content_lock'] != 'matches':
+        return step('lock-content', 'Resolve contract problems and lock-content after review. Include --reason for a correction.')
+    if not current:
+        plan = _page_plan(root, state)
+        if not plan:
+            return step('plan-pages', 'Generate current specs, then use plan to measure both booklets before building.')
+        out['page_plan'] = plan
+        return step('build', 'Resolve pagination issues, then build from these specs and the latest state into a new directory.')
+    if _final_report(root, state, timing, out):
+        if out.get('practice') in ('pending', 'missing-or-changed'):
+            return step('practice', 'If the optional practice file is needed, resolve its error and finalize --practice '
+                        'again on this state. Verify the PDF pair separately before handoff.')
+        return step('verify-final', 'Run check_hosted_run.py on this state before handoff. Use the original delivery copies '
+                    'only if verification succeeds.', 'final-report-found')
+    return step('finalize', 'Resolve any remaining errors, then finalize on this state. Only finalize prepares delivery copies.')
+
+
+def status(run_dir, state=None):
+    """Return compact continuation guidance. No report, state or timer is updated."""
+    out = {'reviews_approved_by_tool': False}
+    try:
+        return _inspect(Path(run_dir).resolve(), state, out)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError, RuntimeError) as exc:
+        return {**out, 'status': 'attention', 'step': 'recover', 'errors': [str(exc)],
+                'next_action': 'Resolve the named artifact or select the correct --state. Preserve saved work and reviews.'}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--run-dir', required=True, type=Path)
+    parser.add_argument('--state', type=Path, help='Latest returned review state if more than one is possible')
+    result = status(**vars(parser.parse_args()))
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 2 if result['status'] == 'attention' else 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
+</canonical-source>
+
 <canonical-source path="scripts/hosted_subject_gates.py">
 #!/usr/bin/env python3
 """Run every subject's structural validator on the saved exam, on any surface.
@@ -73796,6 +74999,8 @@ from __future__ import annotations
 from collections import Counter
 import re
 
+from answer_key_patterns import (answer_pattern_errors, choice_key, choice_labels, choice_options,
+                                 option_text, option_text_errors)
 from validate_literacy_load import SUBJECT_FLOORS, validate as literacy_report
 
 LITERACY_SUBJECTS = set(SUBJECT_FLOORS)
@@ -73815,45 +75020,69 @@ def _is_full_paper(exam, subject):
     return len(exam.get('questions') or []) >= minimum
 
 
-def _option_text(option):
-    text = option.get('text') if isinstance(option, dict) else None
-    return text['rich'] if isinstance(text, dict) and set(text) == {'rich'} else text
-
-
 def answer_explanation_errors(exam):
-    """Explanations that could not have been written for this item."""
+    """Check saved keys against the actual choices, then check the explanatory prose."""
     questions = [q for q in exam.get('questions') or [] if isinstance(q, dict)]
-    answers = {a.get('question_id'): a for a in exam.get('answers') or [] if isinstance(a, dict)}
+    records = [a for a in exam.get('answers') or [] if isinstance(a, dict)]
+    answers = {a.get('question_id'): a for a in records}
+    counts = Counter(a.get('question_id') for a in records)
     errors = []
     reasoning_texts = Counter()
+    math = _subject(exam) in {'數學A', '數學B'}
     for question in questions:
         answer = answers.get(question.get('id')) or {}
+        number = question.get('number') or question.get('id')
+        options = choice_options(question)
+        choice = question.get('type') in ('single_choice', 'multiple_choice')
+        if choice:
+            try:
+                labels = choice_labels(question)
+            except ValueError as exc:
+                errors.append(f'Q{number}: {exc}')
+                continue
+            errors.extend(f'Q{number}: {message}' for message in option_text_errors(labels, options))
+            if counts[question.get('id')] != 1:
+                errors.append(f'Q{number}: expected exactly one answer record for {question.get("id")}')
+                continue
+            try:
+                selected = choice_key(question, answer.get('final_answer'))
+            except ValueError as exc:
+                errors.append(f'Q{number}: {exc}')
+                continue
+        # A worked formula need not repeat the answer text in words.
+        if math:
+            continue
         reasoning = answer.get('reasoning') or []
         joined = ' '.join(str(step) for step in reasoning if isinstance(step, (str, dict))).strip()
         if joined:
             reasoning_texts[re.sub(r'\s+', ' ', joined.lower())] += 1
-        options = question.get('options') or []
-        labels = {str(o.get('label')) for o in options if isinstance(o, dict)}
-        key = answer.get('final_answer')
-        number = question.get('number') or question.get('id')
         if options and joined:
+            if not choice:
+                labels = [str(o.get('label')) for o in options if isinstance(o, dict)]
             # A reordered option list leaves stale numbers in prose: 「選項（3）」 must exist.
-            cited = set(re.findall(r'選項\s*[（(]\s*([A-Za-z0-9]{1,2})\s*[）)]', joined))
+            cited = set(re.findall(r'選(?:項)?\s*[（(]\s*([A-Za-z0-9]{1,2})\s*[）)]', joined))
             stale = sorted(c for c in cited if c not in labels)
             if stale:
                 errors.append(f'Q{number}: the explanation cites option(s) {", ".join(stale)} that are not printed labels '
                               f'({", ".join(sorted(labels))}); options were reordered after the explanation was written')
-        if options and question.get('type') == 'single_choice':
-            if str(key) not in labels:
-                errors.append(f'Q{number}: single-choice key {key!r} is not a printed option label')
-            elif joined:
-                chosen = next((_option_text(o) for o in options if str(o.get('label')) == str(key)), None)
-                if isinstance(chosen, str) and chosen.strip():
-                    words = [w for w in re.findall(r"[A-Za-z][A-Za-z'’-]+", chosen) if len(w) > 3]
-                    cjk = re.findall(r'[㐀-鿿]{2,}', chosen)
-                    if (words or cjk) and not any(w.lower() in joined.lower() for w in words) \
-                            and not any(c in joined for c in cjk):
-                        errors.append(f'Q{number}: the explanation never names the selected option ({chosen[:40]})')
+        if joined and question.get('type') == 'single_choice':
+            chosen = option_text(options[labels.index(selected[0])])
+            if isinstance(chosen, str) and chosen.strip():
+                words = [w for w in re.findall(r"[A-Za-z][A-Za-z'’-]+", chosen) if len(w) > 3]
+                cjk = re.findall(r'[㐀-鿿]{2,}', chosen)
+                # A paraphrase may share no literal words with a long option.
+                # Require either text evidence or an explicit matching selection.
+                # Count affirmative conclusions only. "若選(A)" and
+                # "不可選(A)" discuss distractors, even at the end of a line.
+                named = re.findall(
+                    r'(?:^|[，。！？、；：,!?;\n]|因此|故|所以|可知|由此可知)\s*'
+                    r'(?:應選|選擇|選|答案(?:為|是|選)?)[：:\s]*[（(]\s*([A-Za-z0-9]{1,2})\s*[）)]',
+                    joined)
+                if named and named[-1] in labels and named[-1] != selected[0]:
+                    errors.append(f'Q{number}: explanation selects ({named[-1]}) but the answer is ({selected[0]})')
+                if not named and (words or cjk) and not any(w.lower() in joined.lower() for w in words) \
+                        and not any(c in joined for c in cjk):
+                    errors.append(f'Q{number}: the explanation never names the selected option ({chosen[:40]})')
     for text, count in reasoning_texts.items():
         if count >= BOILERPLATE_MIN_ITEMS:
             errors.append(f'{count} items share one identical explanation ("{text[:60]}…"): write each item\'s actual reasoning')
@@ -73966,9 +75195,7 @@ def subject_gate_errors(exam, *, root=None, science_spec=None, authoring=False):
                 errors.extend('grounding: ' + e for e in grounding_item_errors(question, subject, sources))
     if subject == '國綜':
         errors.extend('quotes: ' + e for e in material_quote_errors(exam))
-    if subject not in {'數學A', '數學B'}:
-        errors.extend('answers: ' + e for e in answer_explanation_errors(exam))
-    from answer_key_patterns import answer_pattern_errors
+    errors.extend('answers: ' + e for e in answer_explanation_errors(exam))
     errors.extend('answer-key: ' + e for e in answer_pattern_errors(exam, require_full=not (full or authoring)))
     return errors
 
@@ -74389,7 +75616,12 @@ import re
 SVG_METADATA = re.compile(r'\s*<metadata\b.*?</metadata>', re.S)
 SVG_DATE = re.compile(r'\s*<dc:date>[^<]*</dc:date>')
 SVG_ID = re.compile(r'\bid="([^"]+)"')
-PDF_ID = re.compile(rb'/ID *\[ *<([0-9A-Fa-f]+)> *<([0-9A-Fa-f]+)> *\]')
+# MuPDF writes each random /ID entry as a hex string <...> or, when the bytes allow, a
+# literal string (...); matching only the hex form left 3% of re-exports with their
+# random ID and a different hash (CI, 2026-09-28).
+_PDF_STRING = rb'(?:<[0-9A-Fa-f]*>|\((?:\\.|[^\\()])*\))'
+PDF_ID = re.compile(rb'/ID *\[ *' + _PDF_STRING + rb' *' + _PDF_STRING + rb' *\]', re.S)
+PDF_FIXED_ID = b'/ID[<' + b'0' * 32 + b'><' + b'0' * 32 + b'>]'
 
 
 def normalize_svg(text: str) -> str:
@@ -74416,10 +75648,9 @@ def normalize_pdf(data: bytes) -> bytes:
             raise ValueError('Not a PDF figure')
         document.set_metadata({'creationDate': '', 'modDate': '', 'producer': '', 'creator': ''})
         rewritten = document.tobytes(garbage=4, deflate=True)
-    # Same-length zero IDs keep every byte offset valid; /ID is optional for
-    # an unencrypted file, so readers accept a constant value.
-    return PDF_ID.sub(lambda m: b'/ID[<' + b'0' * len(m.group(1)) + b'><' + b'0' * len(m.group(2)) + b'>]',
-                      rewritten)
+    # The trailer follows the xref table, so a fixed ID moves no byte offset; /ID
+    # is optional for an unencrypted file, so readers accept a constant value.
+    return PDF_ID.sub(lambda m: PDF_FIXED_ID, rewritten)
 
 
 def normalize(path: Path, output: Path | None = None) -> dict:
@@ -74972,6 +76203,97 @@ def pending_note():
     return {'status': 'pending', 'observations': ''}
 
 
+def _review_queue(root, role, scan, visual, items):
+    """List only unresolved work. Crop ordinals are assigned before filtering."""
+    queue = {'pages': [], 'items': []}
+    notes = {'pages': {}, 'items': {}}
+    batches = []
+    pages = {row['page']: row for row in visual['pages']}
+    expected = set(range(1, scan['page_count'] + 1))
+    if (set(pages) != expected or len(visual['pages']) != len(expected)
+            or {row['page'] for row in scan['pages']} != expected or len(scan['pages']) != len(expected)):
+        raise ValueError(f'{role}: incomplete page review records')
+    by_page = {}
+    for part, key in zip(items['parts'], crop_keys(items['parts'])):
+        if part['page'] not in pages:
+            raise ValueError(f'{role}: unknown page for crop {key}')
+        by_page.setdefault(part['page'], []).append((key, part))
+
+    def passed(row):
+        return row.get('status') == 'pass' and bool((row.get('observations') or '').strip())
+
+    for page in scan['pages']:
+        number = page['page']
+        row = pages[number]
+        if row['raster_sha256'] != page['raster_sha256']:
+            raise ValueError(f'{role}: page {number} review belongs to a different raster')
+        findings = row.get('issue_dispositions', {})
+        unresolved = any(findings.get(issue, {}).get('decision') != 'justified'
+                         or not findings[issue].get('reason') for issue in page['issues'])
+        images = []
+        if not passed(row) or unresolved:
+            images.append(('pages', str(number), page['raster_path']))
+        for key, part in by_page.get(number, []):
+            # A separate finding on a text-only crop takes precedence over the
+            # general page review. Blank crops wait for their pending page.
+            via_page = (part.get('review_via') == 'page' and not passed(row)
+                        and part.get('status') == 'pending' and not part.get('observations'))
+            if not passed(part) and not via_page:
+                images.append(('items', key, part['raster_path']))
+        for kind, key, path in images:
+            queue[kind].append(str((root / path).resolve()))
+            notes[kind][key] = pending_note()
+        for start in range(0, len(images), REVIEW_BATCH_IMAGES):
+            chunk = images[start:start + REVIEW_BATCH_IMAGES]
+            batches.append({'role': role, 'page': number,
+                            'images': [str((root / path).resolve()) for _, _, path in chunk],
+                            'record_as': [{kind: key} for kind, key, _ in chunk]})
+    return queue, batches, notes
+
+
+def pending_reviews(state_path):
+    """Read current review reports without changing clocks, bindings or observations.
+
+    Human reports can be edited between checkpoints; check their PDF bindings,
+    the actual frozen files and every image. Only finalize can authorize delivery.
+    """
+    state_path = Path(state_path).resolve()
+    root = state_path.parent
+    state = json.loads(state_path.read_text(encoding='utf-8-sig'))
+
+    def artifact(path, expected=None):
+        target = (root / path).resolve()
+        if not target.is_relative_to(root) or not target.is_file():
+            raise ValueError('Missing or external review artifact: ' + str(path))
+        if expected is not None and sha(target) != expected:
+            raise ValueError('Changed review artifact: ' + str(path))
+        return target
+
+    exam = state['exam']
+    artifact(exam['path'], exam['sha256'])
+    queue, batches, template, counts = {}, [], {}, {}
+    for role in ('question', 'solution'):
+        bundle = state['pdfs'][role]
+        if bundle['exam_sha256'] != exam['sha256']:
+            raise ValueError(f'{role}: PDF predates content revision')
+        pdf = bundle['file']
+        artifact(pdf['path'], pdf['sha256'])
+        reports = {}
+        for key in ('inspection', 'visual_review', 'item_review'):
+            record = bundle[key]
+            path = artifact(record['path'], record['sha256'] if key == 'inspection' else None)
+            reports[key] = json.loads(path.read_text(encoding='utf-8-sig'))
+            if reports[key]['pdf_sha256'] != pdf['sha256']:
+                raise ValueError(f'{role}: {key} belongs to a different PDF')
+        scan, items = reports['inspection'], reports['item_review']
+        for row in scan['pages'] + items['parts']:
+            artifact(row['raster_path'], row['raster_sha256'])
+        queue[role], chunks, template[role] = _review_queue(root, role, scan, reports['visual_review'], items)
+        batches.extend(chunks)
+        counts[role] = {kind: len(paths) for kind, paths in queue[role].items()}
+    return {'review_queue': queue, 'review_batches': batches, 'pending_template': template, 'counts': counts}
+
+
 def mark_page_reviewed_parts(parts, exam, role=None):
     """Text-only crops are read on their page; the decision comes from the exam."""
     required = crop_required_ids(exam, role)
@@ -74995,7 +76317,8 @@ def propagate_page_reviews(parts, page_rows):
     settled = 0
     for part in parts:
         row = rows.get(part.get('page'))
-        if part.get('review_via') != 'page' or part.get('status') == 'pass' or not row:
+        if (part.get('review_via') != 'page' or part.get('status') != 'pending'
+                or part.get('observations') or not row):
             continue
         if row.get('status') == 'pass' and row.get('observations'):
             part.update(status='pass', observations=f"text-only item read on page {part['page']}: {row['observations']}",
@@ -75320,24 +76643,8 @@ def prepare(state_path, pairs, output, *, render_identity=None):
                                 'inspection':save(role+'-inspection.json',scan),
                                 'item_review':save(role+'-items.json',items),
                                 'visual_review':save(role+'-review.json',visual)}
-            # Absolute image paths: the helper's working directory is not the run.
-            absolute=lambda relative:str((root/relative).resolve())
-            keys={id(part):key for part,key in zip(items['parts'],crop_keys(items['parts']))}
-            queue[role]={'pages':[absolute(p['raster_path']) for p,row in zip(scan['pages'],visual['pages']) if row['status']!='pass'],
-                         'items':[absolute(p['raster_path']) for p in items['parts']
-                                  if p['status']!='pass' and p.get('review_via')!='page']}
-            notes=template.setdefault(role,{'pages':{},'items':{}})
-            for p,row in zip(scan['pages'],visual['pages']):
-                images=([(absolute(p['raster_path']),{'pages':str(p['page'])})] if row['status']!='pass' else [])+[
-                    (absolute(part['raster_path']),{'items':keys[id(part)]})
-                    for part in by_page.get(p['page'],[]) if part['status']!='pass' and part.get('review_via')!='page']
-                for _,target in images:
-                    (kind,key),=target.items()
-                    notes[kind][key]=pending_note()
-                for start in range(0,len(images),REVIEW_BATCH_IMAGES):
-                    chunk=images[start:start+REVIEW_BATCH_IMAGES]
-                    batches.append({'role':role,'page':p['page'],'images':[path for path,_ in chunk],
-                                    'record_as':[target for _,target in chunk]})
+            queue[role],chunks,template[role]=_review_queue(root,role,scan,visual,items)
+            batches.extend(chunks)
             index.append('<h2>'+role+'</h2>')
             retained_html=[]
             for label,rows,reviews in [('頁',scan['pages'],visual['pages']),('題目區塊',items['parts'],items['parts'])]:
@@ -75542,7 +76849,7 @@ def supplied_font(path, run_dir):
     record = {'path': str(chosen.resolve()), 'source': 'supplied' if face is None else 'supplied-collection-face',
               'sha256': digest(chosen)}
     if face:
-        record.update(face=face, collection=str(path.resolve()))
+        record.update(face=face, collection=str(path.resolve()), collection_sha256=digest(path))
     region = region_of(sfnt_names(chosen.read_bytes()))
     if region in ('jp', 'sc', 'kr'):
         record['regional_form_note'] = (f'{chosen.name} draws {region.upper()} glyph forms; keep going, say so in the '
@@ -75575,7 +76882,9 @@ def authoring_requirements(subject):
         'shared stimulus, subject_innovation_review',
     ]
     by_subject = {
-        '國綜': ['Q1 pairs two different look-alike characters in four-character phrases; Q2 錯別字 sentences >= 16 characters; '
+        '國綜': ['Follow check_paper_plan.py --skeleton: q32-2 is one 4-point prompt with two criteria. Keep the shared '
+               'number_stem on the first subpart and the unique answer_label of each skeleton.',
+               'Q1 pairs two different look-alike characters in four-character phrases; Q2 錯別字 sentences >= 16 characters; '
                '排序 is 古文; 填詞 quotes an attributed work with two candidates per slot; every 題組 prints 改寫自 作者〈篇名〉 or '
                'the 文言 title; >= 30 attribution tokens; absolute-word options <= 12%; one ①②研判 single-choice item; '
                'stems quote 「…」 exactly as the material prints it; options one per line unless four options <= 16 chars'],
@@ -75585,7 +76894,8 @@ def authoring_requirements(subject):
                'curriculum codes per item',
                'each discipline spreads over at least three 108 主題 letters (official 4-7 chapters a year) and no chapter '
                'above six items; Q1-36: 12-19 多選 (應選2項 or 應選3項 only) in four nine-item discipline blocks; Q37-56..60: six 題組 of 3-6 '
-               'items, each with a 非選, 3-9 單選, 5-10 多選, 8-9 非選; metadata.natural_choice_form_contract records the '
+               'items, each with a 非選, 3-9 單選, 5-10 多選, 8-9 非選; retain layout_contract_version 5 from the plan. '
+               'metadata.natural_choice_form_contract records the '
                'actual counts (official 111-115 bands, not the 115 mix alone)'],
         '數學A': ['item_spec.scope_codes: 108 codes from templates/current-gsat-math-scope.json on every item (validate_math_context '
                 'fails without them); five options (1)-(5); stems without method hints or disclaimers'],
@@ -75607,7 +76917,8 @@ def authoring_requirements(subject):
                'printed form (official 111-115 bands): 第壹部分 35-46 單選 of 2 points with (A)-(D), 第貳部分 21-29 numbered items '
                'in 8-11 題組 with 11-19 單選 and 9-11 非選, 64-67 items, no 多選; curriculum codes spread over 臺灣史／中國與東亞／'
                '世界史 (歷A-F／G-J／K-O), 地理技能／系統／視野 (地A／B／C) and at least three 公民 主題 with four 公B items'],
-        '英文': ['ten official headings with A-D labels; passage lengths in the official bands; two recent passages carrying six '
+        '英文': ['Keep cloze options on each member. For fill_in use the objective offline anchor. '
+               'ten official headings with A-D labels; passage lengths in the official bands; two recent passages carrying six '
                'items; composition prompt in Chinese with 提示/第一段/第二段 and a picture; unpatterned answer keys',
                'vocabulary stems 13-24 words; reading 35-46 with 2-4 refer-to/closest-in-meaning items, one global item and at '
                'most four is-true/NOT checks; mixed 47-50 = 4-point fill/short pair + 4-point 多選 + 2-point 簡答; 中譯英 18-28 字 each',
@@ -75772,7 +77083,7 @@ def cache_inputs(font):
             'helpers': {name: digest(scripts / name) for name in PREFLIGHT_DEPENDENCIES}}
 
 
-def cached_ready(previous, report, run_dir, font, calibration):
+def cached_ready(previous, report, run_dir, requested, calibration):
     """Reuse only intact readiness proofs; never touch a resumed paper's clock."""
     if not previous or previous.get('status') != 'ready-for-authoring' or previous.get('errors'):
         return False
@@ -75780,12 +77091,33 @@ def cached_ready(previous, report, run_dir, font, calibration):
         if previous.get(key) != report.get(key):
             return False
     try:
-        if previous.get('cache_inputs') != cache_inputs(font):
-            return False
         # Detect a changed preflight record before trusting its artifact table.
         bound = {k: v for k, v in previous.items() if k != 'record_sha256'}
         if previous.get('record_sha256') != hashlib.sha256(
                 json.dumps(bound, ensure_ascii=False, sort_keys=True).encode()).hexdigest():
+            return False
+        # Verify saved faces before doing any font discovery. Re-selecting fonts
+        # here would rewrite local copies and retry two downloads on every resume.
+        body = previous['body_font']
+        font = (run_dir / body['path']).resolve()
+        if not font.is_relative_to(run_dir) and body['source'] != 'supplied':
+            return False
+        if requested:
+            requested = Path(requested).resolve()
+            if body.get('collection'):
+                if str(requested) != body['collection'] or digest(requested) != body['collection_sha256']:
+                    return False
+            elif requested != font and not body.get('supplied_font_ignored'):
+                return False
+        inputs = cache_inputs(font)
+        if previous.get('cache_inputs') != inputs or body['sha256'] != inputs['font']['sha256']:
+            return False
+        kai = previous['kai_font']
+        if 'path' in kai:
+            face = (run_dir / kai['path']).resolve()
+            if not face.is_relative_to(run_dir) or digest(face) != kai['sha256']:
+                return False
+        elif not kai.get('unavailable') or (run_dir / 'fonts' / 'TW-Kai-98_1.ttf').is_file():
             return False
         def intact(record, expected):
             path = run_dir / expected
@@ -75908,9 +77240,6 @@ def prepare(subject, run_dir, paper_id, font, *, resource_pdf=None, local_root=N
         if require_independent_review and review_mode != 'independent-context':
             raise ValueError('Explicit independent review requirement needs an actual separate reviewer; resolve before authoring')
         calibration = snapshot(subject)
-        font, report['body_font'] = body_font(run_dir, font)
-        report['kai_font'] = kai_font_record(run_dir)
-        report['authoring_requirements'] = authoring_requirements(subject)
         if timing.is_file() and cached_ready(previous_preflight, report, run_dir, font, calibration):
             clock = json.loads(timing.read_text(encoding='utf-8-sig'))
             if clock.get('paper_id') != paper_id:
@@ -75923,6 +77252,9 @@ def prepare(subject, run_dir, paper_id, font, *, resource_pdf=None, local_root=N
                 {k: v for k, v in resumed.items() if k != 'record_sha256'},
                 ensure_ascii=False, sort_keys=True).encode()).hexdigest()
             return resumed
+        font, report['body_font'] = body_font(run_dir, font)
+        report['kai_font'] = kai_font_record(run_dir)
+        report['authoring_requirements'] = authoring_requirements(subject)
         transition(timing, paper_id, 'reference_preflight')
         calibration_digest = save(run_dir / 'calibration.json', calibration)
         report['calibration'] = {'path': 'calibration.json', 'sha256': calibration_digest}
@@ -76520,7 +77852,7 @@ from hosted_subject_gates import subject_gate_errors
 from hosted_evidence_refresh import AUTHOR_ONLY_QUESTION_FIELDS, AUTHOR_ONLY_ANSWER_FIELDS
 from prepare_hosted_review import (prepare, item_hashes, annotate_parts, projected, REVIEW_BATCH_IMAGES,
                                    refresh_review_hashes, canonical_sha, crop_keys, pending_note,
-                                   propagate_page_reviews, retain_parts, review_sources, Renderings)
+                                   propagate_page_reviews, retain_parts, review_sources, pending_reviews, Renderings)
 from check_hosted_run import check, ITEM_GATES, PAPER_GATES
 from hosted_evidence_refresh import record_history, evidence_gaps, refresh as refresh_drafts, figure_selfcheck
 from fetch_hosted_template_assets import DEFAULT_MAP
@@ -76856,11 +78188,12 @@ def build(state_path, question_spec, solution_spec, font, output, *, year,
                 asset_inputs[asset_path.relative_to(root).as_posix()] = asset['sha256']
     # Same-byte cache includes every portable helper: renderer fixes invalidate it.
     scripts = Path(__file__).resolve().parent
+    rendering = render_identity(Path(font), Path(reading_font) if reading_font else None, kai_font)
     identity = {'exam': state['exam'], 'paper_id': state['paper_id'], 'subject': subject,
                 'review_mode': state.get('review_mode'),
                 'require_independent_review': state.get('require_independent_review', False),
                 'specs': {role: record(root, path) for role, path in specs.items()},
-                'font': digest(font), 'reading_font': digest(reading_font) if reading_font else None,
+                'render_identity': rendering,
                 'year': str(year), 'title': title, 'running_name': running_name,
                 'assets': {p.name: digest(p) for p in sorted(assets.glob('*.pdf'))},
                 'body_assets': asset_inputs, 'template_map': digest(DEFAULT_MAP),
@@ -76889,12 +78222,24 @@ def build(state_path, question_spec, solution_spec, font, output, *, year,
             if (bundle.get('exam_sha256') != state['exam']['sha256'] or
                     bundle.get('file') != record(root, output / (role + '.pdf'))):
                 raise ValueError('Cached review state belongs to different PDF bytes')
-            for name in ('inspection', 'visual_review', 'item_review'):
-                path = inside(root, root / bundle[name]['path'])
-                if read(path).get('pdf_sha256') != bundle['file']['sha256']:
-                    raise ValueError('Cached review belongs to a different PDF: ' + name)
+        # The first build's queue is a snapshot. A partial record-review can
+        # settle both pages and crops without changing the immutable booklets.
+        pending = pending_reviews(candidate)
+        template = pending.pop('pending_template')
+        target = inside(root, review_output / 'observations-template.json')
+        if not target.is_file() or read(target) != template:
+            target = inside(root, review_output / f'observations-pending-{canonical_sha(template)[:16]}.json')
+            if target.exists() and read(target) != template:
+                raise ValueError('Preserve the edited observations under a new name: ' + str(target))
+            if not target.exists():
+                save(target, template)
+        result = {**manifest['result'], **pending, 'observations_template': str(target),
+                  'state': str(candidate), 'continue_from_state': str(candidate),
+                  'index': str(review_output / 'index.html'), 'page_plan': str(output / 'page-plan.json')}
+        if not pending['review_batches'] and not result.get('reflow_before_review'):
+            result['next'] = 'No pending visual entries. Complete any outstanding evidence and run finalize.'
         event(root, 'build', started, cache_hit=True)
-        return {**manifest['result'], 'cache_hit': True}
+        return {**result, 'cache_hit': True}
     if review_output.exists() or candidate.exists():
         raise ValueError('Review output already exists; choose a new build name')
     transition(root / 'generation-timing.json', state['paper_id'], 'render_repair')
@@ -76915,8 +78260,7 @@ def build(state_path, question_spec, solution_spec, font, output, *, year,
         'scope': 'Measured pagination and risk queue; not a density or visual approval',
         'booklets': {role: {'plan': read(layout)['page_plan'], 'blocks': read(layout)['blocks']}
                      for role, (_, _, layout) in pairs.items()}})
-    result = prepare(state_path, pairs, review_output,
-                     render_identity=render_identity(Path(font), Path(reading_font) if reading_font else None, kai_font))
+    result = prepare(state_path, pairs, review_output, render_identity=rendering)
     transition(root / 'generation-timing.json', state['paper_id'], 'visual_qa')
     reviewed = read(candidate)
     reviewed['timing'] = record(root, root / 'generation-timing.json')
@@ -77174,7 +78518,7 @@ MARKUP_TAG = re.compile(r'<(/?)(sup|sub|i|em|b|strong|u)>')
 LATEX_SCRIPT = re.compile(r'[A-Za-z0-9)\]]_\{|\^\{|(?<![A-Za-z])[A-Za-z]_[A-Za-z0-9]')
 INVISIBLE_CHARS = re.compile('[⁠﻿​­‌‍]')
 # A leading U+3000 is the customary paragraph indent; one inside a sentence is not.
-FULL_WIDTH_SPACE_INSIDE = re.compile('(?<=[^\s　])　(?=[^\s　])')
+FULL_WIDTH_SPACE_INSIDE = re.compile(r'(?<=[^\s　])　(?=[^\s　])')
 ASSET_TOKEN = re.compile(r'\{\{asset:([^{}]+)\}\}')
 # The body prints 11pt text on a 1.65 line box: a taller inline image overlaps
 # the line above it. Vector art prints at three times its size, so a raster
@@ -77198,6 +78542,9 @@ def asset_issues(path, asset, *, inline):
     try:
         with pymupdf.open(path) as source:
             box, raster = source[0].rect, not source.is_pdf and path.suffix.lower() != '.svg'
+            # Page.rect is a physical size in points. The sampling check must
+            # use decoded pixels, even when a PNG declares a very high DPI.
+            pixels = pymupdf.Pixmap(str(path)).width if raster else None
     except Exception as exc:  # MuPDF raises its own error types for unreadable artwork
         return [f'cannot be opened as a figure: {exc}']
     if not box.width or not box.height:
@@ -77208,8 +78555,8 @@ def asset_issues(path, asset, *, inline):
         found.append(f'prints {height:.0f} pt tall and overlaps the line above; use width_pt '
                      f'{INLINE_ASSET_LINE_PT * box.width / box.height:.0f} or less for one line, '
                      'or print it as the item\'s own figure')
-    if raster and box.width < RASTER_PIXELS_PER_PT * width:
-        found.append(f'is {box.width:.0f} px for {width:.0f} printed pt and prints blurred; export it at '
+    if raster and pixels < RASTER_PIXELS_PER_PT * width:
+        found.append(f'is {pixels} px for {width:.0f} printed pt and prints blurred; export it at '
                      'three times the printed width, or save the figure as SVG or a one-page PDF')
     return found
 
@@ -77492,6 +78839,35 @@ def attach_assets(block, record_, where, body_width, hint, *, figure_key, positi
         block['assets'] = assets
 
 
+def cloze_paragraphs(segment, members, where):
+    """Project Q11–20 choices from the items; verify any legacy inline rows."""
+    rows = {}
+    for item in members:
+        n = item.get('number')
+        if n not in range(11, 21) or not item.get('suppress_question_display') or f'[[{n}]]' not in segment:
+            continue
+        options = item.get('options') or []
+        if [option_label(o['label']) for o in options] != ['(A)', '(B)', '(C)', '(D)']:
+            raise ValueError(f'{where}: cloze {n} requires four choices (A) through (D)')
+        rows[n] = f'{n}. ' + ' '.join(f'{option_label(o["label"])} {o["text"]}' for o in options)
+    if not rows:
+        return paragraphs_of(segment)
+    # A single line break before a numbered row also counts. A half-written
+    # group must never silently suppress the remaining rows or print stale ones.
+    segment = re.sub(r'\r?\n[ \t]*(?=1[1-9]\.\s*\(A\)|20\.\s*\(A\))', '\n\n', segment)
+    passage, seen = [], set()
+    for paragraph in paragraphs_of(segment):
+        match = re.match(r'\s*(1[1-9]|20)\.\s*\(A\)', paragraph)
+        if not match:
+            passage.append(paragraph)
+            continue
+        n = int(match[1])
+        if n in seen or n not in rows or ' '.join(paragraph.split()).replace('.(', '. (', 1) != ' '.join(rows[n].split()):
+            raise ValueError(f'{where}: cloze {n} option row is duplicated or differs from item options')
+        seen.add(n)
+    return passage + list(rows.values())
+
+
 def english_segment(owner, segment, members, where, layout):
     """A passage with gaps, its option bank, and cloze rows as aligned choices."""
     by_number = {m.get('number'): m for m in members}
@@ -77503,7 +78879,7 @@ def english_segment(owner, segment, members, where, layout):
                            **({'indent': True} if layout == 'prose' else {})})
             paragraphs.clear()
 
-    for index, text_ in enumerate(paragraphs_of(segment)):
+    for index, text_ in enumerate(cloze_paragraphs(segment, members, where)):
         row = re.match(r'\s*(\d{1,2})\.\s*(\(A\).*)', text_, re.S)
         member = by_number.get(int(row.group(1))) if row else None
         options = (member or {}).get('options') or []
@@ -77706,6 +79082,10 @@ def project_specs(exam, hints, body_width):
             split = (q.get('allow_page_split') or (kind == 'constructed' and len(paragraphs_of(prompt)) > 1 and
                                                    plain_length(block['text']) >= SPLIT_MIN_CHARACTERS))
         siblings = writing_siblings.get(str(q.get('number')), [])
+        if siblings and str(q['number']) == '2' and siblings[0] == q['id'] and not q.get('group_stimulus'):
+            # The second writing task has its own reading page. Keep paragraph
+            # splitting available for an unusually long second task.
+            block['break_before'] = True
         keep_tail = 0
         if len(siblings) > 1:
             # The reading material before 「請分項回答下列問題：」 may continue on the next page;
@@ -78197,6 +79577,8 @@ def record_review(observations, *, state=None, proof=None):
                     raise ValueError(f'{role}: unknown crop {key}; multi-part items use id#n: ' + ', '.join(keyed))
                 intact(part)
                 apply_review(part, note, f'{role} item {key}')
+                # An explicit crop finding supersedes the default page review.
+                part.pop('review_via', None)
             save(targets[role]['items'], report)
     if state:
         refresh_review_hashes(state_path)
@@ -78217,7 +79599,7 @@ def record_review(observations, *, state=None, proof=None):
     return {'status': 'observations-recorded', 'remaining': summary, 'reviews_approved_by_tool': False}
 
 
-def finalize(state_path, output):
+def finalize(state_path, output, *, practice=False):
     started = time.time()
     state_path = Path(state_path).resolve()
     root = state_path.parent
@@ -78256,6 +79638,13 @@ def finalize(state_path, output):
     result = check(state_path)
     if result.get('status') == 'evidence-complete':
         result['delivery'] = deliver(root, state)
+        if practice:
+            try:
+                from hosted_practice import export_practice
+                result['practice'] = export_practice(root, state, result['delivery'])
+            except (OSError, ValueError, KeyError, RuntimeError, ImportError, TypeError) as exc:
+                # An optional companion must neither suppress nor replace the two checked PDFs.
+                result['practice'] = {'status': 'pending', 'errors': [str(exc)]}
     save(output, result)
     event(root, 'finalize', started, status=result['status'])
     return result
@@ -78309,7 +79698,7 @@ def delivery_filename(metadata, paper_id, role):
 
 def deliver(root, state):
     """Copies of the checked booklets to hand over: same pixels and text, no unused font data."""
-    folder = root / 'delivery'
+    folder = inside(root, root / 'delivery')
     folder.mkdir(exist_ok=True)
     exam_path = inside(root, root / state['exam']['path'])
     metadata = read(exam_path)['metadata']
@@ -78320,6 +79709,8 @@ def deliver(root, state):
             raise ValueError('Checked booklet changed before delivery: ' + bundle['file']['path'])
         compact, report = compact_fonts(source.read_bytes())
         target = folder / delivery_filename(metadata, state['paper_id'], role)
+        if target.is_symlink():
+            raise ValueError('Delivery target must not be a symlink')
         target.write_bytes(compact)
         copies[role] = {'path': str(target), 'bytes': len(compact), 'sha256': hashlib.sha256(compact).hexdigest(),
                         'checked_pdf': bundle['file'], 'font_compaction': report}
@@ -78382,6 +79773,8 @@ def main():
     finish = commands.add_parser('finalize')
     finish.add_argument('--state', type=Path, required=True)
     finish.add_argument('--output', type=Path, required=True)
+    finish.add_argument('--practice', action='store_true',
+                        help='Also export a private offline study HTML containing both booklets and answers')
     refresh_parser = commands.add_parser('refresh-evidence',
                                          help='After a content change: draft stale gate reports with unchanged rows retained')
     refresh_parser.add_argument('--state', type=Path, required=True)
@@ -78405,7 +79798,7 @@ def main():
         print(json.dumps({'status': 'pending', 'errors': [str(exc)]}, ensure_ascii=False))
         return 2
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 2 if result.get('status') == 'pending' else 0
+    return 2 if 'pending' in (result.get('status'), result.get('practice', {}).get('status')) else 0
 
 
 if __name__ == '__main__':
@@ -79097,6 +80490,7 @@ from pathlib import Path
 
 import pymupdf
 
+from answer_key_patterns import choice_key
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT_CODE = re.compile(r"\b[A-Z][A-Za-z]{2}-Vc-\d\b")
@@ -79106,6 +80500,7 @@ CHINESE_CODES = {f"A{i}" for i in range(1, 7)} | {f"B{i}" for i in range(1, 6)}
 NATURAL_PROFILE_YEARS = {111, 112, 113, 114, 115}
 NATURAL_THEMES_MIN = 3          # distinct 主題 letters per discipline; official chapters per discipline 4-7
 NATURAL_THEME_MAX_ITEMS = 6     # official maximum in one chapter: 5 (111 天文)
+NATURAL_DOMAINS = ("物理", "化學", "生物", "地科")
 NATURAL_FIRST_PART_MULTIPLE = (12, 19)          # 多選 in Q1–36: 18, 15, 19, 18, 12
 NATURAL_MIXED_LAST = (56, 60)                   # last numbered item: 60, 60, 56, 57, 56
 NATURAL_MIXED_BANDS = {
@@ -79119,6 +80514,12 @@ INNOVATION_TEXT_FIELDS = (
     "evidence_or_reasoning_architecture",
     "nearest_neighbor_difference",
 )
+PAPER_INNOVATION_FIELDS = (
+    "mechanism_saturation_review",
+    "representation_saturation_review",
+    "section_or_domain_diversity_review",
+)
+INNOVATION_EVIDENCE_HINT = "use a string starting with 'pass:' followed by at least 8 characters of actual review findings"
 PLACEHOLDER_INNOVATION_TEXT = {
     "n/a", "na", "none", "pending", "pass", "passed", "todo", "tbd",
     "new topic", "different context", "new mechanism", "新主題", "不同情境", "新機制", "通過",
@@ -79134,14 +80535,6 @@ def pdf_text(path: Path) -> str:
 
 def normalized_print(value: object) -> str:
     return re.sub(r"\s+", "", str(value or "")).replace("（", "(").replace("）", ")")
-
-
-def selected_labels(value: object) -> list[str]:
-    if isinstance(value, list):
-        values = [str(item).strip().upper() for item in value]
-    else:
-        values = re.findall(r"[A-E]", str(value or "").upper())
-    return [value for value in values if value in {"A", "B", "C", "D", "E"}]
 
 
 def meaningful_innovation_text(value: object) -> bool:
@@ -79174,29 +80567,61 @@ def innovation_errors(question: dict, expected_subject: str) -> list[str]:
         if not meaningful_innovation_text(audit.get(field)):
             errors.append(f"{prefix}: innovation audit {field} is missing or placeholder text")
     if audit.get("reviewer_decision") != "pass-subject-novelty":
-        errors.append(f"{prefix}: subject innovation reviewer decision has not passed")
+        errors.append(f"{prefix}: subject innovation reviewer decision has not passed (reviewer_decision requires 'pass-subject-novelty')")
     return errors
 
 
 def paper_innovation_errors(metadata: dict, expected_subject: str) -> list[str]:
     review = metadata.get("subject_innovation_review")
     if not isinstance(review, dict):
-        return [f"metadata: missing subject_innovation_review for {expected_subject}"]
+        return [f"metadata: missing subject_innovation_review for {expected_subject}. Set subject and all_scored_items_reviewed "
+                f"(true after review). For each of {', '.join(PAPER_INNOVATION_FIELDS)}, {INNOVATION_EVIDENCE_HINT}. "
+                "Only reviewer_decision takes 'pass-subject-novelty'."]
     errors: list[str] = []
     if review.get("subject") != expected_subject:
         errors.append(f"metadata: subject innovation review must identify {expected_subject}")
     if review.get("all_scored_items_reviewed") is not True:
         errors.append(f"metadata: subject innovation review must cover every scored {expected_subject} item")
-    for field in (
-        "mechanism_saturation_review",
-        "representation_saturation_review",
-        "section_or_domain_diversity_review",
-    ):
+    for field in PAPER_INNOVATION_FIELDS:
         if not evidenced_pass(review.get(field)):
-            errors.append(f"metadata: {expected_subject} {field} has not passed")
+            errors.append(f"metadata: {expected_subject} {field} has not passed. In subject_innovation_review, {INNOVATION_EVIDENCE_HINT}.")
     if review.get("reviewer_decision") != "pass-subject-novelty":
-        errors.append(f"metadata: {expected_subject} subject innovation reviewer decision has not passed")
+        errors.append(f"metadata: {expected_subject} subject innovation reviewer decision has not passed (reviewer_decision requires 'pass-subject-novelty')")
     return errors
+
+
+def _natural_domain(spec: dict) -> str | None:
+    domain = str(spec.get("domain") or "").replace("地球科學", "地科")
+    return next((name for name in NATURAL_DOMAINS if name in domain), None)
+
+
+def _natural_theme_items(questions: list[dict]) -> dict[str, dict[str, list[str]]]:
+    # The 108 主題 is the second letter of the first learning-content code.
+    # A performance code may precede it. Each scored subpart contributes once.
+    themes = {name: {} for name in NATURAL_DOMAINS}
+    for q in questions:
+        spec = q.get("item_spec") or {}
+        domain = _natural_domain(spec)
+        codes = spec.get("curriculum_codes") or []
+        first = next((str(c) for c in codes if CONTENT_CODE.fullmatch(str(c))), None)
+        if domain and first:
+            item_id = str(q.get("id") or f"Q{q.get('number')}")
+            themes[domain].setdefault(first[1], []).append(item_id)
+    return themes
+
+
+def _theme_attention(themes_by_domain: dict) -> list[dict]:
+    return [
+        {"domain": domain, "theme": theme, "count": len(ids), "limit": NATURAL_THEME_MAX_ITEMS,
+         "remaining": max(0, NATURAL_THEME_MAX_ITEMS - len(ids)), "item_ids": ids}
+        for domain, themes in themes_by_domain.items() for theme, ids in themes.items()
+        if len(ids) >= NATURAL_THEME_MAX_ITEMS - 1
+    ]
+
+
+def natural_theme_progress(questions: list[dict]) -> list[dict]:
+    """Early planning signal for batches. The final gate uses the same counts."""
+    return _theme_attention(_natural_theme_items(questions))
 
 
 def validate(exam: dict, science_spec: Path | None = None) -> dict:
@@ -79279,7 +80704,8 @@ def validate(exam: dict, science_spec: Path | None = None) -> dict:
             valid_content = valid_performance = None
             warnings.append("official 自然 specification not supplied: code membership unchecked, code form still required")
         normalized_domains: dict[int, str] = {}
-        themes_by_domain: dict[str, Counter] = {name: Counter() for name in ("物理", "化學", "生物", "地科")}
+        themes_by_domain = _natural_theme_items(questions)
+        theme_attention = _theme_attention(themes_by_domain)
         for q in questions:
             spec = q.get("item_spec") or {}
             errors.extend(innovation_errors(q, "自然"))
@@ -79294,15 +80720,10 @@ def validate(exam: dict, science_spec: Path | None = None) -> dict:
                 elif code not in valid_content and code not in valid_performance:
                     errors.append(f"Q{q.get('number')}: code not in official specification: {code}")
                 used_codes[code] += 1
-            domain = str(spec.get("domain") or "")
-            domain = domain.replace("地球科學", "地科")
-            head = next((name for name in ("物理", "化學", "生物", "地科") if name in domain), None)
+            head = _natural_domain(spec)
             if head:
                 domain_counts[head] += 1
                 domain_scores[head] += float(q.get("score") or 0)
-                content = [str(c) for c in codes if CONTENT_CODE.fullmatch(str(c))]
-                if content:
-                    themes_by_domain[head][content[0][1]] += 1
                 if isinstance(q.get("number"), int):
                     normalized_domains[int(q["number"])] = head
             else:
@@ -79323,24 +80744,24 @@ def validate(exam: dict, science_spec: Path | None = None) -> dict:
                     errors.append(f"Q{q.get('number')}: only {len(operations)} reasoning operations; require {minimum_operations}")
                 if not str(contract.get("material_or_model_dependency") or "").strip():
                     errors.append(f"Q{q.get('number')}: material/model dependency missing")
-        for domain in ("物理", "化學", "生物", "地科"):
+        for domain in NATURAL_DOMAINS:
             if domain_counts[domain] < 8:
                 errors.append(f"{domain} coverage below 8 items: {domain_counts[domain]}")
-        count_values = [domain_counts[name] for name in ("物理", "化學", "生物", "地科")]
+        count_values = [domain_counts[name] for name in NATURAL_DOMAINS]
         if max(count_values) - min(count_values) > 3:
             errors.append(
                 "natural discipline item counts are imbalanced: "
-                + ", ".join(f"{name}={domain_counts[name]}" for name in ("物理", "化學", "生物", "地科"))
+                + ", ".join(f"{name}={domain_counts[name]}" for name in NATURAL_DOMAINS)
             )
         total_domain_score = sum(domain_scores.values())
         score_shares = {
             name: domain_scores[name] / total_domain_score
-            for name in ("物理", "化學", "生物", "地科")
+            for name in NATURAL_DOMAINS
         } if total_domain_score else {}
         if score_shares and max(score_shares.values()) - min(score_shares.values()) > 0.08:
             errors.append(
                 "natural discipline score shares differ by more than 8 percentage points: "
-                + ", ".join(f"{name}={score_shares[name]:.3f}" for name in ("物理", "化學", "生物", "地科"))
+                + ", ".join(f"{name}={score_shares[name]:.3f}" for name in NATURAL_DOMAINS)
             )
         if len(questions) >= 50:
             # 命題範圍 breadth measured on the official 111-115 booklets (chapter reading of every
@@ -79351,9 +80772,15 @@ def validate(exam: dict, science_spec: Path | None = None) -> dict:
                 if domain_counts[name] and len(themes) < NATURAL_THEMES_MIN:
                     errors.append(f"{name} items cover only {len(themes)} 108 主題 (codes {sorted(themes)}); official 111-115 spread each "
                                   f"discipline over at least {NATURAL_THEMES_MIN} 主題 every year (4-7 chapters)")
-                for theme, count in themes.items():
-                    if count > NATURAL_THEME_MAX_ITEMS:
-                        errors.append(f"{name} 主題 {theme} carries {count} items; official 111-115 never exceed {NATURAL_THEME_MAX_ITEMS} items in one chapter")
+        for row in theme_attention:
+            detail = (f"{row['domain']} 主題 {row['theme']} carries {row['count']} items "
+                      f"(limit {row['limit']}, IDs: {', '.join(row['item_ids'])}). "
+                      "Each scored subpart in either section counts once by its first learning-content code. "
+                      "Review the tested skills and plan other themes where needed.")
+            if len(questions) < 50:
+                warnings.append(detail)
+            elif row["count"] > row["limit"]:
+                errors.append(detail)
         inquiry = sum(any(PERFORMANCE_CODE.fullmatch(c) for c in ((q.get("item_spec") or {}).get("curriculum_codes") or [])) for q in questions)
         if inquiry < 14:
             errors.append(f"inquiry/practice coverage below 14 items: {inquiry}")
@@ -79470,16 +80897,14 @@ def validate(exam: dict, science_spec: Path | None = None) -> dict:
                 labels = [str(option.get("label") or "") for option in options]
                 if len(options) != 5 or labels != ["A", "B", "C", "D", "E"]:
                     errors.append(f"Q{number}: natural selected response must have five A-E options")
-                answer_labels = selected_labels((answer_by_id.get(q.get("id")) or {}).get("final_answer"))
-                if q.get("type") == "single_choice":
-                    if len(answer_labels) != 1:
-                        errors.append(f"Q{number}: single-choice key must contain exactly one A-E label")
-                else:
+                if q.get("type") == "multiple_choice":
                     required_count = q.get("required_selection_count")
                     if not isinstance(required_count, int) or required_count < 2 or required_count > 3:
                         errors.append(f"Q{number}: multiple-choice item requires required_selection_count 2 or 3 (every official 111–115 多選 prints 應選2項 or 應選3項)")
-                    if len(answer_labels) != required_count:
-                        errors.append(f"Q{number}: （應選{required_count}項） cue disagrees with verified key {answer_labels}")
+                try:
+                    choice_key(q, (answer_by_id.get(q.get("id")) or {}).get("final_answer"))
+                except ValueError as exc:
+                    errors.append(f"Q{number}: {exc}")
             block_order = (exam.get("metadata") or {}).get("natural_objective_block_order")
             if not isinstance(block_order, list) or len(block_order) != 4 or set(block_order) != {"物理", "化學", "生物", "地科"}:
                 errors.append("natural_objective_block_order must list physics, chemistry, biology, and earth science exactly once")
@@ -79565,6 +80990,8 @@ def validate(exam: dict, science_spec: Path | None = None) -> dict:
         "scope_source": (str(science_spec) if science_spec else "code form only; specification not supplied")
         if subject == "自然" else "CEEC 國文考科考試說明 A1-A6/B1-B5",
     }
+    if subject == "自然" and theme_attention:
+        report["natural_theme_attention"] = theme_attention
     return report
 
 
@@ -80329,6 +81756,17 @@ OFFICIAL_HEADINGS = (
 )
 
 
+def cloze_preview(exam):
+    # Earlier authored files used "cloze"; official structure slots carry
+    # "section-2". Only accept the latter with the actual cloze heading.
+    preview = ((exam.get("metadata") or {}).get("section_header_previews") or {}).get("2")
+    if preview == "cloze":
+        return True
+    return preview == "section-2" and any(
+        row.get("id") == preview and "綜合測驗" in str(row.get("title"))
+        for row in exam.get("sections") or [])
+
+
 def validate_exam(exam: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     meta = exam.get("metadata") or {}
@@ -80340,7 +81778,7 @@ def validate_exam(exam: dict[str, Any]) -> list[str]:
         errors.append("115英文第壹部分必須標示占62分")
     if "62分" not in str(meta.get("scoring_note") or ""):
         errors.append("英文封面計分方式須標示第壹部分62分")
-    if (meta.get("section_header_previews") or {}).get("2") != "cloze":
+    if not cloze_preview(exam):
         errors.append("115英文第2頁末須預置綜合測驗標題與說明")
 
     # The printed part/section headings of every official 111-115 paper, in order.
@@ -80669,7 +82107,7 @@ def placement_errors(exam: dict[str, Any], parts: list[dict], page_texts: dict[i
     meta = exam.get("metadata") or {}
     if (meta.get("paper_subject") or meta.get("subject")) != "英文":
         return []
-    if (meta.get("section_header_previews") or {}).get("2") != "cloze":
+    if not cloze_preview(exam):
         return []
     numbers = {q.get("id"): q.get("number") for q in exam.get("questions") or []}
     pages: dict[int, set] = {}
@@ -83092,8 +84530,10 @@ MATH_B_FAMILIES = {
     'trigonometry': ('G-10-5', 'G-10-6', 'G-10-7', 'N-11B-1', 'F-11B-1'),
     'sequence': ('N-10-6',),
     'counting': ('D-10-1', 'D-10-3'),
-    'probability': ('D-10-4', 'D-11B-1'),
-    'data': ('D-10-2', 'D-11B-2'),
+    # CEEC 數學B D-11B-2 covers conditional probability, Bayes and
+    # independence, including contingency tables used to reason about them.
+    'probability': ('D-10-4', 'D-11B-1', 'D-11B-2'),
+    'data': ('D-10-2',),
     'matrix': ('A-11B-1',),
     'vector': ('G-11B-1', 'G-11B-2'),
     'sphere_space': ('S-11B-1', 'G-11B-4'),
@@ -87755,6 +89195,694 @@ if __name__ == '__main__':
     "reviewed_at": null
   }
 }
+</canonical-source>
+
+<canonical-source path="templates/practice.html">
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>我的答題卡 · Taiwan Exam</title>
+<style>
+:root {
+  --ink:#392f46;--muted:#6f6776;--faint:#f6f3f6;--line:#e9e4e9;--accent:#9b3862;
+  --tint:#f9eaf0;--correct:#116951;--wrong:#a32b39;--raised:0 3px 9px #3a193704,0 1px 2px #3a193706;
+  --max:1092px;--space:24px;
+  font:16px/1.55 "Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);background:#f8f7f6;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:none;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  gap:7px;min-height:38px;padding:6px 11px;border-radius:8px;font-weight:600;font-size:14px;transition:background .13s}
+button:hover{background:var(--faint)}
+button:disabled{cursor:default;opacity:.48}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b55b87;outline-offset:2px}
+svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.primary{background:var(--ink);color:white;min-height:47px;font-size:16px}
+.primary:hover{background:#594567}
+.border{border:1px solid #ded7e0;background:white}
+.wrap{width:min(var(--max),100% - 64px);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.top,.line,.tools,.tabs,.stats,.controls,.actions{display:flex;align-items:center;gap:12px}
+.bar,.top,.line,.tools,.stats{justify-content:space-between}
+.bar{min-height:68px}
+.brand{font:bold italic 25px/1 Georgia,serif;letter-spacing:-1.1px;display:flex;align-items:center}
+.brand svg{width:32px;height:32px;margin:0 7px 0 0;color:var(--accent)}
+.brand span{font:600 14px/1.3 "Microsoft JhengHei",sans-serif;letter-spacing:.1em;color:var(--muted);border-left:1px solid var(--line);padding-left:17px;margin-left:18px}
+.small,#storage,.type,.count,.hint{font-size:14px;color:var(--muted)}
+#storage{display:flex;gap:6px;align-items:center;font-size:13px}
+#returnToSheet{display:none}
+#goTop{margin:14px auto;display:flex}
+#sections{font-size:14px;margin-top:12px}
+#sections summary{cursor:pointer;font-weight:600}
+#sections .line{padding:7px 0;border-bottom:1px solid var(--line)}
+#sections .line span:first-child{overflow-wrap:anywhere}
+#sections .line span:last-child{white-space:nowrap}
+.top{padding:32px 0 24px}
+h1{font-size:clamp(24px,2.5vw,32px);line-height:1.4;letter-spacing:-.025em;overflow-wrap:anywhere}
+h2{font-size:18px;letter-spacing:-.015em}
+#titlebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#subtitle{font-size:14px;color:var(--muted);margin-top:7px}
+#watch{flex:none;display:flex;align-items:center;gap:12px}
+#clock{font-size:24px;font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+#timer{background:var(--tint);color:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 316px;align-items:start;gap:var(--space)}
+.panel{background:white;border-radius:16px;border:1px solid var(--line);box-shadow:var(--raised);min-width:0}
+.tools{height:66px;padding:0 var(--space);border-bottom:1px solid var(--line)}
+.tabs{gap:4px;height:100%}
+.tabs button{align-self:stretch;border-radius:0;padding:0 12px;color:var(--muted);border-bottom:3px solid transparent;border-top:3px solid transparent}
+.tabs [aria-pressed=true]{color:var(--accent);border-bottom-color:currentColor}
+.count{font-weight:400;font-variant-numeric:tabular-nums}
+.tabs [aria-pressed=true] .count{color:inherit}
+#sheet{min-width:0}
+#rows{padding:0 var(--space)}
+.row{display:grid;grid-template-columns:46px minmax(0,1fr) auto 38px;align-items:center;gap:10px;padding:12px 0;
+  min-height:70px;border-bottom:1px solid var(--line);scroll-margin:12px;position:relative}
+.row:last-child{border-bottom:none}
+.row.current{box-shadow:inset 3px 0 var(--accent);background:#fff9fc}
+.number{font-size:17px;font-weight:650;text-align:center;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+button.number{color:var(--accent);text-decoration:underline;text-underline-offset:4px;padding:0 4px}
+.options{display:flex;align-items:center;gap:clamp(7px,1.4vw,20px);flex-wrap:wrap}
+.bubble{border:1.5px solid #d2cbd5;border-radius:50%;width:42px;height:42px;padding:0;color:#564d60;font-size:16px;font-weight:600}
+.multi .bubble{border-radius:10px}
+.bubble:not(:disabled):hover,.square:hover{background:var(--tint);border-color:var(--accent)}
+.bubble[aria-pressed=true],.bubble[aria-pressed=true]:hover{background:var(--ink);border-color:var(--ink);color:white}
+.bubble:disabled,.type:disabled{opacity:1}
+.flag{color:#83798b;padding:0}
+.flag[aria-pressed=true]{color:var(--accent);background:var(--tint)}
+.flag[aria-pressed=true] svg{fill:currentColor}
+.type{font-size:13px;font-weight:500;white-space:nowrap;text-align:center}
+button.type{padding:4px 8px;gap:5px}
+button.type svg{width:14px}
+textarea,input,select{min-width:0;width:100%;padding:9px 12px;border:1px solid #cfc6d0;border-radius:8px;background:white}
+textarea{resize:vertical;display:block}
+.section{padding:13px 4px 4px;font-size:14px;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.side{position:sticky;top:18px;padding:var(--space);max-height:calc(100dvh - 36px);overflow:auto}
+.stat{margin-top:9px;display:flex;gap:7px;align-items:baseline;font-variant-numeric:tabular-nums}
+.stat strong{font-size:33px;letter-spacing:-.04em;line-height:1.2}
+.art{width:88px;height:70px;stroke-width:1.7px;margin-right:-2px}
+progress{display:block;appearance:none;width:100%;height:7px;margin:16px 0 10px;border:0;border-radius:10px;background:var(--faint);overflow:hidden}
+progress::-webkit-progress-bar{background:var(--faint)}
+progress::-webkit-progress-value{background:var(--accent);border-radius:9px}
+progress::-moz-progress-bar{background:var(--accent)}
+#breakdown{font-size:14px;color:var(--muted)}
+#map{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 20px}
+.square{position:relative;min-height:38px;border-radius:7px;border:1px solid #e5dfe6;color:var(--muted);padding:3px;overflow-wrap:anywhere}
+.square.done{background:#eee9f1;color:var(--ink);border-color:#e7deed}
+.square.marked:after{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%;position:absolute;top:3px;right:3px}
+.square.right{background:#e2f4ec;color:var(--correct);border-color:transparent}
+.square.wrong{background:#fbe9e9;color:var(--wrong);border-color:transparent}
+#mapLabel{margin-top:22px;padding-top:19px;border-top:1px solid var(--line);font-size:15px}
+.actions{flex-direction:column;align-items:stretch;gap:8px;margin-top:14px}
+#help{font-size:13px;line-height:1.8;color:var(--muted);margin-top:14px}
+#empty{text-align:center;color:var(--muted);padding:50px 0}
+.verdict{grid-column:2 / -1;font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.right{color:var(--correct)}.wrong,.error{color:var(--wrong)}
+footer{text-align:center;padding:26px;font-size:13px;color:var(--muted)}
+dialog{border:none;border-radius:18px;box-shadow:0 15px 70px #382b4055;width:min(450px,95%);color:inherit;padding:27px}
+dialog::backdrop{background:#26192f60}
+dialog label{display:block;margin:16px 0;font-size:14px;font-weight:600}
+dialog p{margin:10px 0;font-size:15px}
+dialog input,dialog select,dialog textarea{margin-top:5px;font-size:16px;font-weight:400}
+dialog .controls{margin-top:24px;justify-content:flex-end}
+dialog .primary{min-height:42px;padding:6px 18px}
+#viewer{position:sticky;top:12px;overflow:hidden}
+#reader{background:#eae8ec;height:calc(100dvh - 98px);overflow:auto}
+#reader img{display:block;width:100%}
+#viewer .tools{padding:0 12px;gap:5px}
+#viewer button{padding:5px 8px;white-space:nowrap}
+#viewer .controls{gap:4px}
+#pageNo{white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+#role{width:auto;font-size:14px;border:none}
+body.book{--max:1536px;--space:16px}
+.book .layout{grid-template-columns:minmax(0,1fr) minmax(380px,39%);grid-template-rows:max-content 1fr;gap:18px}
+.book #viewer{grid-row:1/3;grid-column:1}
+.book .side{grid-row:1;grid-column:2;position:static;max-height:none}
+.book .art,.book #mapLabel,.book #map{display:none}
+.book #sheet{grid-column:2}
+.book .row{grid-template-columns:52px minmax(0,1fr) auto 34px;gap:6px}
+.book .row.written{grid-template-columns:94px minmax(0,1fr) auto 34px}
+.book .row.written .number{font-size:14px}
+.book .row.written textarea{min-height:94px}
+.book .options{gap:6px}
+.book .bubble{width:38px;height:38px}
+.book .stat strong{font-size:24px}
+.book .stat{margin:0}
+.book #stats{display:flex;justify-content:space-between;align-items:center;width:100%}
+.book .actions{flex-direction:row;flex-wrap:wrap}
+.book .actions button{flex:1}
+.book #help{margin-top:8px}
+.book #mainAction{min-height:40px}
+@media(max-width:940px){
+  :root{--space:16px}
+  .wrap{width:calc(100% - 32px)}
+  .layout{grid-template-columns:minmax(0,1fr) 255px;gap:14px}
+  .row{grid-template-columns:36px minmax(0,1fr) auto 34px;gap:6px}
+  .options{gap:6px}
+  .bubble{width:38px;height:38px}
+  .book .layout{display:flex;flex-direction:column;align-items:stretch}
+  .book #viewer{position:static;order:1}
+  .book #reader{height:56dvh}
+  #returnToSheet{display:flex;margin:4px auto}
+  .book #sheet{order:2}
+}
+@media(max-width:730px){
+  :root,body.book{--space:12px}
+  .wrap{width:calc(100% - 24px)}
+  .bar{min-height:55px}
+  .brand{font-size:21px}
+  .brand span,.art,#mapLabel,#map,#help,.tools .small{display:none}
+  .brand svg{width:27px;height:27px}
+  .top{flex-wrap:wrap;gap:10px;padding:16px 0}
+  #titlebar{gap:8px}
+  #subtitle{margin-top:4px;font-size:13px}
+  #clock{font-size:20px}
+  #watch{gap:8px}
+  .layout{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .side{order:-1;position:static;max-height:none}
+  progress{margin:10px 0}
+  #stats{display:flex;justify-content:space-between;align-items:center;width:100%}
+  .stat{margin:0}
+  .stat strong{font-size:24px}
+  .actions{flex-direction:row;flex-wrap:wrap;margin-top:10px}
+  .actions button{flex:1;min-height:42px;font-size:14px}
+  .tools{height:54px;padding:0 8px}
+  .tabs{gap:1px}
+  .tabs button{padding:0 8px}
+  .row,.book .row{grid-template-columns:28px minmax(0,1fr) auto 32px;gap:4px;padding:10px 0}
+  .book .row{grid-template-columns:42px minmax(0,1fr) auto 32px}
+  button.type{padding:2px}
+  button.type svg{display:none}
+  .number{font-size:15px}
+  #storage{font-size:12px}
+  .book #viewer .tools{padding:0 6px}
+  #role{padding:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 32 32"><rect x="3" y="5" width="22" height="23" rx="5"/><path stroke-width="3" d="M9 15l6 6L29 3"/></svg>Taiwan Exam<span>自習室</span></div>
+  <span id="storage" role="status"></span>
+</div></header>
+<main class="wrap">
+  <div class="top">
+    <div>
+      <div id="titlebar"><h1 id="title">我的答題卡</h1>
+        <button id="settings" class="border"><svg viewBox="0 0 24 24"><path d="M4 6h7m4 0h5M4 18h11m4 0h1M4 12h1m4 0h11"/><circle cx="13" cy="6" r="2"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="12" r="2"/></svg>設定題本</button>
+      </div>
+      <p id="subtitle"></p>
+    </div>
+    <div id="watch"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m6 2 2-2m-8 8v-4"/></svg>
+      <span id="clock" aria-label="已用時間">00:00</span><button id="timer">開始計時</button>
+    </div>
+  </div>
+  <div class="layout">
+    <section class="panel" id="viewer" aria-label="試卷閱讀" hidden>
+      <div class="tools">
+        <select id="role" aria-label="切換題本與詳解"><option value="question">題本</option><option value="solution" disabled>詳解</option></select>
+        <div class="controls">
+          <button id="prev" aria-label="上一頁">〈</button><span id="pageNo"></span><button id="next" aria-label="下一頁">〉</button>
+        </div>
+        <button id="zoom">放大</button>
+      </div>
+      <div id="reader" tabindex="0"><img id="page" alt=""></div>
+      <button id="returnToSheet">回到目前題目</button>
+    </section>
+    <section class="panel" id="sheet" aria-label="作答區">
+      <div class="tools"><nav class="tabs" aria-label="篩選題目">
+        <button id="all">全部 <span class="count"></span></button>
+        <button id="open">未答 <span class="count"></span></button>
+        <button id="marked">標記 <span class="count"></span></button>
+      </nav><span class="small" id="round"></span></div>
+      <div id="rows"></div><p id="empty" hidden></p>
+      <button id="goTop" hidden>回到進度與交卷區 ↑</button>
+    </section>
+    <aside class="panel side">
+      <div class="stats">
+        <div id="stats"><h2 id="metric">作答進度</h2><div class="stat"><strong id="total">0</strong><span class="small" id="of"></span></div></div>
+        <svg class="art" viewBox="0 0 96 78" aria-hidden="true">
+          <path fill="#fae9ef" stroke="none" d="M6 53C-8 28 28 7 58 7s38 35 24 54S17 75 6 53"/>
+          <g transform="rotate(-11 45 39)"><rect x="22" y="10" width="44" height="55" rx="5" fill="#dfacc2"/>
+            <rect x="18" y="7" width="44" height="55" rx="5" fill="white"/>
+            <path d="M15 17h6m-6 8h6m-6 8h6m-6 8h6m-6 8h6M31 21h19m-19 7h13"/>
+            <path stroke="#a03562" stroke-width="3" d="M30 41l6 6 15-13"/></g>
+          <path fill="#ffdcaf" d="M53 59l4-12 23-26 7 6-24 26z"/><path d="M57 47l6 6m12-26 7 6m-29 26 6-4-4-3z"/>
+        </svg>
+      </div>
+      <progress id="progress" aria-label="完成比例" value="0" max="20"></progress>
+      <p id="breakdown"></p>
+      <details id="sections" hidden><summary>各大題答對題數</summary><div id="sectionList"></div></details>
+      <h2 id="mapLabel">題號導覽</h2><nav id="map" aria-label="題號導覽"></nav>
+      <div class="actions">
+        <button class="primary" id="mainAction">交卷核對</button>
+        <button class="border" id="download" hidden>下載紀錄</button>
+        <button id="reset">重新作答</button>
+      </div>
+      <p id="help"></p>
+    </aside>
+  </div>
+</main>
+<footer>離線使用 · 作答紀錄只存於此瀏覽器</footer>
+<dialog id="modal" aria-labelledby="heading">
+  <form id="form">
+    <h2 id="heading"></h2><p id="note"></p>
+    <div id="setup" hidden>
+      <label>題本名稱<input id="name" maxlength="60" required></label>
+      <label>題數（1 到 200 題）<input id="size" type="number" min="1" max="200" required></label>
+      <label>選項標記<select id="labels">
+        <option>ABCD</option><option>ABCDE</option><option>12345</option><option>1234</option><option>ABCDEF</option><option>ABCDEFGHIJ</option>
+      </select></label>
+    </div>
+    <div id="keys" hidden>
+      <label>參考答案<textarea id="key" rows="4" placeholder="A B AC D -"></textarea></label>
+      <p class="hint">每題用空格或換行隔開，多選連寫（如 AC），自行核對的題目填 -。整欄留白可先交卷，稍後再輸入答案。</p>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+    <div class="controls"><button type="button" id="cancel">取消</button><button class="primary" type="submit" id="confirm"></button></div>
+  </form>
+</dialog>
+<noscript>答題卡需要瀏覽器啟用 JavaScript 才能作答。</noscript>
+<script type="application/json" id="paper">null</script>
+<script id="logic">
+"use strict";
+function parseKey(text, items) {
+  if (!text.trim()) return null;
+  let parts = text.normalize("NFKC").toUpperCase().trim().split(/[\s,、]+/);
+  if (parts.length === 1 && items.length > 1 && parts[0].length === items.length)
+    parts = Array.from(parts[0]);
+  if (parts.length !== items.length) throw Error("需要 " + items.length + " 個答案，目前有 " + parts.length + " 個。");
+  return parts.map((token, i) => {
+    if (token === "-") return null;
+    const labels = Array.from(token);
+    if (!labels.every(label => items[i].options.includes(label)) || new Set(labels).size !== labels.length)
+      throw Error("請檢查第 " + items[i].label + " 題，選項超出範圍或重複。");
+    return labels;
+  });
+}
+function evaluateItem(reply, key) {
+  if (!key) return "manual";
+  if (!reply.length) return "blank";
+  return reply.length === key.length && key.every(label => reply.includes(label)) ? "right" : "wrong";
+}
+function sectionTotals(items, ids, replies) {
+  const sections = new Map();
+  for (const i of ids) {
+    const {section, key} = items[i];
+    if (!section || !key) continue;
+    if (!sections.has(section)) sections.set(section,{right:0,total:0});
+    const entry = sections.get(section);
+    entry.total++;
+    if (evaluateItem(replies[i] || [],key) === "right") entry.right++;
+  }
+  return sections;
+}
+function choose(previous, label, multi) {
+  if (previous.includes(label)) return previous.filter(value => value !== label);
+  return multi ? [...previous, label] : [label];
+}
+function blankItems(config) {
+  return Array.from({length: config.size}, (_, i) => ({
+    label: String(i + 1), options: Array.from(config.labels), multi:false, key:null
+  }));
+}
+function startRound(ids, round=1) {
+  return {ids, round, replies:{}, flags:{}, elapsed:0, submitted:false};
+}
+function formatTime(ms) {
+  const t = Math.floor(ms / 1000);
+  const parts = [Math.floor(t / 60) % 60, t % 60];
+  if (t >= 3600) parts.unshift(Math.floor(t / 3600));
+  return parts.map(n => String(n).padStart(2, "0")).join(":");
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const paper = JSON.parse($("paper").textContent);
+const storageKey = "taiwan-exam:practice:v1:" + (paper ? paper.id : "blank");
+const defaults = {title:"我的答題卡", size:20, labels:"ABCD"};
+let items, state, session, tab = "all", running = null, active = 0, page = 1;
+function newSheet(config) {
+  const list = paper ? paper.items : blankItems(config);
+  return {config, changes:{}, keys:null, session:startRound(list.map((_,i) => i))};
+}
+function load() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved && Number.isInteger(saved.config.size) && saved.config.size >= 1 && saved.config.size <= 200) {
+      const list = paper ? paper.items : blankItems(saved.config);
+      const s = saved.session;
+      if (s.ids.length && s.ids.every(i => Number.isInteger(i) && list[i] &&
+        (s.replies[i] === undefined || (list[i].options.length
+          ? Array.isArray(s.replies[i]) && s.replies[i].every(v => list[i].options.includes(v))
+          : typeof s.replies[i] === "string"))) && s.flags && saved.changes &&
+          (!saved.keys || saved.keys.length === list.length)) return saved;
+    }
+  } catch {}
+  return newSheet(defaults);
+}
+function save() {
+  try {
+    session.elapsed = elapsed();
+    if (running !== null) running = Date.now();
+    localStorage.setItem(storageKey, JSON.stringify(state));
+    $("storage").textContent = "✓  已儲存於此瀏覽器";
+  } catch {
+    $("storage").textContent = "無法儲存，關閉分頁會遺失作答";
+  }
+}
+function elapsed() {
+  return session.elapsed + (running === null ? 0 : Math.max(0, Date.now() - running));
+}
+function tick() {
+  $("clock").textContent = formatTime(elapsed());
+}
+function clock(on) {
+  session.elapsed = elapsed();
+  running = on ? Date.now() : null;
+  $("timer").textContent = on ? "暫停" : session.elapsed ? "繼續計時" : "開始計時";
+  $("timer").hidden = session.submitted;
+  tick();
+}
+$("timer").onclick = () => {clock(running === null); save()};
+setInterval(tick, 500);
+window.addEventListener("pagehide", () => {clock(false); save()});
+document.addEventListener("visibilitychange", () => {if (document.hidden) save()});
+
+function reply(i) {return session.replies[i] ?? (items[i].options.length ? [] : "")}
+function key(i) {return paper ? items[i].key : state.keys?.[i]}
+function multi(i) {return items[i].multi || state.changes[i] || key(i)?.length > 1}
+function filled(i) {const r = reply(i); return Boolean(typeof r === "string" ? r.trim() : r.length)}
+function result(i) {return evaluateItem(reply(i), key(i))}
+function toReview(i) {return !filled(i) || result(i) === "wrong" || session.flags[i]}
+function pending(i) {return session.submitted ? toReview(i) : !filled(i)}
+function visible(i) {return tab === "all" || (tab === "open" ? pending(i) : session.flags[i])}
+function node(tag, cls, text) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text != null) el.textContent = text;
+  return el;
+}
+function button(cls, label, action, description, pressed) {
+  const b = node("button", cls, label);
+  b.onclick = action;
+  if (description) {b.setAttribute("aria-label",description); b.title = description}
+  if (pressed != null) b.setAttribute("aria-pressed", String(!!pressed));
+  return b;
+}
+function icon(name) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const use = document.createElementNS(svg.namespaceURI, "use");
+  use.setAttribute("href","#" + name);
+  svg.append(use);
+  svg.setAttribute("aria-hidden","true");
+  return svg;
+}
+function updateStats() {
+  const ids = session.ids, total = ids.length, done = session.submitted;
+  const answered = ids.filter(filled).length, marked = ids.filter(i => session.flags[i]).length;
+  const automatic = ids.filter(i => key(i)).length;
+  const right = ids.filter(i => result(i) === "right").length;
+  const review = done && automatic > 0;
+  $("all").lastElementChild.textContent = total;
+  $("open").firstChild.textContent = done ? "待複習 " : "未答 ";
+  $("open").lastElementChild.textContent = ids.filter(pending).length;
+  $("marked").lastElementChild.textContent = marked;
+  $("metric").textContent = review ? "完全答對" : done ? "已作答" : "作答進度";
+  $("total").textContent = review ? right : answered;
+  $("of").textContent = "/ " + (review ? automatic : total) + " 題";
+  $("progress").max = review ? automatic : total;
+  $("progress").value = review ? right : answered;
+  $("breakdown").textContent = done
+    ? "未答 " + (total-answered) + " 題　自行核對 " + (total-automatic) + " 題"
+    : "剩下 " + (total-answered) + " 題　已標記 " + marked + " 題";
+  const sections = paper && review ? sectionTotals(items,ids,session.replies) : new Map();
+  $("sections").hidden = sections.size < 2;
+  $("sectionList").replaceChildren();
+  for (const [section, summary] of sections) {
+    const line = node("div","line");
+    line.append(node("span","",section),node("span","",summary.right + " / " + summary.total));
+    $("sectionList").append(line);
+  }
+  $("round").textContent = session.round === 1 ? "第 1 輪" : "重練第 " + (session.round-1) + " 輪";
+  $("mainAction").textContent = done ? "重練待複習題" : "交卷核對";
+  $("mainAction").disabled = done && !ids.some(toReview);
+  $("reset").textContent = session.round > 1 ? "回到原卷結果" : "重新作答";
+  $("download").hidden = !done;
+  $("settings").hidden = !!paper || session.round > 1;
+  $("settings").lastChild.textContent = done ? "編輯答案" : "設定題本";
+  $("help").textContent = done
+    ? "多選須完全相符才計入答對題數。錯題、未答和標記題都可重練。"
+    : paper ? "點題號可跳到對應頁。答案和詳解已內嵌，請留作個人練習。"
+      : "點題號右側的「單選」可切換多選。按書籤標記想再看一次的題目。";
+  $("map").replaceChildren();
+  if (!paper) for (const i of ids) {
+    const status = done && key(i) ? result(i) : filled(i) ? "done" : "";
+    const cls = "square " + status + (session.flags[i] ? " marked" : "");
+    const desc = "第 " + items[i].label + " 題，" + (filled(i) ? "已答" : "未答") + (session.flags[i] ? "，已標記" : "");
+    $("map").append(button(cls, items[i].label, () => {
+      tab = "all"; render();
+      const row = $("row" + i);
+      row.scrollIntoView({block:"center"});
+      row.querySelector(".bubble:not(:disabled),.flag").focus({preventScroll:true});
+    },desc));
+  }
+}
+function makeRow(i) {
+  const q = items[i], done = session.submitted, name = "第 " + q.label + " 題";
+  const row = node("div","row" + (multi(i) ? " multi" : "") + (paper && i === active ? " current" : ""));
+  row.id = "row" + i;
+  row.setAttribute("role","group");
+  row.setAttribute("aria-label",name);
+  row.append(paper ? button("number",q.label,() => jump(i),"查看" + name) : node("span","number",q.label));
+  if (q.options.length) {
+    const group = node("div","options");
+    for (const label of q.options) {
+      const option = button("bubble",label,() => {
+        session.replies[i] = choose(reply(i),label,multi(i));
+        save();
+        if (tab === "open" && !multi(i)) {render(); return}
+        // Keep a multiple-choice row in view while its remaining labels are being entered.
+        for (const b of group.children) b.setAttribute("aria-pressed",String(reply(i).includes(b.textContent)));
+        updateStats();
+      },name + " 選項 " + label,reply(i).includes(label));
+      option.disabled = done;
+      group.append(option);
+    }
+    row.append(group);
+    const kind = multi(i) ? "多選" : "單選";
+    if (paper || done || state.keys) row.append(node("span","type",kind));
+    else {
+      const change = button("type",kind,() => {
+        if (reply(i).length > 1) {
+          ask("切換成單選", "改為單選會清除本題目前的多個選項。","清除並切換",() => {
+            session.replies[i] = []; state.changes[i] = false; render();
+          });
+        } else {
+          state.changes[i] = !multi(i);
+          save(); row.replaceWith(makeRow(i)); $("row" + i).querySelector(".type").focus();
+        }
+      }, name + " " + kind + "，切換題型");
+      change.append(icon("swap"));
+      row.append(change);
+    }
+  } else {
+    row.classList.add("written");
+    const writing = node("textarea");
+    writing.rows = 2;
+    writing.placeholder = "作答或記下解題想法";
+    writing.value = reply(i);
+    writing.readOnly = done;
+    writing.setAttribute("aria-label",name + " 作答");
+    writing.oninput = () => {session.replies[i] = writing.value; save(); updateStats()};
+    row.append(writing,node("span","type","自評"));
+  }
+  const flag = button("flag",null,() => {
+    session.flags[i] = !session.flags[i];
+    if (tab !== "all" && !visible(i)) render();
+    else {flag.setAttribute("aria-pressed",String(!!session.flags[i])); save(); updateStats()}
+  },"標記" + name,!!session.flags[i]);
+  flag.append(icon("flag"));
+  row.append(flag);
+  if (done) {
+    const verdict = result(i);
+    const label = {right:"答對",wrong:"答錯",blank:"未答",manual:"自行核對"}[verdict];
+    const message = label + (key(i) ? "　參考答案 " + key(i).join("、") : "");
+    const status = node("div","verdict " + verdict,message);
+    if (paper) status.append(button("border","看詳解",() => jump(i,"solution")));
+    row.append(status);
+  }
+  return row;
+}
+function render() {
+  $("rows").replaceChildren();
+  let section;
+  for (const i of session.ids.filter(visible)) {
+    const title = items[i].section;
+    if (title && title !== section) $("rows").append(node("div","section",title));
+    section = title;
+    $("rows").append(makeRow(i));
+  }
+  $("empty").hidden = !!$("rows").children.length;
+  $("goTop").hidden = $("rows").children.length < 5;
+  $("empty").textContent = tab === "marked" ? "尚未標記題目" : session.submitted ? "沒有待複習的題目" : "每題都已作答";
+  for (const id of ["all","open","marked"]) $(id).setAttribute("aria-pressed",String(tab === id));
+  updateStats();
+  save();
+}
+for (const id of ["all","open","marked"]) $(id).onclick = () => {tab = id; render()};
+$("goTop").onclick = () => {window.scrollTo(0,0); $("mainAction").focus({preventScroll:true})};
+$("returnToSheet").onclick = () => {
+  const row = $("row" + active) || $("sheet");
+  row.scrollIntoView({block:"center"});
+  row.querySelector("button")?.focus({preventScroll:true});
+};
+
+function showPage(n) {
+  const role = $("role").value;
+  const pages = paper.pages[role];
+  page = Math.min(pages.length, Math.max(n, 1));
+  $("pageNo").textContent = page + " / " + pages.length;
+  $("prev").disabled = page === 1;
+  $("next").disabled = page === pages.length;
+  $("page").alt = (role === "question" ? "題本" : "詳解") + "第 " + page + " 頁，完整文字請參閱原始 PDF";
+  $("page").src = "data:image/png;base64," + pages[page - 1];
+  $("reader").scrollTo(0,0);
+}
+function jump(i, role="question") {
+  $("row" + active)?.classList.remove("current");
+  active = i;
+  $("row" + i)?.classList.add("current");
+  $("role").value = role;
+  showPage(items[i][role]);
+  if (matchMedia("(max-width:940px)").matches) $("viewer").scrollIntoView();
+}
+$("role").onchange = () => showPage(items[active][$("role").value]);
+$("prev").onclick = () => showPage(page-1);
+$("next").onclick = () => showPage(page+1);
+$("zoom").onclick = () => {
+  const enlarged = $("page").style.width === "180%";
+  $("page").style.width = enlarged ? "100%" : "180%";
+  $("zoom").textContent = enlarged ? "放大" : "適寬";
+};
+
+function ask(heading,note,ok,action,fields="") {
+  $("heading").textContent = heading;
+  $("note").textContent = note;
+  $("error").textContent = "";
+  $("confirm").textContent = ok;
+  for (const id of ["setup","keys"]) {
+    $(id).hidden = id !== fields;
+    $(id).querySelectorAll("input,textarea,select").forEach(input => input.disabled = id !== fields);
+  }
+  $("form").onsubmit = event => {
+    event.preventDefault();
+    try {action()} catch (err) {$("error").textContent = err.message; return}
+    $("modal").close();
+  };
+  $("modal").showModal();
+}
+$("cancel").onclick = () => $("modal").close();
+$("settings").onclick = () => {
+  if (session.submitted) return submit(true);
+  const c = state.config;
+  $("name").value = c.title; $("size").value = c.size; $("labels").value = c.labels;
+  ask("設定題本","修改題數或選項會清除目前作答。只改名稱會保留進度。","套用設定",() => {
+    const config = {title:$("name").value.trim(),size:Number($("size").value),labels:$("labels").value};
+    if (!config.title) throw Error("請輸入題本名稱。");
+    if (c.size !== config.size || c.labels !== config.labels) state = newSheet(config);
+    else state.config = config;
+    init();
+  },"setup");
+};
+function submit(editing=false) {
+  const left = session.ids.filter(i => !filled(i)).length;
+  const prompt = editing ? "可依詳解修正參考答案，原作答會保留。" :
+    (left ? "還有 " + left + " 題未答。" : "全部作答完成。") + "交卷後將鎖定這一輪的作答。";
+  const input = !paper && session.round === 1;
+  $("key").value = state.keys?.map(k => k ? k.join("") : "-").join(" ") || "";
+  ask(editing ? "編輯參考答案" : "交卷核對",prompt,editing ? "重新核對" : "確認交卷",() => {
+    if (input) state.keys = parseKey($("key").value,items);
+    clock(false);
+    session.submitted = true;
+    init();
+  },input ? "keys" : "");
+}
+$("mainAction").onclick = () => {
+  if (!session.submitted) return submit();
+  const ids = session.ids.filter(toReview);
+  ask("重練 " + ids.length + " 題","本輪只列出錯題、未答與標記題。原卷結果可隨時查看。","開始重練",() => {
+    if (session.round === 1) state.original = session;
+    state.session = startRound(ids, session.round+1);
+    init();
+  });
+};
+$("reset").onclick = () => {
+  const retrying = session.round > 1;
+  ask(retrying ? "回到原卷結果" : "重新作答",retrying ?
+    "這會結束重練並清除本輪紀錄。" : "這會清除所有作答、標記和計時。需要保留結果時，請先交卷並下載紀錄。",
+    retrying ? "回到原卷" : "清除並重來",() => {
+      if (retrying) {state.session = state.original; delete state.original}
+      else state = newSheet(state.config);
+      init();
+    });
+};
+$("download").onclick = () => {
+  const lines = [$("title").textContent, $("round").textContent + "　" + $("clock").textContent,
+    $("metric").textContent + " " + $("total").textContent + " " + $("of").textContent,
+    "多選須完全相符才列入答對題數，自行核對題另計。",""];
+  if (paper) for (const [name, stats] of sectionTotals(items, session.ids, session.replies))
+    lines.push(name + "　" + stats.right + " / " + stats.total);
+  for (const i of session.ids) {
+    const r = reply(i), k = key(i);
+    const label = {right:"答對",wrong:"答錯",blank:"未答",manual:"自行核對"}[result(i)];
+    lines.push([items[i].section,items[i].label,label,session.flags[i] ? "已標記" : ""].filter(Boolean).join("　"),
+      "我的作答　" + (filled(i) ? (Array.isArray(r) ? r.join("、") : r) : "未答"),
+      k ? "參考答案　" + k.join("、") : "請參閱詳解", "");
+  }
+  const a = node("a");
+  a.href = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\r\n")],{type:"text/plain;charset=utf-8"}));
+  a.download = "Taiwan-Exam-作答紀錄.txt"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href),1000);
+};
+function init() {
+  tab = "all";
+  session = state.session;
+  items = paper ? paper.items : blankItems(state.config);
+  active = session.ids[0];
+  clock(false);
+  const title = paper ? paper.title : state.config.title;
+  $("title").textContent = title;
+  document.title = title + " · Taiwan Exam";
+  $("subtitle").textContent = session.submitted
+    ? "只統計完全答對的選擇題，不換算正式分數。可標記想再練的題目。"
+    : paper ? "點題號跳到原卷頁面，交卷後可看詳解。此檔內含答案，僅供自習。"
+      : "搭配手上的考卷作答。點「單選」可換成多選，交卷時再貼上答案。";
+  if (paper) {
+    document.body.classList.add("book");
+    $("viewer").hidden = false;
+    $("role").options[1].disabled = !session.submitted;
+    $("role").value = "question";
+    showPage(items[active].question);
+  }
+  render();
+  window.scrollTo(0,0);
+}
+state = load();
+init();
+</script>
+</body>
+</html>
 </canonical-source>
 
 <canonical-source path="templates/question-metadata.csv">

@@ -93,6 +93,97 @@ def pending_note():
     return {'status': 'pending', 'observations': ''}
 
 
+def _review_queue(root, role, scan, visual, items):
+    """List only unresolved work. Crop ordinals are assigned before filtering."""
+    queue = {'pages': [], 'items': []}
+    notes = {'pages': {}, 'items': {}}
+    batches = []
+    pages = {row['page']: row for row in visual['pages']}
+    expected = set(range(1, scan['page_count'] + 1))
+    if (set(pages) != expected or len(visual['pages']) != len(expected)
+            or {row['page'] for row in scan['pages']} != expected or len(scan['pages']) != len(expected)):
+        raise ValueError(f'{role}: incomplete page review records')
+    by_page = {}
+    for part, key in zip(items['parts'], crop_keys(items['parts'])):
+        if part['page'] not in pages:
+            raise ValueError(f'{role}: unknown page for crop {key}')
+        by_page.setdefault(part['page'], []).append((key, part))
+
+    def passed(row):
+        return row.get('status') == 'pass' and bool((row.get('observations') or '').strip())
+
+    for page in scan['pages']:
+        number = page['page']
+        row = pages[number]
+        if row['raster_sha256'] != page['raster_sha256']:
+            raise ValueError(f'{role}: page {number} review belongs to a different raster')
+        findings = row.get('issue_dispositions', {})
+        unresolved = any(findings.get(issue, {}).get('decision') != 'justified'
+                         or not findings[issue].get('reason') for issue in page['issues'])
+        images = []
+        if not passed(row) or unresolved:
+            images.append(('pages', str(number), page['raster_path']))
+        for key, part in by_page.get(number, []):
+            # A separate finding on a text-only crop takes precedence over the
+            # general page review. Blank crops wait for their pending page.
+            via_page = (part.get('review_via') == 'page' and not passed(row)
+                        and part.get('status') == 'pending' and not part.get('observations'))
+            if not passed(part) and not via_page:
+                images.append(('items', key, part['raster_path']))
+        for kind, key, path in images:
+            queue[kind].append(str((root / path).resolve()))
+            notes[kind][key] = pending_note()
+        for start in range(0, len(images), REVIEW_BATCH_IMAGES):
+            chunk = images[start:start + REVIEW_BATCH_IMAGES]
+            batches.append({'role': role, 'page': number,
+                            'images': [str((root / path).resolve()) for _, _, path in chunk],
+                            'record_as': [{kind: key} for kind, key, _ in chunk]})
+    return queue, batches, notes
+
+
+def pending_reviews(state_path):
+    """Read current review reports without changing clocks, bindings or observations.
+
+    Human reports can be edited between checkpoints; check their PDF bindings,
+    the actual frozen files and every image. Only finalize can authorize delivery.
+    """
+    state_path = Path(state_path).resolve()
+    root = state_path.parent
+    state = json.loads(state_path.read_text(encoding='utf-8-sig'))
+
+    def artifact(path, expected=None):
+        target = (root / path).resolve()
+        if not target.is_relative_to(root) or not target.is_file():
+            raise ValueError('Missing or external review artifact: ' + str(path))
+        if expected is not None and sha(target) != expected:
+            raise ValueError('Changed review artifact: ' + str(path))
+        return target
+
+    exam = state['exam']
+    artifact(exam['path'], exam['sha256'])
+    queue, batches, template, counts = {}, [], {}, {}
+    for role in ('question', 'solution'):
+        bundle = state['pdfs'][role]
+        if bundle['exam_sha256'] != exam['sha256']:
+            raise ValueError(f'{role}: PDF predates content revision')
+        pdf = bundle['file']
+        artifact(pdf['path'], pdf['sha256'])
+        reports = {}
+        for key in ('inspection', 'visual_review', 'item_review'):
+            record = bundle[key]
+            path = artifact(record['path'], record['sha256'] if key == 'inspection' else None)
+            reports[key] = json.loads(path.read_text(encoding='utf-8-sig'))
+            if reports[key]['pdf_sha256'] != pdf['sha256']:
+                raise ValueError(f'{role}: {key} belongs to a different PDF')
+        scan, items = reports['inspection'], reports['item_review']
+        for row in scan['pages'] + items['parts']:
+            artifact(row['raster_path'], row['raster_sha256'])
+        queue[role], chunks, template[role] = _review_queue(root, role, scan, reports['visual_review'], items)
+        batches.extend(chunks)
+        counts[role] = {kind: len(paths) for kind, paths in queue[role].items()}
+    return {'review_queue': queue, 'review_batches': batches, 'pending_template': template, 'counts': counts}
+
+
 def mark_page_reviewed_parts(parts, exam, role=None):
     """Text-only crops are read on their page; the decision comes from the exam."""
     required = crop_required_ids(exam, role)
@@ -116,7 +207,8 @@ def propagate_page_reviews(parts, page_rows):
     settled = 0
     for part in parts:
         row = rows.get(part.get('page'))
-        if part.get('review_via') != 'page' or part.get('status') == 'pass' or not row:
+        if (part.get('review_via') != 'page' or part.get('status') != 'pending'
+                or part.get('observations') or not row):
             continue
         if row.get('status') == 'pass' and row.get('observations'):
             part.update(status='pass', observations=f"text-only item read on page {part['page']}: {row['observations']}",
@@ -441,24 +533,8 @@ def prepare(state_path, pairs, output, *, render_identity=None):
                                 'inspection':save(role+'-inspection.json',scan),
                                 'item_review':save(role+'-items.json',items),
                                 'visual_review':save(role+'-review.json',visual)}
-            # Absolute image paths: the helper's working directory is not the run.
-            absolute=lambda relative:str((root/relative).resolve())
-            keys={id(part):key for part,key in zip(items['parts'],crop_keys(items['parts']))}
-            queue[role]={'pages':[absolute(p['raster_path']) for p,row in zip(scan['pages'],visual['pages']) if row['status']!='pass'],
-                         'items':[absolute(p['raster_path']) for p in items['parts']
-                                  if p['status']!='pass' and p.get('review_via')!='page']}
-            notes=template.setdefault(role,{'pages':{},'items':{}})
-            for p,row in zip(scan['pages'],visual['pages']):
-                images=([(absolute(p['raster_path']),{'pages':str(p['page'])})] if row['status']!='pass' else [])+[
-                    (absolute(part['raster_path']),{'items':keys[id(part)]})
-                    for part in by_page.get(p['page'],[]) if part['status']!='pass' and part.get('review_via')!='page']
-                for _,target in images:
-                    (kind,key),=target.items()
-                    notes[kind][key]=pending_note()
-                for start in range(0,len(images),REVIEW_BATCH_IMAGES):
-                    chunk=images[start:start+REVIEW_BATCH_IMAGES]
-                    batches.append({'role':role,'page':p['page'],'images':[path for path,_ in chunk],
-                                    'record_as':[target for _,target in chunk]})
+            queue[role],chunks,template[role]=_review_queue(root,role,scan,visual,items)
+            batches.extend(chunks)
             index.append('<h2>'+role+'</h2>')
             retained_html=[]
             for label,rows,reviews in [('頁',scan['pages'],visual['pages']),('題目區塊',items['parts'],items['parts'])]:

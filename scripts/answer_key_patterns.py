@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reject answer keys that are visibly mechanical.
+"""Resolve printed choices and reject answer keys that are visibly mechanical.
 
 A hosted English paper keyed its vocabulary 1-4-3-2-1-4-3-2-1-4, its cloze
 D-A-C-B-A-D-C-B-A-D, its completion bank A through J in order, its discourse
@@ -10,11 +10,113 @@ the final printed label order, on every surface, for every subject.
 from __future__ import annotations
 
 from collections import Counter
+import re
 
 MIN_POPULATION_MULTIPLE = 2   # a population needs 2 x label-count answers before counts are judged
 MONOTONE_RUN = 5              # A,B,C,D,E or 5,4,3,2,1 in a row (a shared option bank)
 CYCLE_REPEATS = 3
 NO_REPEAT_SUSPECT = 16        # P(no adjacent repeat in 16 random 4-option answers) is about 1.3%
+
+
+def _label(value):
+    """Compare the labels as printed, irrespective of the optional surrounding brackets."""
+    if type(value) not in (int, str):
+        raise ValueError('each option label must be a string or integer')
+    label = str(value).strip()
+    if label.startswith(('(', '（')) and label.endswith((')', '）')):
+        label = label[1:-1].strip()
+    if not label or re.search(r'[()（）,，、;；\s]', label):
+        raise ValueError(f'empty or malformed option label {value!r}')
+    return label
+
+
+def choice_options(question):
+    """Read explicit options or a legacy English bank printed only in the passage."""
+    options = question.get('options')
+    number = question.get('number')
+    if (options or question.get('type') != 'single_choice' or not question.get('suppress_question_display')
+            or type(number) is not int or not 11 <= number <= 34):
+        return options or []
+    stimulus = question.get('group_stimulus')
+    if not isinstance(stimulus, str) or f'[[{number}]]' not in stimulus:
+        return []
+    # 綜合測驗 prints one numbered row per gap. 文意選填 and 篇章結構 print
+    # a single bank after the entire passage. Never infer labels from the key.
+    if number <= 20:
+        match = re.search(rf'(?m)^[ \t]*{number}\.[ \t]*(\(A\).*)$', stimulus)
+    else:
+        match = re.search(r'(?ms)^[ \t]*(\(A\).*)$', stimulus)
+    if not match:
+        return []
+    parts = re.split(r'\(([A-Z])\)', match.group(1))
+    labels = ''.join(parts[1::2])
+    allowed = ('ABCD',) if number <= 20 else ('ABCDEFGHIJ',) if number <= 30 else ('ABCD', 'ABCDE')
+    if labels not in allowed:
+        return []
+    return [{'label': label, 'text': text.strip()} for label, text in zip(labels, parts[2::2])]
+
+
+def choice_labels(question):
+    """Return the distinct, unbracketed labels in printed order."""
+    options = choice_options(question)
+    if not isinstance(options, list) or len(options) < 2 or any(not isinstance(o, dict) for o in options):
+        raise ValueError('a choice item requires at least two printed options')
+    labels = [_label(o.get('label')) for o in options]
+    if len(set(labels)) != len(labels):
+        raise ValueError(f'duplicate printed option label in {labels}')
+    return labels
+
+
+def option_text(option):
+    text = option.get('text') if isinstance(option, dict) else None
+    return text['rich'] if isinstance(text, dict) and set(text) == {'rich'} else text
+
+
+def option_text_errors(labels, options):
+    """Compare repeated spaces without conflating "a part" and "apart" or erasing exponents."""
+    seen = {}
+    for label, option in zip(labels, options):
+        text = option_text(option)
+        text = ' '.join(text.split()) if isinstance(text, str) else ''
+        if not re.sub(r'</?(?:i|b|sub|sup|u)>', '', text).strip():
+            yield f'option ({label}) has no printed text'
+        elif text in seen:
+            yield f'duplicate options ({seen[text]}) and ({label}) have identical text'
+        else:
+            seen[text] = label
+
+
+def choice_key(question, value):
+    """Decode the entire answer without dropping unknown labels or counting one label twice.
+
+    Lists and integers represent individual labels. A string can also contain
+    separated labels, adjacent brackets, or a compact key such as AC.
+    """
+    kind = question.get('type')
+    if kind not in ('single_choice', 'multiple_choice'):
+        raise ValueError('choice keys apply only to single_choice and multiple_choice')
+    labels = choice_labels(question)
+    if isinstance(value, str):
+        key = value.strip()
+        if kind == 'multiple_choice' and all(len(label) == 1 for label in labels) and key.isalnum():
+            parts = list(key)
+        else:
+            key = re.sub(r'[(（]\s*([^\s()（）]+)\s*[)）]', r'(\1)', key)
+            parts = re.split(r'\s*[,，、;；]\s*|\s+|(?<=\))(?=\()', key)
+    else:
+        parts = value if isinstance(value, list) else [value]
+    selected = [_label(part) for part in parts]
+    if not selected or any(label not in labels for label in selected):
+        raise ValueError(f'{kind.replace("_", "-")} key {value!r} is not a printed option label or list of labels '
+                         f'({", ".join(labels)})')
+    if len(set(selected)) != len(selected):
+        raise ValueError(f'key {value!r} repeats an option label')
+    if kind == 'single_choice' and len(selected) != 1:
+        raise ValueError('a single-choice key must contain exactly one label')
+    count = question.get('required_selection_count')
+    if count is not None and (type(count) is not int or len(selected) != count):
+        raise ValueError(f'required_selection_count {count!r} cue disagrees with verified key {value!r}')
+    return selected
 
 
 def _single_choice_populations(exam):
@@ -23,9 +125,10 @@ def _single_choice_populations(exam):
     for question in exam.get('questions') or []:
         if not isinstance(question, dict) or question.get('type') != 'single_choice':
             continue
-        labels = tuple(str(o.get('label')) for o in question.get('options') or [] if isinstance(o, dict))
-        answer = str((answers.get(question.get('id')) or {}).get('final_answer') or '')
-        if len(labels) < 2 or len(set(labels)) != len(labels) or answer not in labels:
+        try:
+            labels = tuple(choice_labels(question))
+            answer, = choice_key(question, (answers.get(question.get('id')) or {}).get('final_answer'))
+        except ValueError:  # Reported per item by the answer validator.
             continue
         populations.setdefault(labels, []).append((question.get('number'), answer, question))
     return populations

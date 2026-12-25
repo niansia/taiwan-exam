@@ -67,8 +67,10 @@ MATH_B_FAMILIES = {
     'trigonometry': ('G-10-5', 'G-10-6', 'G-10-7', 'N-11B-1', 'F-11B-1'),
     'sequence': ('N-10-6',),
     'counting': ('D-10-1', 'D-10-3'),
-    'probability': ('D-10-4', 'D-11B-1'),
-    'data': ('D-10-2', 'D-11B-2'),
+    # CEEC 數學B D-11B-2 covers conditional probability, Bayes and
+    # independence, including contingency tables used to reason about them.
+    'probability': ('D-10-4', 'D-11B-1', 'D-11B-2'),
+    'data': ('D-10-2',),
     'matrix': ('A-11B-1',),
     'vector': ('G-11B-1', 'G-11B-2'),
     'sphere_space': ('S-11B-1', 'G-11B-4'),

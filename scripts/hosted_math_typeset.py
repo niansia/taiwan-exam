@@ -20,6 +20,7 @@ import re
 import pymupdf
 
 TOKEN = re.compile(r'\{\{(frac|sqrt|vec|seg)(\.s)?:([^{}]*)\}\}')
+INLINE_TOKEN = re.compile(TOKEN.pattern + r'(?:<sup>(?:<span class="latin">)?(\d+)(?:</span>)?</sup>)?')
 FUNCTIONS = {'sin', 'cos', 'tan', 'cot', 'sec', 'csc', 'log', 'ln', 'lim', 'max', 'min', 'exp', 'gcd', 'lcm', 'deg', 'mod'}
 # A fraction or radical operand: coefficient radicals, π multiples, coefficient
 # variables, decimals, a single letter, or one parenthesised group.
@@ -198,6 +199,22 @@ class Accent:
         self.inner.paint(page, x + .05 * s, base)
 
 
+class Power:
+    """Paint a numeric exponent in the same inline box as its base."""
+
+    def __init__(self, base, digits, size, fonts):
+        self.base = base
+        self.exp = Glyphs(digits, size * SCRIPT_SCALE, fonts)
+        self.rise = size * .43
+        self.w = base.w + self.exp.w
+        self.asc = max(base.asc, self.rise + self.exp.asc)
+        self.desc = base.desc
+
+    def paint(self, page, x, baseline):
+        self.base.paint(page, x, baseline)
+        self.exp.paint(page, x + self.base.w, baseline - self.rise)
+
+
 class Heading:
     """A part heading: 13 pt, letter-spaced and stroke-bold, as the booklets print it."""
     def __init__(self, text, size, spacing, fonts):
@@ -240,8 +257,11 @@ class Typesetter:
     def tokens(self, markup: str, archive) -> str:
         def replace(match):
             size = self.size * (SCRIPT_SCALE if match.group(2) else 1)
-            return self._placeholder(build(match.group(1), match.group(3), size, self.fonts), archive)
-        return TOKEN.sub(replace, markup)
+            box = build(match.group(1), match.group(3), size, self.fonts)
+            if match.group(4):
+                box = Power(box, match.group(4), size, self.fonts)
+            return self._placeholder(box, archive)
+        return INLINE_TOKEN.sub(replace, markup)
 
     def heading(self, text: str, size: float, spacing: float, archive) -> str:
         return self._placeholder(Heading(text, size, spacing, self.fonts), archive)

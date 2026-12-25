@@ -194,6 +194,24 @@ def test_answers_positive_and_stale_key():
     assert any('stale' in e for e in release.independent_answer_errors(d))
 
 
+def test_independent_choice_verdicts_compare_selections_and_preserve_freshness():
+    data = answer_fixture()
+    q, a = data['questions'][0], data['answers'][0]
+    review = a['independent_review']
+    review['derived_answer'] = ['（A）']
+    assert not release.independent_answer_errors(data)
+    q['type'] = 'multiple_choice'
+    a['final_answer'] = 'AB'
+    review.update(question_sha256=release.content_hash(q), derived_answer=['B', '(A)'],
+                  option_verdicts={'A': 'fixture A true', 'B': 'fixture B true'})
+    assert any('stale' in e for e in release.independent_answer_errors(data))
+    review['answer_sha256'] = pv.digest({k: v for k, v in a.items() if k != 'independent_review'})
+    assert not release.independent_answer_errors(data)
+    for invalid in ('A', 'ABZ', 'ABA', None):
+        review['derived_answer'] = invalid
+        assert any('disagree' in e for e in release.independent_answer_errors(data))
+
+
 def test_single_pass_and_missing_option_analysis_fail():
     d = answer_fixture(); d['answers'][0]['independent_review'].pop('solution')
     d['answers'][0]['independent_review']['option_verdicts'].pop('B')

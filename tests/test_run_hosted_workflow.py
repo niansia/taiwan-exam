@@ -234,6 +234,63 @@ def test_cache_retains_actual_review_edits_without_claiming_approval(asset_build
     assert workflow.read(path) == report
 
 
+def test_cached_build_recomputes_pending_work_without_overwriting_actual_reviews(asset_build):
+    root, args, result = asset_build
+    state = Path(result['state'])
+    initial = workflow.read(result['observations_template'])
+    assert '1' in initial['question']['pages']
+    workflow.save(root / 'notes.json', {'question': {
+        'pages': {'1': {'status': 'pass', 'observations': 'Synthetic cover read at full size'}},
+        'items': {'1': {'status': 'fail', 'observations': 'Synthetic diagram defect'}}}})
+    workflow.record_review(root / 'notes.json', state=state)
+    before = {p: p.stat().st_mtime_ns for p in root.rglob('*') if p.is_file()}
+    pending = workflow.pending_reviews(state)
+    assert before == {p: p.stat().st_mtime_ns for p in root.rglob('*') if p.is_file()}
+    assert pending['counts']['question']['pages'] == len(initial['question']['pages']) - 1
+    assert pending['counts']['question']['items'] == 1
+    assert '1' not in pending['pending_template']['question']['pages']
+    assert '1' in pending['pending_template']['question']['items']
+    cached = workflow.build(*args, year=116)
+    assert cached['cache_hit'] and cached['review_batches'] == pending['review_batches']
+    assert workflow.read(cached['observations_template']) == pending['pending_template']
+    assert workflow.read(result['observations_template']) == initial
+    assert cached['review_queue'] == pending['review_queue']
+    assert cached['review_queue']['solution'] == result['review_queue']['solution']
+    defect = root / workflow.read(state)['pdfs']['question']['item_review']['path']
+    assert workflow.read(defect)['parts'][0]['status'] == 'fail'
+    Path(cached['review_queue']['question']['items'][0]).write_bytes(b'damaged image')
+    with pytest.raises(ValueError, match='Changed review artifact'):
+        workflow.pending_reviews(state)
+
+
+def test_cached_build_never_reuses_other_kai_font_or_runtime(asset_build, monkeypatch):
+    _, args, _ = asset_build
+    with pytest.raises(ValueError, match='Build inputs changed'):
+        workflow.build(*args, year=116, kai_font=args[3])
+    monkeypatch.setattr(pymupdf, 'VersionBind', 'changed')
+    with pytest.raises(ValueError, match='Build inputs changed'):
+        workflow.build(*args, year=116)
+
+
+def test_explicit_crop_defect_survives_passed_page_and_keeps_its_original_ordinal(tmp_path):
+    from prepare_hosted_review import _review_queue, propagate_page_reviews
+    parts = [{'page': 1, 'id': 'q', 'status': status, 'observations': note,
+              'review_via': 'page', 'raster_path': f'crop-{i}.png'}
+             for i, (status, note) in enumerate([('pending', ''), ('fail', 'defect')])]
+    pages = [{'page': 1, 'status': 'pass', 'observations': 'page checked', 'raster_sha256': 'img'}]
+    assert propagate_page_reviews(parts, pages) == 1
+    assert parts[1]['status'] == 'fail'
+    scan = {'page_count': 1, 'pages': [{'page': 1, 'raster_sha256': 'img',
+                                        'raster_path': 'page.png', 'issues': ['flag']}]}
+    _, batches, notes = _review_queue(tmp_path, 'question', scan, {'pages': pages}, {'parts': parts})
+    assert batches[0]['record_as'] == [{'pages': '1'}, {'items': 'q#2'}]
+    assert set(notes['items']) == {'q#2'}
+    pages[0]['issue_dispositions'] = {'flag': {'decision': 'justified', 'reason': 'fixture'}}
+    parts[1]['status'] = 'pass'
+    _, batches, _ = _review_queue(tmp_path, 'question', scan, {'pages': pages}, {'parts': parts})
+    assert not batches
+
+
 @pytest.mark.parametrize('output', ['unregistered-review', 'body-spec'])
 def test_finalize_cannot_overwrite_unregistered_or_unrelated_work(saved_run, tmp_path, output):
     state, save = saved_run

@@ -18,6 +18,7 @@ from hosted_bundles import expand, MAX_MEMBERS, BUNDLE_DIR
 from build_web_knowledge import source_paths
 from package_skill import should_include
 from fetch_hosted_template_assets import production_records
+from read_web_knowledge import reading_plan_from_directory
 
 
 @pytest.fixture(scope='module')
@@ -105,11 +106,27 @@ def test_text_sources_travel_in_few_members_under_the_upload_limit(native):
                'AGENTS.md','references/hosted-execution.md','PACKAGE_MANIFEST.json'} or n.startswith(BUNDLE_DIR)
                for n in loose), sorted(loose)
     bundled=[row for row in manifest['files'] if row.get('bundle')]
-    assert bundled and all(row['path'].rsplit('.',1)[-1] in {'md','json','svg','csv'} for row in bundled)
+    assert {row['path'] for row in bundled if row['path'].rsplit('.',1)[-1] not in {'md','json','svg','csv'}} == {
+        'templates/practice.html'}
+    assert files['templates/practice.html'] == (ROOT/'templates/practice.html').read_bytes()
     assert not any(row['path'].startswith('scripts/') or row['path'].endswith('.pdf') for row in bundled)
     assert manifest['file_count']==len(manifest['files'])==len(files)
     # The installed directory holds only loose members; the reader restores the rest.
     assert not (installed/'references/full-skill.md').exists()
+
+
+@pytest.mark.parametrize('subject',['國綜','自然'])
+def test_materialized_density_analyzer_runs_without_repository(native,tmp_path,subject):
+    reading_plan_from_directory(native[-1],subject,tmp_path)
+    probe = """from pathlib import Path
+import json, sys
+sys.path.insert(0,'scripts')
+from validate_current_form_density import load_analyzer
+assert callable(load_analyzer().page_metrics)
+data=json.loads(Path('exam_packs/學測/shared-data/current-chinese-natural-density.json').read_text(encoding='utf-8'))
+assert any(s['subject']==sys.argv[1] and s['papers'] for s in data['subjects'])
+"""
+    subprocess.run([sys.executable,'-I','-c',probe,subject],cwd=tmp_path,check=True)
 
 
 def test_wheel_bundling_is_opt_in(tmp_path):

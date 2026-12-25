@@ -17,6 +17,12 @@ Do not print this entire multi-subject manual, executable sources or full data
 maps merely to begin one hosted paper. Use the original template attachments,
 the maintained body renderer and the single hosted render/review pipeline.
 
+On resumption run `python scripts/hosted_status.py --run-dir run` and use its
+next action to verify and continue the saved work. For explicitly requested
+offline self-study, add `--practice` to hosted finalize after real review.
+The optional HTML embeds answers and must stay separate from the student
+booklet. Always provide the two checked PDFs.
+
 Use the repository as the source of truth. The model writes new questions; the Exam Pack, metadata, learned blueprint, and validators decide what is in scope and how the paper is composed.
 
 This skill is an editorial constraint and validation system, not a rewriting template library. For every run, the LLM must newly invent the disciplinary object, information mechanism, solution graph, representation, context, and distractor logic. Historical material supplies aggregate boundaries only.

@@ -41,7 +41,7 @@ def bundle_for(path):
     """The bundle a member travels in, or None when it stays a separate file."""
     if path in LOOSE_FILES or path.startswith(LOOSE_PREFIXES):
         return None
-    if PurePosixPath(path).suffix not in TEXT_SUFFIXES:
+    if PurePosixPath(path).suffix not in TEXT_SUFFIXES and path != 'templates/practice.html':
         return None
     return BUNDLE_DIR + ('references.json' if path.endswith('.md') else 'data.json')
 

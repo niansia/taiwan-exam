@@ -11,6 +11,23 @@ import scan_skill_release as security
 SOURCE_URL = 'https://example.org/releases/skill-v1.zip'
 
 
+def test_defender_version_junction_does_not_break_scan_selection(tmp_path):
+    def install(name):
+        exe = tmp_path / name / 'MpCmdRun.exe'
+        exe.parent.mkdir()
+        exe.touch()
+        return exe
+
+    install('Temp')
+    with pytest.raises(RuntimeError, match='unavailable'):
+        security.defender_executable(tmp_path)
+    alias = install('CurrentVersion')
+    assert security.defender_executable(tmp_path) == alias
+    install('4.18.26110.9-0')
+    latest = install('4.18.26110.10-0')
+    assert security.defender_executable(tmp_path) == latest
+
+
 def archive(tmp_path, name='SKILL.md', tamper=False, native=False):
     path = tmp_path / 'test.zip'
     body = b'fixture'

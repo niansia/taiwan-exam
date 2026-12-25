@@ -67,8 +67,7 @@ to explore this Skill, the user's own paper request replaces it; any
 demonstration is a real paper made by this route.
 
 Start with [references/hosted-execution.md](references/hosted-execution.md).
-This multi-file Skill already contains its executable `scripts/`, subject
-references, schemas, and template maps. First use the reader's `--source-dir`
+This Skill contains its helpers and references. Use the reader's `--source-dir`
 route in hosted-execution.md to materialize the selected subject into a writable
 reference directory; run all subsequent helpers from that directory. Do not
 extract or reconstruct the large web-knowledge Markdown, download the
@@ -92,14 +91,14 @@ never invent an independent reviewer or passing observation.
 Create one paper ID and run directory. Author in batches of two to four items
 (six if text-only): save each batch with `append_items.py`, with only its own
 figures drawn, before drafting the next; proof only its `proof_recommended`
-items; `plan` before a full build. Only `exam.json` carries the paper between turns; items
-finished in your reply alone are not progress. On continuation, verify and resume
-saved work and its first unfinished action. Reuse unchanged verified inputs and
-actual reviews; do not restart authoring, reread references already read in this
-conversation, or repeat completed setup merely for a new turn.
+items; `plan` before a full build. Save all items in `exam.json`. On continuation,
+run `python scripts/hosted_status.py --run-dir run`, verify the checkpoint and
+resume the first unfinished action. Reuse verified inputs, actual reviews and
+references already read. Do not restart authoring or repeat completed setup.
 Project body specs from saved items with `run_hosted_workflow.py specs`, review
 each batch's item crops with `proof`, and record findings with `record-review`.
 Deliver separate question and full-solution PDFs only after the final checks.
+Only for requested self-study, add `--practice` to finalize. Its extra HTML contains answers.
 
 The reader materializes the full source manual as
 `references/full-skill.md` for applicable detailed rules. It is not an
@@ -229,6 +228,8 @@ def build(version, output, *, root=ROOT, bundle_wheels=False, release=False):
         if not path.is_file() or not path.resolve().is_relative_to(root):
             raise ValueError('Missing or external canonical file: ' + relative)
         allowed = {'.md', '.py', '.json', '.svg', '.csv'} | ({'.pdf'} if relative in templates else set())
+        if relative == 'templates/practice.html':
+            allowed.add('.html')
         if path.suffix and path.suffix not in allowed:
             raise ValueError('Unreviewed hosted archive file type: ' + relative)
         if path.name == 'writer-calibration-additions.json':

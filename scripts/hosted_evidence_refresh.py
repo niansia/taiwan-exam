@@ -35,6 +35,7 @@ import re
 import pymupdf
 
 from check_hosted_run import ITEM_GATES, PAPER_GATES
+from hosted_calibration import anchor_errors
 from hosted_blind_review import packet, review_errors, REVIEW_MODES
 
 HISTORY = 'exam-history.json'
@@ -173,6 +174,23 @@ def evidence_gaps(root, state, exam):
                         problems.append('blind packet is not valid JSON')
             if not report.get('author_context'):
                 problems.append('author_context is missing')
+            embedded = [row for row in rows if isinstance(row.get('anchor'), dict)
+                        and row['anchor'].get('kind') == 'embedded-calibration']
+            if embedded:
+                calibration_path = root / ((state.get('calibration') or {}).get('path') or 'calibration.json')
+                try:
+                    calibration = _read(calibration_path)
+                    if not isinstance(calibration, dict) or not calibration.get('subject'):
+                        raise ValueError('missing subject')
+                    questions = {str(q['id']): q for q in exam.get('questions', [])}
+                    for row in embedded:
+                        key = str(row.get('id'))
+                        if key not in questions:
+                            continue
+                        problems.extend(f'{key}: {reason}' for reason in
+                                        anchor_errors(questions[key], row['anchor'], calibration))
+                except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+                    problems.append(f'offline calibration missing or invalid: {error}')
             # The final checker's own difficulty rules, now at every checkpoint: two hosted
             # 數學 runs first learned at finalize that a row called routine was labelled 中偏難.
             problems.extend(error.split(': ', 1)[-1] if error.startswith('difficulty: ') else error

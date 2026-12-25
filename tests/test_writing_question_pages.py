@@ -49,6 +49,7 @@ def test_first_part_questions_share_a_page(tmp_path, paragraphs, extra):
     with pymupdf.open(tmp_path / 'q.pdf') as pdf:
         ask, first, second = page_of(pdf, '請分項回答'), page_of(pdf, '問題（一）'), page_of(pdf, '問題（二）')
         material = page_of(pdf, SENTENCE[:10])
+        assert page_of(pdf, '二、') == second + 1
     assert ask == first == second
     assert material <= first
 
@@ -59,3 +60,4 @@ def test_only_the_material_and_the_single_task_part_may_split():
     assert blocks['q1-1']['split'] == 'paragraphs' and blocks['q1-1']['split_keep_tail'] == 1  # 「請分項回答…問題（一）…」
     assert blocks['q1-1']['keep_with_next'] and not blocks['q1-2'].get('keep_with_next')
     assert blocks['q2']['split'] == 'paragraphs' and 'split_keep_tail' not in blocks['q2']
+    assert blocks['q2']['break_before']

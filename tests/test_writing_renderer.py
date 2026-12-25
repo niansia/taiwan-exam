@@ -95,6 +95,18 @@ def test_writing_stem_classifies_paragraphs():
     assert essay.count('<p class="indent">') == 1 and essay.count('<p class="material indent">') == 1
 
 
+@pytest.mark.parametrize('br', ['\n', '\r\n', '<br>'])
+def test_writing_ask_and_task_single_breaks(br):
+    def markup(lines):
+        value = br.join(lines)
+        return hb._writing_stem({'text': {'rich': value} if br == '<br>' else value})
+    first = markup(['詩第一行', '詩第二行', '請分項回答下列問題：', TASK_ONE])
+    assert first.count('class="material indent"') == 1
+    assert '<p class="plain">請分項回答下列問題：</p><p class="hanging">問題（一）' in first
+    second = markup(['請回答下列問題：', '請以「光」為題，寫一篇文章。'])
+    assert '<p class="plain">請回答下列問題：</p><p class="indent">請以' in second
+
+
 def test_a_writing_passage_block_prints_as_kai_material(tmp_path, fonts):
     """A hosted 國寫 paper carried its materials in passage blocks and printed them in 明體."""
     body, kai = fonts

@@ -27,7 +27,12 @@ import re
 SVG_METADATA = re.compile(r'\s*<metadata\b.*?</metadata>', re.S)
 SVG_DATE = re.compile(r'\s*<dc:date>[^<]*</dc:date>')
 SVG_ID = re.compile(r'\bid="([^"]+)"')
-PDF_ID = re.compile(rb'/ID *\[ *<([0-9A-Fa-f]+)> *<([0-9A-Fa-f]+)> *\]')
+# MuPDF writes each random /ID entry as a hex string <...> or, when the bytes allow, a
+# literal string (...); matching only the hex form left 3% of re-exports with their
+# random ID and a different hash (CI, 2026-09-28).
+_PDF_STRING = rb'(?:<[0-9A-Fa-f]*>|\((?:\\.|[^\\()])*\))'
+PDF_ID = re.compile(rb'/ID *\[ *' + _PDF_STRING + rb' *' + _PDF_STRING + rb' *\]', re.S)
+PDF_FIXED_ID = b'/ID[<' + b'0' * 32 + b'><' + b'0' * 32 + b'>]'
 
 
 def normalize_svg(text: str) -> str:
@@ -54,10 +59,9 @@ def normalize_pdf(data: bytes) -> bytes:
             raise ValueError('Not a PDF figure')
         document.set_metadata({'creationDate': '', 'modDate': '', 'producer': '', 'creator': ''})
         rewritten = document.tobytes(garbage=4, deflate=True)
-    # Same-length zero IDs keep every byte offset valid; /ID is optional for
-    # an unencrypted file, so readers accept a constant value.
-    return PDF_ID.sub(lambda m: b'/ID[<' + b'0' * len(m.group(1)) + b'><' + b'0' * len(m.group(2)) + b'>]',
-                      rewritten)
+    # The trailer follows the xref table, so a fixed ID moves no byte offset; /ID
+    # is optional for an unencrypted file, so readers accept a constant value.
+    return PDF_ID.sub(lambda m: PDF_FIXED_ID, rewritten)
 
 
 def normalize(path: Path, output: Path | None = None) -> dict:

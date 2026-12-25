@@ -16,6 +16,8 @@ from __future__ import annotations
 from collections import Counter
 import re
 
+from answer_key_patterns import (answer_pattern_errors, choice_key, choice_labels, choice_options,
+                                 option_text, option_text_errors)
 from validate_literacy_load import SUBJECT_FLOORS, validate as literacy_report
 
 LITERACY_SUBJECTS = set(SUBJECT_FLOORS)
@@ -35,45 +37,69 @@ def _is_full_paper(exam, subject):
     return len(exam.get('questions') or []) >= minimum
 
 
-def _option_text(option):
-    text = option.get('text') if isinstance(option, dict) else None
-    return text['rich'] if isinstance(text, dict) and set(text) == {'rich'} else text
-
-
 def answer_explanation_errors(exam):
-    """Explanations that could not have been written for this item."""
+    """Check saved keys against the actual choices, then check the explanatory prose."""
     questions = [q for q in exam.get('questions') or [] if isinstance(q, dict)]
-    answers = {a.get('question_id'): a for a in exam.get('answers') or [] if isinstance(a, dict)}
+    records = [a for a in exam.get('answers') or [] if isinstance(a, dict)]
+    answers = {a.get('question_id'): a for a in records}
+    counts = Counter(a.get('question_id') for a in records)
     errors = []
     reasoning_texts = Counter()
+    math = _subject(exam) in {'數學A', '數學B'}
     for question in questions:
         answer = answers.get(question.get('id')) or {}
+        number = question.get('number') or question.get('id')
+        options = choice_options(question)
+        choice = question.get('type') in ('single_choice', 'multiple_choice')
+        if choice:
+            try:
+                labels = choice_labels(question)
+            except ValueError as exc:
+                errors.append(f'Q{number}: {exc}')
+                continue
+            errors.extend(f'Q{number}: {message}' for message in option_text_errors(labels, options))
+            if counts[question.get('id')] != 1:
+                errors.append(f'Q{number}: expected exactly one answer record for {question.get("id")}')
+                continue
+            try:
+                selected = choice_key(question, answer.get('final_answer'))
+            except ValueError as exc:
+                errors.append(f'Q{number}: {exc}')
+                continue
+        # A worked formula need not repeat the answer text in words.
+        if math:
+            continue
         reasoning = answer.get('reasoning') or []
         joined = ' '.join(str(step) for step in reasoning if isinstance(step, (str, dict))).strip()
         if joined:
             reasoning_texts[re.sub(r'\s+', ' ', joined.lower())] += 1
-        options = question.get('options') or []
-        labels = {str(o.get('label')) for o in options if isinstance(o, dict)}
-        key = answer.get('final_answer')
-        number = question.get('number') or question.get('id')
         if options and joined:
+            if not choice:
+                labels = [str(o.get('label')) for o in options if isinstance(o, dict)]
             # A reordered option list leaves stale numbers in prose: 「選項（3）」 must exist.
-            cited = set(re.findall(r'選項\s*[（(]\s*([A-Za-z0-9]{1,2})\s*[）)]', joined))
+            cited = set(re.findall(r'選(?:項)?\s*[（(]\s*([A-Za-z0-9]{1,2})\s*[）)]', joined))
             stale = sorted(c for c in cited if c not in labels)
             if stale:
                 errors.append(f'Q{number}: the explanation cites option(s) {", ".join(stale)} that are not printed labels '
                               f'({", ".join(sorted(labels))}); options were reordered after the explanation was written')
-        if options and question.get('type') == 'single_choice':
-            if str(key) not in labels:
-                errors.append(f'Q{number}: single-choice key {key!r} is not a printed option label')
-            elif joined:
-                chosen = next((_option_text(o) for o in options if str(o.get('label')) == str(key)), None)
-                if isinstance(chosen, str) and chosen.strip():
-                    words = [w for w in re.findall(r"[A-Za-z][A-Za-z'’-]+", chosen) if len(w) > 3]
-                    cjk = re.findall(r'[㐀-鿿]{2,}', chosen)
-                    if (words or cjk) and not any(w.lower() in joined.lower() for w in words) \
-                            and not any(c in joined for c in cjk):
-                        errors.append(f'Q{number}: the explanation never names the selected option ({chosen[:40]})')
+        if joined and question.get('type') == 'single_choice':
+            chosen = option_text(options[labels.index(selected[0])])
+            if isinstance(chosen, str) and chosen.strip():
+                words = [w for w in re.findall(r"[A-Za-z][A-Za-z'’-]+", chosen) if len(w) > 3]
+                cjk = re.findall(r'[㐀-鿿]{2,}', chosen)
+                # A paraphrase may share no literal words with a long option.
+                # Require either text evidence or an explicit matching selection.
+                # Count affirmative conclusions only. "若選(A)" and
+                # "不可選(A)" discuss distractors, even at the end of a line.
+                named = re.findall(
+                    r'(?:^|[，。！？、；：,!?;\n]|因此|故|所以|可知|由此可知)\s*'
+                    r'(?:應選|選擇|選|答案(?:為|是|選)?)[：:\s]*[（(]\s*([A-Za-z0-9]{1,2})\s*[）)]',
+                    joined)
+                if named and named[-1] in labels and named[-1] != selected[0]:
+                    errors.append(f'Q{number}: explanation selects ({named[-1]}) but the answer is ({selected[0]})')
+                if not named and (words or cjk) and not any(w.lower() in joined.lower() for w in words) \
+                        and not any(c in joined for c in cjk):
+                    errors.append(f'Q{number}: the explanation never names the selected option ({chosen[:40]})')
     for text, count in reasoning_texts.items():
         if count >= BOILERPLATE_MIN_ITEMS:
             errors.append(f'{count} items share one identical explanation ("{text[:60]}…"): write each item\'s actual reasoning')
@@ -186,9 +212,7 @@ def subject_gate_errors(exam, *, root=None, science_spec=None, authoring=False):
                 errors.extend('grounding: ' + e for e in grounding_item_errors(question, subject, sources))
     if subject == '國綜':
         errors.extend('quotes: ' + e for e in material_quote_errors(exam))
-    if subject not in {'數學A', '數學B'}:
-        errors.extend('answers: ' + e for e in answer_explanation_errors(exam))
-    from answer_key_patterns import answer_pattern_errors
+    errors.extend('answers: ' + e for e in answer_explanation_errors(exam))
     errors.extend('answer-key: ' + e for e in answer_pattern_errors(exam, require_full=not (full or authoring)))
     return errors
 

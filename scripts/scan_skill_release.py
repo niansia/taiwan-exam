@@ -98,12 +98,21 @@ def defender_status():
     return status
 
 
-def defender_scan(path):
-    platform = Path(os.environ['ProgramData']) / 'Microsoft/Windows Defender/Platform'
-    scanners = list(platform.glob('*/MpCmdRun.exe'))
+def defender_executable(platform):
+    # Recent installations also expose a CurrentVersion junction. Only
+    # version directories participate in the numeric comparison.
+    scanners = [p for p in platform.glob('*/MpCmdRun.exe')
+                if p.is_file() and re.fullmatch(r'[0-9]+(?:\.[0-9]+)+(?:-[0-9]+)?', p.parent.name)]
     if not scanners:
+        current = platform / 'CurrentVersion' / 'MpCmdRun.exe'
+        if current.is_file():
+            return current
         raise RuntimeError('Defender command-line scanner unavailable')
-    scanner = max(scanners, key=lambda item: tuple(int(n) for n in item.parent.name.replace('-', '.').split('.')))
+    return max(scanners, key=lambda item: tuple(int(n) for n in item.parent.name.replace('-', '.').split('.')))
+
+
+def defender_scan(path):
+    scanner = defender_executable(Path(os.environ['ProgramData']) / 'Microsoft/Windows Defender/Platform')
     # This custom-scan flag scans archives and ignores file exclusions, while
     # disabling remediation for THIS scan only. Real-time protection stays on.
     result = subprocess.run([str(scanner), '-Scan', '-ScanType', '3', '-File', str(path),

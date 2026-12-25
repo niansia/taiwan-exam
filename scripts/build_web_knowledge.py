@@ -76,6 +76,8 @@ def source_paths(root: Path = ROOT) -> list[Path]:
     paths.append(root / "scripts" / "hosted_body_templates.py")
     paths.append(root / "scripts" / "prepare_hosted_review.py")
     paths.append(root / "scripts" / "run_hosted_workflow.py")
+    paths.append(root / "scripts" / "hosted_status.py")
+    paths.append(root / "scripts" / "hosted_practice.py")
     paths.extend(root / 'scripts' / name for name in ('append_items.py', 'emit_item_skeleton.py', 'check_paper_plan.py'))
     paths.append(root / "scripts" / "validate_math_context.py")
     paths.append(root / "scripts" / "validate_current_context.py")
@@ -90,6 +92,8 @@ def source_paths(root: Path = ROOT) -> list[Path]:
     paths.append(root / "scripts" / "validate_source_grounding.py")
     paths.append(root / "scripts" / "validate_visual_item_contract.py")
     paths.append(root / "scripts" / "validate_current_form_density.py")
+    # Both density validators load this by filename, outside the import graph.
+    paths.append(root / "scripts" / "analyze_current_chinese_natural_form.py")
     paths.append(root / "scripts" / "validate_reference_page_density.py")
     paths.append(root / "scripts" / "validate_llm_originality_contract.py")
     paths.append(root / "scripts" / "validate_inspiration_pool.py")

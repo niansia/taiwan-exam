@@ -38,6 +38,17 @@ OFFICIAL_HEADINGS = (
 )
 
 
+def cloze_preview(exam):
+    # Earlier authored files used "cloze"; official structure slots carry
+    # "section-2". Only accept the latter with the actual cloze heading.
+    preview = ((exam.get("metadata") or {}).get("section_header_previews") or {}).get("2")
+    if preview == "cloze":
+        return True
+    return preview == "section-2" and any(
+        row.get("id") == preview and "綜合測驗" in str(row.get("title"))
+        for row in exam.get("sections") or [])
+
+
 def validate_exam(exam: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     meta = exam.get("metadata") or {}
@@ -49,7 +60,7 @@ def validate_exam(exam: dict[str, Any]) -> list[str]:
         errors.append("115英文第壹部分必須標示占62分")
     if "62分" not in str(meta.get("scoring_note") or ""):
         errors.append("英文封面計分方式須標示第壹部分62分")
-    if (meta.get("section_header_previews") or {}).get("2") != "cloze":
+    if not cloze_preview(exam):
         errors.append("115英文第2頁末須預置綜合測驗標題與說明")
 
     # The printed part/section headings of every official 111-115 paper, in order.
@@ -378,7 +389,7 @@ def placement_errors(exam: dict[str, Any], parts: list[dict], page_texts: dict[i
     meta = exam.get("metadata") or {}
     if (meta.get("paper_subject") or meta.get("subject")) != "英文":
         return []
-    if (meta.get("section_header_previews") or {}).get("2") != "cloze":
+    if not cloze_preview(exam):
         return []
     numbers = {q.get("id"): q.get("number") for q in exam.get("questions") or []}
     pages: dict[int, set] = {}

@@ -14,6 +14,7 @@ import json
 import re
 from pathlib import Path
 
+from answer_key_patterns import choice_key
 from hosted_item_triage import crop_reasons, needs_crop
 from hosted_subject_gates import item_messages, subject_gate_errors
 from run_hosted_workflow import (authoring_issues, checkpoint, figure_pagination_risks, inside, read, record, save,
@@ -229,7 +230,10 @@ def answer_position_drift(root, questions, answers):
         if not expected or question.get('type') not in {'single_choice', 'multiple_choice'}:
             continue
         final = by_answer.get(question['id'], {}).get('final_answer')
-        actual = sorted(str(v).strip('()（）') for v in (final if isinstance(final, list) else [final]) if v is not None)
+        try:
+            actual = sorted(choice_key(question, final))
+        except ValueError:
+            continue  # A malformed key is a subject-gate error, not a reason to permute the options.
         if actual != sorted(expected):
             drift.append({'id': question['id'], 'planned': sorted(expected), 'saved': actual})
     return drift
@@ -385,6 +389,14 @@ def append(run_dir, batch, *, state=None, plan=None, replace=False):
         report['current_context_note'] = ('Verified recent sources and tagged Taiwan/hazard/climate contexts so far against '
                                           'the subject floor (references/current-form-topicality.md); plan the remaining '
                                           'recent items now, not after the paper is paginated.')
+    if exam['metadata'].get('subject') == '自然':
+        from validate_chinese_natural_scope import natural_theme_progress
+        report['natural_theme_attention'] = natural_theme_progress(exam['questions'])
+        if report['natural_theme_attention']:
+            report['natural_theme_note'] = (
+                'Each scored subpart counts once under the second character of its first learning-content code. '
+                'Review the assessed skill and choose other material for crowded themes. '
+                'Do not reorder codes to change the tally.')
     absolute = absolute_claim_options(questions)
     if absolute:
         report['absolute_claim_options'] = absolute

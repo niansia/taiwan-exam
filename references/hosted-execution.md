@@ -64,6 +64,14 @@ rereading references already read in this conversation: open a phase's reading
 only the first time you enter it. If files have expired,
 recover the actual saved artifacts or report the missing files precisely.
 
+To resume a saved run, use `python scripts/hosted_status.py --run-dir run`.
+If several review states match, pass `--state` with the last state returned by
+`build`. Read `step`, `progress` and `next_action`. Resume a paused clock first.
+The command reads the saved plan, exam, evidence, proof and review files. It
+does not change the clock, write observations or authorize delivery. Resolve
+any inconsistent files before acting. A saved final report still needs a
+current check before handoff. Do not infer a pass from an empty review queue.
+
 Every PDF helper needs PyMuPDF. If the runtime lacks it, or a helper fails with
 `ModuleNotFoundError: pymupdf`, run `python scripts/ensure_pymupdf.py` (the
 preflight runs the same step itself). It first uses any wheel already on disk,
@@ -148,6 +156,13 @@ design, curriculum codes and the answer stay per item. A stem that quotes 「…
 from 甲／乙／丙／上文 must quote the material as printed; the saver rejects a
 quotation the material does not contain.
 
+Verify choice keys against the options as printed. Prefer one label for
+single-choice and an array of labels for multiple-choice. Bracketed labels
+and compact combinations such as `(2)(4)` and `AC` are recognized. Repair
+duplicate options, repeated or unknown labels and selection counts that
+disagree with the key before the next batch. The same parser serves the
+final gate and self-study. A valid label still requires a real second solve.
+
 Read `reading/authoring.md` before creating content. Use the selected paper
 profile's actual scored slots, response forms, printed directions, score and
 duration. The generated paper uses `schemas/exam.schema.json`: questions contain
@@ -183,6 +198,16 @@ applicable, four-band points/counts, answer counts, visual floors and total time
 These are planning checks, never a reason to distort the eventual correct key.
 The plan is separate from student content and review evidence. Scored subparts
 have separate slot IDs even when their printed question number is shared.
+Use the authoring slots returned by the skeleton. 國綜 32（2） has one
+four-point response with two rubric components. Keep ①② in that prompt and
+the two criteria in its solution. Set the shared `number_stem` on （1）.
+Keep `subpart_label` （2） and the distinct solution `answer_label` 32（2）.
+In 自然 retain the generated layout version 5 and update the choice counts
+if the planned mix changes. Count numbered questions in the mixed section.
+Plan at least 16 visuals needed for the answers, including a real photograph.
+For 國綜 and 自然, record the three `subject_innovation_review` findings
+after reviewing the whole paper. Each passing finding starts with `pass:`
+followed by a concrete observation of at least eight characters.
 
 Use `emit_item_skeleton.py --subject SUBJECT --number N` for the exact slot and
 Math A/B profile targets/minimum decisions. Its null/pending fields need actual
@@ -275,7 +300,9 @@ by `answer_format`; `visual_asset` printed once per shared file, `visual_layout:
 side-right`, `inline_assets`; one `第 X 至 Y 題為題組` label per group of different
 numbers; `group_stimulus` and `group_stimulus_page_splits`; English `[[n]]` gaps,
 `*italic*`, `stimulus_layout`, a lettered option bank printed once and cloze
-option rows aligned after their passage; Natural Science `（應選n項）` generated
+option rows aligned after their passage (keep options on each cloze item,
+never repeat them inside the passage). Use the objective offline anchor
+for English `fill_in` items. Natural Science `（應選n項）` generated
 from `required_selection_count` (never typed in the prompt); Social Studies
 `response_format_table`; `continuation_pages`; answer reasoning/explanations.
 An item with `suppress_question_display` is `covers`ed by the block that prints
@@ -676,6 +703,19 @@ of the checked booklets without unused font data, kept only when every page
 renders the same pixels and text (typically about 1 MB instead of 20–40 MB). Disclose
 the actual review mode. `evidence-complete` means recorded evidence is complete
 and current, not official certification or empirical psychometric validation.
+
+### Optional personal practice
+
+Only if requested, append `--practice` to the same finalize command. After
+both booklets pass, it also writes `{考試}_{科目}_{paper_id}_自習.html` for
+offline study. Provide `practice.path` only when `practice.status` is `ready`.
+The file embeds the answer key and full page images from both checked PDFs.
+Disclose this before sharing it. Keep it separate from the student booklet
+and never offer it in lieu of either PDF. It counts exact choice matches,
+leaves other responses for self-review and does not estimate a formal score.
+If this optional export fails, preserve the checked PDFs and report the
+practice error. The blank `templates/practice.html` also works independently
+beside an existing paper, with manually entered keys and no embedded material.
 
 ## Time and continuation
 

@@ -1,9 +1,19 @@
 # 網頁版更新紀錄
 
-[返回首頁](../README.md) · [下載最新知識檔](https://niansia.github.io/taiwan-exam/download-web-knowledge.html)
+[返回首頁](../README.md) · [下載最新知識檔](https://niansia.com/taiwan-exam/download-web-knowledge.html)
 
 以下是修正摘要；目前執行規則以 [SKILL.md](../SKILL.md) 與最新版知識檔為準。
 更新 GitHub 不會自動替換帳號內已儲存的附件，請更新原本的 Skill／Project／Gem。
+
+## 2026.12.26.1　七科離線自習與中斷續作
+
+[下載正式版 Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.12.26.1/taiwan-exam-hosted-2026.12.26.1.zip) · [七科考卷分享區](https://niansia.com/exams/zh-tw/#gsat116) · [使用指南](practice.md)
+
+- 出卷時可另外要求離線自習頁。作答、計時和標記存在瀏覽器裡，交卷後可對照詳解、下載紀錄和重練。自習頁內含解答，分發試卷請用題本 PDF。
+- 中斷後可用 `hosted_status.py` 檢視已儲存的題目、待處理的校樣及下一步。存題時也會核對選項和答案，提醒自然科各主題的題量。
+- 修正國綜複式題號、國寫縮排與分頁、英文克漏字選項及數學 B 條件機率分類。改善分數作答圈、圖形、上標、雙欄選項和多選提示的排版。
+- 在本版開發期間試作 116 學年度七科模擬卷，合計 79 頁題本、53 頁詳解、270 個作答單位。各科採同一 AI 工作脈絡重解，未經獨立命題審查或學生試測。[試作紀錄](https://niansia.com/blog/zh-tw/2026-12-26-taiwan-exam-seven-papers/)
+- 版型範例沿用 2026.09.22.25。此版的封裝掃描及瀏覽器下載紀錄見 [GitHub Release](https://github.com/niansia/taiwan-exam/releases/tag/hosted-2026.12.26.1)，不沿用先前版本的帳號匯入結果。
 
 ## 2026.09.22.25：修正國寫「字體角色」檢查的誤報
 

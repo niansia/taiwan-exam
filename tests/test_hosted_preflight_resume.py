@@ -34,6 +34,8 @@ def test_resume_does_not_rebuild_download_or_change_phase_clock(ready, monkeypat
         pytest.fail('An intact continuation must not download or compose again')
     monkeypatch.setattr(preflight, 'acquire', forbidden)
     monkeypatch.setattr(preflight, 'compose', forbidden)
+    monkeypatch.setattr(preflight, 'body_font', forbidden)
+    monkeypatch.setattr(preflight, 'kai_font_record', forbidden)
     # The original upload need no longer exist: verified run components suffice.
     result = preflight.prepare('數學A', run, 'resume', font)
     assert result['reused_preflight'] is True
@@ -46,6 +48,25 @@ def test_resume_does_not_rebuild_download_or_change_phase_clock(ready, monkeypat
     # A caller may persist the returned readiness summary; its binding remains valid.
     preflight.save(run / 'preflight.json', result)
     assert preflight.prepare('數學A', run, 'resume', font)['reused_preflight'] is True
+
+
+def test_resume_rechecks_saved_kai_before_reusing_proofs(tmp_path, monkeypatch):
+    run = tmp_path / 'run'
+    kai = run / 'fonts' / 'kaiu.ttf'
+    kai.parent.mkdir(parents=True)
+    kai.write_bytes(b'saved kai bytes')
+    monkeypatch.setattr(preflight, 'kai_font_record', lambda root: {
+        'source': 'fixture', 'path': 'fonts/kaiu.ttf', 'sha256': preflight.digest(kai)})
+    report = preflight.prepare('數學A', run, 'resume', None,
+                               resource_pdf=ROOT / 'web/taiwan-exam-template-resources.pdf')
+    assert report['status'] == 'ready-for-authoring'
+    assert preflight.prepare('數學A', run, 'resume', None)['reused_preflight']
+    kai.write_bytes(b'different bytes at the same path')
+    def needs_repair(*args, **kwargs):
+        raise ValueError('Kai changed')
+    monkeypatch.setattr(preflight, 'acquire', needs_repair)
+    result = preflight.prepare('數學A', run, 'resume', None)
+    assert result['status'] == 'pending' and 'Kai changed' in result['errors'][0]
 
 
 @pytest.mark.parametrize('changed', ['proof', 'raster', 'calibration', 'asset', 'font',

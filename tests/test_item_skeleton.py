@@ -29,7 +29,10 @@ def test_math_slot_copies_exact_targets_and_has_no_passing_review(subject,number
     assert design['target_p_center']==target.get('p_center')
     assert design['target_p_range']==target.get('p_range')
     assert design['target_d_floor']==target.get('discrimination_floor')
-    assert design['minimum_linked_decisions']==required_decisions(target.get('p_center'),number,q['type'])
+    minimum=required_decisions(target.get('p_center'),number,q['type'],subject)
+    if subject=='數學B':
+        minimum=max(3,minimum)
+    assert design['minimum_linked_decisions']==len(design['linked_decisions'])==minimum
     assert all(row['description'] is None for row in design['linked_decisions'])
     assert design['content_sha256'] is None and design['band'] is None
     assert design['expert_estimate']['status']=='pending'

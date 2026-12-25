@@ -172,3 +172,20 @@ def test_figure_selfcheck_passes_a_clean_exam_and_flags_risky_glyphs(tmp_path):
     report = evidence.figure_selfcheck(tmp_path, exam, asset_issues=workflow.asset_issues)
     assert report['status'] == 'pass' and report['errors'] == 0
     assert any('U+207B' in w and 'U+2074' in w for w in report['figures'][0]['warnings'])
+
+
+def test_checkpoint_reports_wrong_offline_anchor_before_composition(saved_run):
+    Path('calibration.json').write_text(json.dumps({'subject':'英文'}),encoding='utf-8')
+    path = Path('difficulty.json')
+    report = json.loads(path.read_text(encoding='utf-8'))
+    report['items'][0]['anchor'] = {'kind':'embedded-calibration', 'key':'wrong-anchor'}
+    path.write_text(json.dumps(report),encoding='utf-8')
+    current = evidence.evidence_gaps(Path('.'), _state(), _exam())
+    assert any('offline anchor key must be' in p for p in current['gates']['difficulty']['problems'])
+    for content in ('{', '{}', None):
+        if content is None:
+            Path('calibration.json').unlink()
+        else:
+            Path('calibration.json').write_text(content,encoding='utf-8')
+        current = evidence.evidence_gaps(Path('.'), _state(), _exam())
+        assert any('offline calibration missing' in p for p in current['gates']['difficulty']['problems'])

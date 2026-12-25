@@ -274,7 +274,7 @@ def test_vectors_and_segments_use_typeset_tokens(tmp_path):
 def test_math_b_data_cap_polynomial_floor_fraction_fill_and_printed_matrix():
     """Two hosted 116 數B papers: four data items and one polynomial (Claude), five
     two-digit integer 選填 and a 'matrix' item with no matrix in it (ChatGPT)."""
-    codes = {**MATH_B_CODES_115, 9: 'D-10-2', 16: 'D-11B-2', 18: 'D-10-2', 19: 'D-10-2', 20: 'D-10-2'}
+    codes = {**MATH_B_CODES_115, 9: 'D-10-2', 16: 'D-10-2', 18: 'D-10-2', 19: 'D-10-2', 20: 'D-10-2'}
     paper = _math_b_paper(codes)
     paper['questions'][2]['prompt'] = '將平面上每一點依序作兩次線性變換，試問合成後的變換為何？'
     paper['questions'][15].pop('answer_format')

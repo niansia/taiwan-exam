@@ -6,6 +6,7 @@ from collections import Counter
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -15,8 +16,55 @@ STRANDS={'number_and_algebra','functions_and_models','geometry_and_space',
          'data_and_statistics','counting_and_probability'}
 # Planning floors mirror visual-generation.md. These are product minima, not
 # claims about official frequencies or proof that a planned visual is useful.
-VISUAL_FLOORS={'數學A':(4,3,2,0,0),'數學B':(4,3,2,0,0),'自然':(8,2,4,4,1),
-               '社會':(10,2,4,3,2),'英文':(3,2,2,0,1)}
+from validate_visual_item_contract import PROVISIONAL_FLOORS
+VISUAL_FLOORS={name:tuple(rule.get(key,0) for key in ('count','sections','kinds','domains','sourced_photos'))
+               for name,rule in PROVISIONAL_FLOORS.items()}
+
+
+def option_labels(subject, count):
+    if subject in {'數學A','數學B'}:
+        return [str(i+1) for i in range(count)]
+    return [chr(ord('A')+i) for i in range(count)]
+
+
+def printed_subpart(slot, siblings):
+    """Keep official ids, prefixing named parts with their printed order."""
+    name=str(slot['subpart_id'])
+    if re.match(r'^(?:\d+|[a-z])(?:$|[-_.])',name):
+        return name
+    return f'{siblings.index(slot)+1}-{name}'
+
+
+def section_rows(subject, official, metadata):
+    rows=[{'id':s['id'],'title':s['title'],'instructions':[s['instructions_pattern']]} for s in official['sections']]
+    if subject in {'數學A','數學B'}:
+        from validate_math_layout_contract import HEADINGS
+        titles=HEADINGS[subject]
+        rows.insert(0,{'id':'part-one','instructions':[]})
+    elif subject=='國綜':
+        from validate_chinese_layout_contract import OFFICIAL_HEADINGS
+        titles=OFFICIAL_HEADINGS
+        rows.insert(0,{'id':'part-one','instructions':[]})
+    elif subject=='英文':
+        from validate_english_layout_contract import OFFICIAL_HEADINGS
+        titles=OFFICIAL_HEADINGS
+        metadata.update(scoring_note='第壹部分62分，第貳部分10分，第參部分28分。',
+                        section_header_previews={'2':rows[1]['id']})
+        rows.insert(0,{'id':'vocabulary','instructions':[]})
+        rows.insert(7,{'id':'part-three','instructions':[]})
+    elif subject=='國寫':
+        titles=['非選擇題（共二大題，占50分）']
+    elif subject in {'自然','社會'}:
+        titles=[]
+        for row,part in zip(rows,('壹','貳')):
+            total=sum(slot['score'] for slot in official['evidence']['structure_review']['slots']
+                      if slot['section_id']==row['id'])
+            titles.append(f"第{part}部分、{row['title']}（占{total:g}分）")
+    else:
+        return rows
+    for row,title in zip(rows,titles,strict=True):
+        row['title']=title
+    return rows
 
 def number(value, minimum=0):
     return type(value) in (int,float) and math.isfinite(value) and value>minimum
@@ -27,17 +75,43 @@ def profile(subject, root=ROOT):
     if row is None:raise ValueError('Unknown GSAT subject')
     return max(row['years'],key=lambda y:y['roc_year'])['paper_profile'],hashlib.sha256(raw).hexdigest()
 
+def authoring_slots(subject, official):
+    """Project the source's scoring components onto printed response units."""
+    slots=official['evidence']['structure_review']['slots']
+    if subject!='國綜':
+        return slots
+    # 115 records the two ①② rubric components of （2） separately.
+    # Preserve the source profile and combine only a complete adjacent pair.
+    result=[]
+    for s in slots:
+        if s.get('subpart_id')=='2-2' and result:
+            first=result[-1]
+            if (first.get('subpart_id')=='2-1' and first['number']==s['number']
+                    and first['section_id']==s['section_id']
+                    and first['type']==s['type']=='constructed_response'):
+                combined=dict(first,id=f"q{s['number']}-2",subpart_id='2',score=first['score']+s['score'])
+                if first.get('maximum_characters') and s.get('maximum_characters'):
+                    combined['maximum_characters']=first['maximum_characters']+s['maximum_characters']
+                result[-1]=combined
+                continue
+        result.append(s)
+    return result
+
+
 def skeleton(subject, paper_id, year, root=ROOT):
     """Copy structure only. All author choices remain unset, never ready/pass."""
     official,_=profile(subject,root)
     items=[]
     populations=[]
-    for s in official['evidence']['structure_review']['slots']:
+    slots=authoring_slots(subject,official)
+    for s in slots:
         item={k:s.get(k) for k in ('id','number','section_id','type','score')}
-        if s.get('subpart_id') is not None:item['subpart_id']=s['subpart_id']
+        if s.get('subpart_id') is not None:
+            siblings=[q for q in slots if q['number']==s['number'] and q.get('subpart_id')]
+            item['subpart_id']=printed_subpart(s,siblings)
         item.update(slot_id=s['id'],band=None,expected_minutes=None,visual_plan=None)
         if s.get('option_count'):
-            labels=[str(n) for n in range(1,s['option_count']+1)]
+            labels=option_labels(subject,s['option_count'])
             item.update(option_labels=labels,planned_correct_labels=[])
             if labels not in populations:populations.append(labels)
         items.append(item)
@@ -49,8 +123,29 @@ def skeleton(subject, paper_id, year, root=ROOT):
                                        'shared_reading_minutes':0}}
     if subject=='數學B':metadata['content_distribution_plan']={'strand_bands':{
         s:{'minimum':2,'maximum':6,'question_ids':[]} for s in sorted(STRANDS)}}
+    if subject=='自然':
+        # The second part counts numbered items, even if its scoring ledger
+        # splits a written response across several independently scored rows.
+        section1,section2=(s['id'] for s in official['sections'])
+        def counts(section):
+            return Counter(dict((s['number'],s['type']) for s in slots if s['section_id']==section).values())
+        first,mixed=counts(section1),counts(section2)
+        metadata['layout_contract_version']=5
+        metadata['natural_choice_form_contract']={
+            'profile_roc_year':official['year']-1911,
+            'first_part_score':sum(s['score'] for s in slots if s['section_id']==section1),
+            'first_part_item_score':slots[0]['score'],
+            'first_part_single_choice_count':first['single_choice'],
+            'first_part_multiple_choice_count':first['multiple_choice'],
+            'mixed_part_single_choice_count':mixed['single_choice'],
+            'mixed_part_multiple_choice_count':mixed['multiple_choice'],
+            'mixed_part_constructed_response_count':mixed['constructed_response'],
+            'option_labels':option_labels(subject,5),
+            'multiple_selection_cue':'（應選n項）',
+            'cover_scoring_rules':['single_choice_all_or_zero','multiple_choice_n_minus_2k_over_n'],
+        }
     return {'metadata':metadata,'instructions':[],
-            'sections':[{'id':s['id'],'title':s['title'],'instructions':[s['instructions_pattern']]} for s in official['sections']],
+            'sections':section_rows(subject,official,metadata),
             'items':items,'answer_distribution_plan':[{'option_labels':labels,'single_counts':{},'multiple_inclusion_counts':{}} for labels in populations]}
 
 def validate(plan, root=ROOT):
@@ -63,8 +158,14 @@ def validate(plan, root=ROOT):
     ids=[q.get('id') for q in items]
     if any(not isinstance(i,str) or not i.strip() for i in ids) or len(set(ids))!=len(ids):
         errors.append('item IDs must be nonempty and unique')
-    slots={s['id']:s for s in official['evidence']['structure_review']['slots']}
+    slots={s['id']:s for s in authoring_slots(subject,official)}
     assigned=[q.get('slot_id',f"q{q.get('number')}") for q in items]
+    if subject == '國綜':
+        # Resume saved plans that still carry a row per scoring criterion.
+        # Only a complete original ledger is valid. No mixed or partial pairs.
+        ledger={s['id']:s for s in official['evidence']['structure_review']['slots']}
+        if Counter(assigned)==Counter(ledger.keys()):
+            slots=ledger
     if Counter(assigned)!=Counter(slots.keys()):errors.append('plan must cover each official scored slot exactly once')
     for q,sid in zip(items,assigned):
         slot=slots.get(sid)

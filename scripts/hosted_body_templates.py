@@ -219,7 +219,9 @@ WRITING_MATERIAL_LABEL = re.compile(r'^\s*[甲乙丙丁戊]\s*$')
 # A score group never breaks inside (國寫 111 wraps 「（占4分）」 whole; 數學 prints
 # 「（非選擇題，8分）」): hosted papers printed 「（占」 or 「（4」 at a line end and 「分）」
 # on the next. 115 國寫 does break 「（至多／19 行）」, so only scores are kept whole.
-SCORE_GROUP = re.compile(r'（(?:占|(?:單選題|多選題|選填題|非選擇題)，)?(?:\s|<[^>]+>|[0-9])+分）')
+SCORE_GROUP = re.compile(
+    r'（(?:(?:占|(?:單選題|多選題|選填題|非選擇題)，)?(?:\s|<[^>]+>|[0-9])+分'
+    r'|應選(?:\s|<[^>]+>|[0-9])+項)）')
 
 
 def lstripped(value):
@@ -269,11 +271,20 @@ def _writing_stem(block):
     ordinary indented 明體 paragraph.
     """
     value = block.get('text', '')
+    # A bare newline still starts a new role at an instruction or a task.
+    # Do not promote ordinary hard breaks (e.g. within a poem) to paragraphs.
+    ask = r'請[^\n<]{0,14}問題[：:]'
+    def separate_tasks(raw, br):
+        boundary = re.escape(br) + r'[ \t]*'
+        raw = re.sub(boundary + rf'(?={ask}|問題[（(])', br * 2, raw)
+        return re.sub(rf'({ask})[ \t]*{boundary}', r'\g<1>' + br * 2, raw)
     if isinstance(value, dict):
-        pieces = [{'rich': p} for p in re.split(r'(?:<br>\s*){2,}', value['rich']) if p.strip()]
+        raw = separate_tasks(value['rich'], '<br>')
+        pieces = [{'rich': p} for p in re.split(r'(?:<br>\s*){2,}', raw) if p.strip()]
         plains = [html.unescape(re.sub('<[^>]+>', '', p['rich'])) for p in pieces]
     else:
-        pieces = [p for p in PARAGRAPH_BREAK.split(str(value)) if p.strip()]
+        raw = separate_tasks(str(value).replace('\r\n', '\n'), '\n')
+        pieces = [p for p in PARAGRAPH_BREAK.split(raw) if p.strip()]
         plains = list(pieces)
     return ''.join(_writing_paragraph(piece, plain) for piece, plain in zip(pieces, plains))
 
@@ -672,9 +683,10 @@ def _fragment_html(block, archive, index, width, font_metric, images, image_heig
         # The grid never starts a line alone or leaves 「。」 for the next one: it keeps
         # the token before it (「Q =」, 「為」) and the punctuation after it (hosted 數B
         # papers dropped 13, 14 and 17's grids to a new line with a lone 「。」).
-        head,tail=split_tail(before)
+        prefix,suffix=split_tail(before.rstrip())
+        after=after.lstrip()
         lead=re.match(r'(?:[。，、．.；：）)！？]|<span class="latin">[.,;:)]+</span>)*',after).group(0)
-        stem=head+f'<span style="white-space:nowrap">{tail}{rail}{lead}</span>'+after[len(lead):]
+        stem=prefix+f'<span style="white-space:nowrap">{suffix}{rail}{lead}</span>'+after[len(lead):]
     elif '{{answer}}' in stem: raise ValueError('Answer position token requires a fill block')
     if 'label' in block:
         label=text(block['label']) if head else ''
@@ -693,7 +705,7 @@ def _fragment_html(block, archive, index, width, font_metric, images, image_heig
                 raise ValueError('score_in_text requires the printed text to state the actual score')
         elif tail and not block.get('english_task'):
             # The score closes the item text, before any figure or response area.
-            stem+=f'<span class="score">（{score:g}分）</span>'
+            stem+=f'<span class="score" style="white-space:nowrap">（{score:g}分）</span>'
         if block.get('english_task'):
             stem=english_task_markup(block,label if head else '',stem)
     if block.get('subpart'):
@@ -718,7 +730,9 @@ def _fragment_html(block, archive, index, width, font_metric, images, image_heig
             text_width=width-189-(number_pitch() if column else 0)
             stem=f'<table><tr><td style="width:{text_width:g}pt">{stem}</td><td style="width:185pt" class="figure">{image_box}</td></tr></table>'
         elif kind=='fill':
-            stem=numbered_row(label,stem,width)+f'<div class="figure">{image_box}</div>'
+            # MuPDF ignores the descent of a middle-aligned answer image in
+            # the preceding table. Reserve the lower half of the grid.
+            stem=numbered_row(label,stem,width)+f'<div class="figure" style="padding-top:{h/2:g}pt">{image_box}</div>'
         else:stem+=f'<div class="figure">{image_box}</div>'
     option_block=''
     if kind in {'choice','multiple'} and tail:
@@ -754,10 +768,17 @@ def _fragment_html(block, archive, index, width, font_metric, images, image_heig
             option_block='<div class="optionlist">'+''.join(f'<p>{row}</p>' for row in rows)+'</div>'
         else:
             alt=(width-number_pitch())/columns
-            cells=[padded_cell(row,option_pitch(columns) if columns>2 or _subject!='英文' else alt,alt=alt,wrap=wrap,
+            pitch=option_pitch(columns) if columns>2 or _subject!='英文' else alt
+            if columns==2 and _subject in {'自然','社會','國綜'} and _measure_css is not None:
+                pitch=_paired_pitch([_cell_advance(row,archive,wrap) for row in rows],pitch,alt*2) or pitch
+            cells=[padded_cell(row,pitch,alt=alt,wrap=wrap,
                                mode='last' if (j+1)%columns==0 or j==len(rows)-1 else '') for j,row in enumerate(rows)]
-            option_block=(f'<div class="optionlist"><table class="options" style="width:auto">'
-                          +''.join('<tr>'+''.join(cells[j:j+columns])+'</tr>' for j in range(0,len(cells),columns))+'</table></div>')
+            # A shared MuPDF table can reuse the first row's content width
+            # with a later row's padding. A longer C then overprints D.
+            # Give each row its own tabs, all at the same measured pitch.
+            row_html=['<tr>'+''.join(cells[j:j+columns])+'</tr>' for j in range(0,len(cells),columns)]
+            option_block=('<div class="optionlist">'+''.join(
+                '<table class="options" style="width:auto">'+row+'</table>' for row in row_html)+'</div>')
     if kind=='solution':
         result=(f'<div class="heading">{label}</div>' if head else '')+stem
     elif kind=='fill':
@@ -813,6 +834,17 @@ RANGE_LABEL = re.compile(r'\d{1,2}\s*[-–]\s*\d{1,2}')
 HINT_LABEL = re.compile(r'^((?:<span class="kai">)?)提示[：︰]')
 
 
+def _paired_pitch(widths, tab, available):
+    """Use one common tab for all pairs. A final unpaired option has a whole row."""
+    if None in widths:
+        return None
+    for pitch in (tab,available/2):
+        if all(w <= (available-pitch if j%2 else available if j==len(widths)-1 else pitch)
+               for j,w in enumerate(widths)):
+            return pitch
+    return None
+
+
 def english_columns(inners, columns, archive, wrap, width):
     """Columns that hold every option on one line at the official tab.
 
@@ -822,9 +854,14 @@ def english_columns(inners, columns, archive, wrap, width):
     line (once three and two, all short); a hosted 數A paper set 13-15-character options
     three abreast and wrapped 「相／等」 and a fraction inside their cells, so options that
     overrun their tab print one per line."""
-    minimum = 3 if _subject == '英文' else 2 if _subject in {'數學A', '數學B'} else None
+    minimum = 3 if _subject == '英文' else 2 if _subject in {'數學A', '數學B', '自然', '社會', '國綜'} else None
     if minimum is None or columns < minimum or _measure_css is None:
         return columns
+    # Width measurement here precedes substitution of stacked fractions and
+    # overbars. Only short mathematical choices share a row in the booklets.
+    if _subject in {'數學A','數學B'} and len(inners)>columns and any(
+            re.search('[㐀-鿿]', inner) or '{{' in inner for inner in inners):
+        return 1
     widths = [_cell_advance(inner, archive, wrap) for inner in inners]
     if any(w is None for w in widths):
         return columns
@@ -832,6 +869,8 @@ def english_columns(inners, columns, archive, wrap, width):
     def fits(count):
         # 英文 two abreast sits at the half-width tab (alt pitch), as 115 prints 17 and 20.
         pitch = option_pitch(count) if count > 2 or _subject != '英文' else (width - number_pitch()) / 2
+        if count==2 and _subject in {'自然','社會','國綜'}:
+            return _paired_pitch(widths,pitch,width-number_pitch()) is not None
         last = width - number_pitch() - (count - 1) * pitch  # the right column ends at the margin
         return all(w <= (last if (j + 1) % count == 0 else pitch) for j, w in enumerate(widths))
 
@@ -1106,6 +1145,9 @@ def render(spec, output, layout_path, font, *, asset_root, proof=False, reading_
             fresh_page=True
             i=0
             while i<len(work):
+                if not fresh_page and work[i].get('break_before') and work[i].get('_head', True):
+                    close_page()
+                    page=doc.new_page(width=595.28,height=841.89);y=top;fresh_page=True
                 y=snap_block_top(y)
                 # `break_after`: a section heading that fits closes the current page and
                 # its material starts the next one (英文 「二、綜合測驗」 under 詞彙題 10,

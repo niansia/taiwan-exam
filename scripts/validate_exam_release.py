@@ -9,11 +9,11 @@ import hashlib
 import json
 import math
 import os
-import re
 import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
+from answer_key_patterns import choice_key, choice_options, option_text_errors
 from pack_verification import paper_errors, layout_errors, digest, positive_score
 from validate_paper_difficulty_balance import content_hash
 
@@ -57,15 +57,30 @@ def independent_answer_errors(exam):
             errors.append(f'Q{q.get("number")}: independent solving evidence incomplete')
         if a.get('final_answer') in (None, '') or not a.get('reasoning'):
             errors.append(f'Q{q.get("number")}: answer/explanation absent')
-        if r.get('derived_answer') != a.get('final_answer'):
+        options = choice_options(q)
+        if not isinstance(options, list) or any(not isinstance(o, dict) for o in options):
+            errors.append(f'Q{q.get("number")}: invalid options')
+            options = []
+        ordered_labels = [str(o.get('label') or '').strip() for o in options]
+        labels = set(ordered_labels)
+        if len(labels) != len(options) or '' in labels:
+            errors.append(f'Q{q.get("number")}: duplicate or empty option label')
+        errors.extend(f'Q{q.get("number")}: {error}' for error in option_text_errors(ordered_labels, options))
+        matches = r.get('derived_answer') == a.get('final_answer')
+        if q.get('type') in {'single_choice', 'multiple_choice'}:
+            try:
+                published = choice_key(q, a.get('final_answer'))
+            except ValueError as exc:
+                errors.append(f'Q{q.get("number")}: {exc}')
+            else:
+                # Compare selections only after validating both complete keys. Hashes above still
+                # bind the exact saved content, even if a change was purely presentational.
+                try:
+                    matches = set(published) == set(choice_key(q, r.get('derived_answer')))
+                except ValueError:
+                    matches = False
+        if not matches:
             errors.append(f'Q{q.get("number")}: independently derived answer and published key disagree or are missing')
-        labels = {o.get('label') for o in q.get('options') or []}
-        options = q.get('options') or []
-        texts = [re.sub(r'\s+', '', str(o.get('text', ''))) for o in options]
-        if len(labels) != len(options) or len(set(texts)) != len(texts) or (options and (None in labels or '' in labels or '' in texts)):
-            errors.append(f'Q{q.get("number")}: duplicate or empty option label/text')
-        if q.get('type') == 'single_choice' and a.get('final_answer') not in labels:
-            errors.append(f'Q{q.get("number")}: single-choice key is not a printed option')
         if labels and set((r.get('option_verdicts') or {}).keys()) != labels:
             errors.append(f'Q{q.get("number")}: every option requires a truth/evidence review')
         if labels and not all(isinstance(v, str) and v.strip() for v in (r.get('option_verdicts') or {}).values()):

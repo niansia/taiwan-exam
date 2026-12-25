@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>我的答題卡 · Taiwan Exam</title>
+<style>
+:root {
+  --ink:#392f46;--muted:#6f6776;--faint:#f6f3f6;--line:#e9e4e9;--accent:#9b3862;
+  --tint:#f9eaf0;--correct:#116951;--wrong:#a32b39;--raised:0 3px 9px #3a193704,0 1px 2px #3a193706;
+  --max:1092px;--space:24px;
+  font:16px/1.55 "Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);background:#f8f7f6;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:none;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  gap:7px;min-height:38px;padding:6px 11px;border-radius:8px;font-weight:600;font-size:14px;transition:background .13s}
+button:hover{background:var(--faint)}
+button:disabled{cursor:default;opacity:.48}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b55b87;outline-offset:2px}
+svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.primary{background:var(--ink);color:white;min-height:47px;font-size:16px}
+.primary:hover{background:#594567}
+.border{border:1px solid #ded7e0;background:white}
+.wrap{width:min(var(--max),100% - 64px);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.top,.line,.tools,.tabs,.stats,.controls,.actions{display:flex;align-items:center;gap:12px}
+.bar,.top,.line,.tools,.stats{justify-content:space-between}
+.bar{min-height:68px}
+.brand{font:bold italic 25px/1 Georgia,serif;letter-spacing:-1.1px;display:flex;align-items:center}
+.brand svg{width:32px;height:32px;margin:0 7px 0 0;color:var(--accent)}
+.brand span{font:600 14px/1.3 "Microsoft JhengHei",sans-serif;letter-spacing:.1em;color:var(--muted);border-left:1px solid var(--line);padding-left:17px;margin-left:18px}
+.small,#storage,.type,.count,.hint{font-size:14px;color:var(--muted)}
+#storage{display:flex;gap:6px;align-items:center;font-size:13px}
+#returnToSheet{display:none}
+#goTop{margin:14px auto;display:flex}
+#sections{font-size:14px;margin-top:12px}
+#sections summary{cursor:pointer;font-weight:600}
+#sections .line{padding:7px 0;border-bottom:1px solid var(--line)}
+#sections .line span:first-child{overflow-wrap:anywhere}
+#sections .line span:last-child{white-space:nowrap}
+.top{padding:32px 0 24px}
+h1{font-size:clamp(24px,2.5vw,32px);line-height:1.4;letter-spacing:-.025em;overflow-wrap:anywhere}
+h2{font-size:18px;letter-spacing:-.015em}
+#titlebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#subtitle{font-size:14px;color:var(--muted);margin-top:7px}
+#watch{flex:none;display:flex;align-items:center;gap:12px}
+#clock{font-size:24px;font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+#timer{background:var(--tint);color:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 316px;align-items:start;gap:var(--space)}
+.panel{background:white;border-radius:16px;border:1px solid var(--line);box-shadow:var(--raised);min-width:0}
+.tools{height:66px;padding:0 var(--space);border-bottom:1px solid var(--line)}
+.tabs{gap:4px;height:100%}
+.tabs button{align-self:stretch;border-radius:0;padding:0 12px;color:var(--muted);border-bottom:3px solid transparent;border-top:3px solid transparent}
+.tabs [aria-pressed=true]{color:var(--accent);border-bottom-color:currentColor}
+.count{font-weight:400;font-variant-numeric:tabular-nums}
+.tabs [aria-pressed=true] .count{color:inherit}
+#sheet{min-width:0}
+#rows{padding:0 var(--space)}
+.row{display:grid;grid-template-columns:46px minmax(0,1fr) auto 38px;align-items:center;gap:10px;padding:12px 0;
+  min-height:70px;border-bottom:1px solid var(--line);scroll-margin:12px;position:relative}
+.row:last-child{border-bottom:none}
+.row.current{box-shadow:inset 3px 0 var(--accent);background:#fff9fc}
+.number{font-size:17px;font-weight:650;text-align:center;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+button.number{color:var(--accent);text-decoration:underline;text-underline-offset:4px;padding:0 4px}
+.options{display:flex;align-items:center;gap:clamp(7px,1.4vw,20px);flex-wrap:wrap}
+.bubble{border:1.5px solid #d2cbd5;border-radius:50%;width:42px;height:42px;padding:0;color:#564d60;font-size:16px;font-weight:600}
+.multi .bubble{border-radius:10px}
+.bubble:not(:disabled):hover,.square:hover{background:var(--tint);border-color:var(--accent)}
+.bubble[aria-pressed=true],.bubble[aria-pressed=true]:hover{background:var(--ink);border-color:var(--ink);color:white}
+.bubble:disabled,.type:disabled{opacity:1}
+.flag{color:#83798b;padding:0}
+.flag[aria-pressed=true]{color:var(--accent);background:var(--tint)}
+.flag[aria-pressed=true] svg{fill:currentColor}
+.type{font-size:13px;font-weight:500;white-space:nowrap;text-align:center}
+button.type{padding:4px 8px;gap:5px}
+button.type svg{width:14px}
+textarea,input,select{min-width:0;width:100%;padding:9px 12px;border:1px solid #cfc6d0;border-radius:8px;background:white}
+textarea{resize:vertical;display:block}
+.section{padding:13px 4px 4px;font-size:14px;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.side{position:sticky;top:18px;padding:var(--space);max-height:calc(100dvh - 36px);overflow:auto}
+.stat{margin-top:9px;display:flex;gap:7px;align-items:baseline;font-variant-numeric:tabular-nums}
+.stat strong{font-size:33px;letter-spacing:-.04em;line-height:1.2}
+.art{width:88px;height:70px;stroke-width:1.7px;margin-right:-2px}
+progress{display:block;appearance:none;width:100%;height:7px;margin:16px 0 10px;border:0;border-radius:10px;background:var(--faint);overflow:hidden}
+progress::-webkit-progress-bar{background:var(--faint)}
+progress::-webkit-progress-value{background:var(--accent);border-radius:9px}
+progress::-moz-progress-bar{background:var(--accent)}
+#breakdown{font-size:14px;color:var(--muted)}
+#map{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 20px}
+.square{position:relative;min-height:38px;border-radius:7px;border:1px solid #e5dfe6;color:var(--muted);padding:3px;overflow-wrap:anywhere}
+.square.done{background:#eee9f1;color:var(--ink);border-color:#e7deed}
+.square.marked:after{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%;position:absolute;top:3px;right:3px}
+.square.right{background:#e2f4ec;color:var(--correct);border-color:transparent}
+.square.wrong{background:#fbe9e9;color:var(--wrong);border-color:transparent}
+#mapLabel{margin-top:22px;padding-top:19px;border-top:1px solid var(--line);font-size:15px}
+.actions{flex-direction:column;align-items:stretch;gap:8px;margin-top:14px}
+#help{font-size:13px;line-height:1.8;color:var(--muted);margin-top:14px}
+#empty{text-align:center;color:var(--muted);padding:50px 0}
+.verdict{grid-column:2 / -1;font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.right{color:var(--correct)}.wrong,.error{color:var(--wrong)}
+footer{text-align:center;padding:26px;font-size:13px;color:var(--muted)}
+dialog{border:none;border-radius:18px;box-shadow:0 15px 70px #382b4055;width:min(450px,95%);color:inherit;padding:27px}
+dialog::backdrop{background:#26192f60}
+dialog label{display:block;margin:16px 0;font-size:14px;font-weight:600}
+dialog p{margin:10px 0;font-size:15px}
+dialog input,dialog select,dialog textarea{margin-top:5px;font-size:16px;font-weight:400}
+dialog .controls{margin-top:24px;justify-content:flex-end}
+dialog .primary{min-height:42px;padding:6px 18px}
+#viewer{position:sticky;top:12px;overflow:hidden}
+#reader{background:#eae8ec;height:calc(100dvh - 98px);overflow:auto}
+#reader img{display:block;width:100%}
+#viewer .tools{padding:0 12px;gap:5px}
+#viewer button{padding:5px 8px;white-space:nowrap}
+#viewer .controls{gap:4px}
+#pageNo{white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+#role{width:auto;font-size:14px;border:none}
+body.book{--max:1536px;--space:16px}
+.book .layout{grid-template-columns:minmax(0,1fr) minmax(380px,39%);grid-template-rows:max-content 1fr;gap:18px}
+.book #viewer{grid-row:1/3;grid-column:1}
+.book .side{grid-row:1;grid-column:2;position:static;max-height:none}
+.book .art,.book #mapLabel,.book #map{display:none}
+.book #sheet{grid-column:2}
+.book .row{grid-template-columns:52px minmax(0,1fr) auto 34px;gap:6px}
+.book .row.written{grid-template-columns:94px minmax(0,1fr) auto 34px}
+.book .row.written .number{font-size:14px}
+.book .row.written textarea{min-height:94px}
+.book .options{gap:6px}
+.book .bubble{width:38px;height:38px}
+.book .stat strong{font-size:24px}
+.book .stat{margin:0}
+.book #stats{display:flex;justify-content:space-between;align-items:center;width:100%}
+.book .actions{flex-direction:row;flex-wrap:wrap}
+.book .actions button{flex:1}
+.book #help{margin-top:8px}
+.book #mainAction{min-height:40px}
+@media(max-width:940px){
+  :root{--space:16px}
+  .wrap{width:calc(100% - 32px)}
+  .layout{grid-template-columns:minmax(0,1fr) 255px;gap:14px}
+  .row{grid-template-columns:36px minmax(0,1fr) auto 34px;gap:6px}
+  .options{gap:6px}
+  .bubble{width:38px;height:38px}
+  .book .layout{display:flex;flex-direction:column;align-items:stretch}
+  .book #viewer{position:static;order:1}
+  .book #reader{height:56dvh}
+  #returnToSheet{display:flex;margin:4px auto}
+  .book #sheet{order:2}
+}
+@media(max-width:730px){
+  :root,body.book{--space:12px}
+  .wrap{width:calc(100% - 24px)}
+  .bar{min-height:55px}
+  .brand{font-size:21px}
+  .brand span,.art,#mapLabel,#map,#help,.tools .small{display:none}
+  .brand svg{width:27px;height:27px}
+  .top{flex-wrap:wrap;gap:10px;padding:16px 0}
+  #titlebar{gap:8px}
+  #subtitle{margin-top:4px;font-size:13px}
+  #clock{font-size:20px}
+  #watch{gap:8px}
+  .layout{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .side{order:-1;position:static;max-height:none}
+  progress{margin:10px 0}
+  #stats{display:flex;justify-content:space-between;align-items:center;width:100%}
+  .stat{margin:0}
+  .stat strong{font-size:24px}
+  .actions{flex-direction:row;flex-wrap:wrap;margin-top:10px}
+  .actions button{flex:1;min-height:42px;font-size:14px}
+  .tools{height:54px;padding:0 8px}
+  .tabs{gap:1px}
+  .tabs button{padding:0 8px}
+  .row,.book .row{grid-template-columns:28px minmax(0,1fr) auto 32px;gap:4px;padding:10px 0}
+  .book .row{grid-template-columns:42px minmax(0,1fr) auto 32px}
+  button.type{padding:2px}
+  button.type svg{display:none}
+  .number{font-size:15px}
+  #storage{font-size:12px}
+  .book #viewer .tools{padding:0 6px}
+  #role{padding:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 32 32"><rect x="3" y="5" width="22" height="23" rx="5"/><path stroke-width="3" d="M9 15l6 6L29 3"/></svg>Taiwan Exam<span>自習室</span></div>
+  <span id="storage" role="status"></span>
+</div></header>
+<main class="wrap">
+  <div class="top">
+    <div>
+      <div id="titlebar"><h1 id="title">我的答題卡</h1>
+        <button id="settings" class="border"><svg viewBox="0 0 24 24"><path d="M4 6h7m4 0h5M4 18h11m4 0h1M4 12h1m4 0h11"/><circle cx="13" cy="6" r="2"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="12" r="2"/></svg>設定題本</button>
+      </div>
+      <p id="subtitle"></p>
+    </div>
+    <div id="watch"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m6 2 2-2m-8 8v-4"/></svg>
+      <span id="clock" aria-label="已用時間">00:00</span><button id="timer">開始計時</button>
+    </div>
+  </div>
+  <div class="layout">
+    <section class="panel" id="viewer" aria-label="試卷閱讀" hidden>
+      <div class="tools">
+        <select id="role" aria-label="切換題本與詳解"><option value="question">題本</option><option value="solution" disabled>詳解</option></select>
+        <div class="controls">
+          <button id="prev" aria-label="上一頁">〈</button><span id="pageNo"></span><button id="next" aria-label="下一頁">〉</button>
+        </div>
+        <button id="zoom">放大</button>
+      </div>
+      <div id="reader" tabindex="0"><img id="page" alt=""></div>
+      <button id="returnToSheet">回到目前題目</button>
+    </section>
+    <section class="panel" id="sheet" aria-label="作答區">
+      <div class="tools"><nav class="tabs" aria-label="篩選題目">
+        <button id="all">全部 <span class="count"></span></button>
+        <button id="open">未答 <span class="count"></span></button>
+        <button id="marked">標記 <span class="count"></span></button>
+      </nav><span class="small" id="round"></span></div>
+      <div id="rows"></div><p id="empty" hidden></p>
+      <button id="goTop" hidden>回到進度與交卷區 ↑</button>
+    </section>
+    <aside class="panel side">
+      <div class="stats">
+        <div id="stats"><h2 id="metric">作答進度</h2><div class="stat"><strong id="total">0</strong><span class="small" id="of"></span></div></div>
+        <svg class="art" viewBox="0 0 96 78" aria-hidden="true">
+          <path fill="#fae9ef" stroke="none" d="M6 53C-8 28 28 7 58 7s38 35 24 54S17 75 6 53"/>
+          <g transform="rotate(-11 45 39)"><rect x="22" y="10" width="44" height="55" rx="5" fill="#dfacc2"/>
+            <rect x="18" y="7" width="44" height="55" rx="5" fill="white"/>
+            <path d="M15 17h6m-6 8h6m-6 8h6m-6 8h6m-6 8h6M31 21h19m-19 7h13"/>
+            <path stroke="#a03562" stroke-width="3" d="M30 41l6 6 15-13"/></g>
+          <path fill="#ffdcaf" d="M53 59l4-12 23-26 7 6-24 26z"/><path d="M57 47l6 6m12-26 7 6m-29 26 6-4-4-3z"/>
+        </svg>
+      </div>
+      <progress id="progress" aria-label="完成比例" value="0" max="20"></progress>
+      <p id="breakdown"></p>
+      <details id="sections" hidden><summary>各大題答對題數</summary><div id="sectionList"></div></details>
+      <h2 id="mapLabel">題號導覽</h2><nav id="map" aria-label="題號導覽"></nav>
+      <div class="actions">
+        <button class="primary" id="mainAction">交卷核對</button>
+        <button class="border" id="download" hidden>下載紀錄</button>
+        <button id="reset">重新作答</button>
+      </div>
+      <p id="help"></p>
+    </aside>
+  </div>
+</main>
+<footer>離線使用 · 作答紀錄只存於此瀏覽器</footer>
+<dialog id="modal" aria-labelledby="heading">
+  <form id="form">
+    <h2 id="heading"></h2><p id="note"></p>
+    <div id="setup" hidden>
+      <label>題本名稱<input id="name" maxlength="60" required></label>
+      <label>題數（1 到 200 題）<input id="size" type="number" min="1" max="200" required></label>
+      <label>選項標記<select id="labels">
+        <option>ABCD</option><option>ABCDE</option><option>12345</option><option>1234</option><option>ABCDEF</option><option>ABCDEFGHIJ</option>
+      </select></label>
+    </div>
+    <div id="keys" hidden>
+      <label>參考答案<textarea id="key" rows="4" placeholder="A B AC D -"></textarea></label>
+      <p class="hint">每題用空格或換行隔開，多選連寫（如 AC），自行核對的題目填 -。整欄留白可先交卷，稍後再輸入答案。</p>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+    <div class="controls"><button type="button" id="cancel">取消</button><button class="primary" type="submit" id="confirm"></button></div>
+  </form>
+</dialog>
+<noscript>答題卡需要瀏覽器啟用 JavaScript 才能作答。</noscript>
+<script type="application/json" id="paper">null</script>
+<script id="logic">
+"use strict";
+function parseKey(text, items) {
+  if (!text.trim()) return null;
+  let parts = text.normalize("NFKC").toUpperCase().trim().split(/[\s,、]+/);
+  if (parts.length === 1 && items.length > 1 && parts[0].length === items.length)
+    parts = Array.from(parts[0]);
+  if (parts.length !== items.length) throw Error("需要 " + items.length + " 個答案，目前有 " + parts.length + " 個。");
+  return parts.map((token, i) => {
+    if (token === "-") return null;
+    const labels = Array.from(token);
+    if (!labels.every(label => items[i].options.includes(label)) || new Set(labels).size !== labels.length)
+      throw Error("請檢查第 " + items[i].label + " 題，選項超出範圍或重複。");
+    return labels;
+  });
+}
+function evaluateItem(reply, key) {
+  if (!key) return "manual";
+  if (!reply.length) return "blank";
+  return reply.length === key.length && key.every(label => reply.includes(label)) ? "right" : "wrong";
+}
+function sectionTotals(items, ids, replies) {
+  const sections = new Map();
+  for (const i of ids) {
+    const {section, key} = items[i];
+    if (!section || !key) continue;
+    if (!sections.has(section)) sections.set(section,{right:0,total:0});
+    const entry = sections.get(section);
+    entry.total++;
+    if (evaluateItem(replies[i] || [],key) === "right") entry.right++;
+  }
+  return sections;
+}
+function choose(previous, label, multi) {
+  if (previous.includes(label)) return previous.filter(value => value !== label);
+  return multi ? [...previous, label] : [label];
+}
+function blankItems(config) {
+  return Array.from({length: config.size}, (_, i) => ({
+    label: String(i + 1), options: Array.from(config.labels), multi:false, key:null
+  }));
+}
+function startRound(ids, round=1) {
+  return {ids, round, replies:{}, flags:{}, elapsed:0, submitted:false};
+}
+function formatTime(ms) {
+  const t = Math.floor(ms / 1000);
+  const parts = [Math.floor(t / 60) % 60, t % 60];
+  if (t >= 3600) parts.unshift(Math.floor(t / 3600));
+  return parts.map(n => String(n).padStart(2, "0")).join(":");
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const paper = JSON.parse($("paper").textContent);
+const storageKey = "taiwan-exam:practice:v1:" + (paper ? paper.id : "blank");
+const defaults = {title:"我的答題卡", size:20, labels:"ABCD"};
+let items, state, session, tab = "all", running = null, active = 0, page = 1;
+function newSheet(config) {
+  const list = paper ? paper.items : blankItems(config);
+  return {config, changes:{}, keys:null, session:startRound(list.map((_,i) => i))};
+}
+function load() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved && Number.isInteger(saved.config.size) && saved.config.size >= 1 && saved.config.size <= 200) {
+      const list = paper ? paper.items : blankItems(saved.config);
+      const s = saved.session;
+      if (s.ids.length && s.ids.every(i => Number.isInteger(i) && list[i] &&
+        (s.replies[i] === undefined || (list[i].options.length
+          ? Array.isArray(s.replies[i]) && s.replies[i].every(v => list[i].options.includes(v))
+          : typeof s.replies[i] === "string"))) && s.flags && saved.changes &&
+          (!saved.keys || saved.keys.length === list.length)) return saved;
+    }
+  } catch {}
+  return newSheet(defaults);
+}
+function save() {
+  try {
+    session.elapsed = elapsed();
+    if (running !== null) running = Date.now();
+    localStorage.setItem(storageKey, JSON.stringify(state));
+    $("storage").textContent = "✓  已儲存於此瀏覽器";
+  } catch {
+    $("storage").textContent = "無法儲存，關閉分頁會遺失作答";
+  }
+}
+function elapsed() {
+  return session.elapsed + (running === null ? 0 : Math.max(0, Date.now() - running));
+}
+function tick() {
+  $("clock").textContent = formatTime(elapsed());
+}
+function clock(on) {
+  session.elapsed = elapsed();
+  running = on ? Date.now() : null;
+  $("timer").textContent = on ? "暫停" : session.elapsed ? "繼續計時" : "開始計時";
+  $("timer").hidden = session.submitted;
+  tick();
+}
+$("timer").onclick = () => {clock(running === null); save()};
+setInterval(tick, 500);
+window.addEventListener("pagehide", () => {clock(false); save()});
+document.addEventListener("visibilitychange", () => {if (document.hidden) save()});
+
+function reply(i) {return session.replies[i] ?? (items[i].options.length ? [] : "")}
+function key(i) {return paper ? items[i].key : state.keys?.[i]}
+function multi(i) {return items[i].multi || state.changes[i] || key(i)?.length > 1}
+function filled(i) {const r = reply(i); return Boolean(typeof r === "string" ? r.trim() : r.length)}
+function result(i) {return evaluateItem(reply(i), key(i))}
+function toReview(i) {return !filled(i) || result(i) === "wrong" || session.flags[i]}
+function pending(i) {return session.submitted ? toReview(i) : !filled(i)}
+function visible(i) {return tab === "all" || (tab === "open" ? pending(i) : session.flags[i])}
+function node(tag, cls, text) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text != null) el.textContent = text;
+  return el;
+}
+function button(cls, label, action, description, pressed) {
+  const b = node("button", cls, label);
+  b.onclick = action;
+  if (description) {b.setAttribute("aria-label",description); b.title = description}
+  if (pressed != null) b.setAttribute("aria-pressed", String(!!pressed));
+  return b;
+}
+function icon(name) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const use = document.createElementNS(svg.namespaceURI, "use");
+  use.setAttribute("href","#" + name);
+  svg.append(use);
+  svg.setAttribute("aria-hidden","true");
+  return svg;
+}
+function updateStats() {
+  const ids = session.ids, total = ids.length, done = session.submitted;
+  const answered = ids.filter(filled).length, marked = ids.filter(i => session.flags[i]).length;
+  const automatic = ids.filter(i => key(i)).length;
+  const right = ids.filter(i => result(i) === "right").length;
+  const review = done && automatic > 0;
+  $("all").lastElementChild.textContent = total;
+  $("open").firstChild.textContent = done ? "待複習 " : "未答 ";
+  $("open").lastElementChild.textContent = ids.filter(pending).length;
+  $("marked").lastElementChild.textContent = marked;
+  $("metric").textContent = review ? "完全答對" : done ? "已作答" : "作答進度";
+  $("total").textContent = review ? right : answered;
+  $("of").textContent = "/ " + (review ? automatic : total) + " 題";
+  $("progress").max = review ? automatic : total;
+  $("progress").value = review ? right : answered;
+  $("breakdown").textContent = done
+    ? "未答 " + (total-answered) + " 題　自行核對 " + (total-automatic) + " 題"
+    : "剩下 " + (total-answered) + " 題　已標記 " + marked + " 題";
+  const sections = paper && review ? sectionTotals(items,ids,session.replies) : new Map();
+  $("sections").hidden = sections.size < 2;
+  $("sectionList").replaceChildren();
+  for (const [section, summary] of sections) {
+    const line = node("div","line");
+    line.append(node("span","",section),node("span","",summary.right + " / " + summary.total));
+    $("sectionList").append(line);
+  }
+  $("round").textContent = session.round === 1 ? "第 1 輪" : "重練第 " + (session.round-1) + " 輪";
+  $("mainAction").textContent = done ? "重練待複習題" : "交卷核對";
+  $("mainAction").disabled = done && !ids.some(toReview);
+  $("reset").textContent = session.round > 1 ? "回到原卷結果" : "重新作答";
+  $("download").hidden = !done;
+  $("settings").hidden = !!paper || session.round > 1;
+  $("settings").lastChild.textContent = done ? "編輯答案" : "設定題本";
+  $("help").textContent = done
+    ? "多選須完全相符才計入答對題數。錯題、未答和標記題都可重練。"
+    : paper ? "點題號可跳到對應頁。答案和詳解已內嵌，請留作個人練習。"
+      : "點題號右側的「單選」可切換多選。按書籤標記想再看一次的題目。";
+  $("map").replaceChildren();
+  if (!paper) for (const i of ids) {
+    const status = done && key(i) ? result(i) : filled(i) ? "done" : "";
+    const cls = "square " + status + (session.flags[i] ? " marked" : "");
+    const desc = "第 " + items[i].label + " 題，" + (filled(i) ? "已答" : "未答") + (session.flags[i] ? "，已標記" : "");
+    $("map").append(button(cls, items[i].label, () => {
+      tab = "all"; render();
+      const row = $("row" + i);
+      row.scrollIntoView({block:"center"});
+      row.querySelector(".bubble:not(:disabled),.flag").focus({preventScroll:true});
+    },desc));
+  }
+}
+function makeRow(i) {
+  const q = items[i], done = session.submitted, name = "第 " + q.label + " 題";
+  const row = node("div","row" + (multi(i) ? " multi" : "") + (paper && i === active ? " current" : ""));
+  row.id = "row" + i;
+  row.setAttribute("role","group");
+  row.setAttribute("aria-label",name);
+  row.append(paper ? button("number",q.label,() => jump(i),"查看" + name) : node("span","number",q.label));
+  if (q.options.length) {
+    const group = node("div","options");
+    for (const label of q.options) {
+      const option = button("bubble",label,() => {
+        session.replies[i] = choose(reply(i),label,multi(i));
+        save();
+        if (tab === "open" && !multi(i)) {render(); return}
+        // Keep a multiple-choice row in view while its remaining labels are being entered.
+        for (const b of group.children) b.setAttribute("aria-pressed",String(reply(i).includes(b.textContent)));
+        updateStats();
+      },name + " 選項 " + label,reply(i).includes(label));
+      option.disabled = done;
+      group.append(option);
+    }
+    row.append(group);
+    const kind = multi(i) ? "多選" : "單選";
+    if (paper || done || state.keys) row.append(node("span","type",kind));
+    else {
+      const change = button("type",kind,() => {
+        if (reply(i).length > 1) {
+          ask("切換成單選", "改為單選會清除本題目前的多個選項。","清除並切換",() => {
+            session.replies[i] = []; state.changes[i] = false; render();
+          });
+        } else {
+          state.changes[i] = !multi(i);
+          save(); row.replaceWith(makeRow(i)); $("row" + i).querySelector(".type").focus();
+        }
+      }, name + " " + kind + "，切換題型");
+      change.append(icon("swap"));
+      row.append(change);
+    }
+  } else {
+    row.classList.add("written");
+    const writing = node("textarea");
+    writing.rows = 2;
+    writing.placeholder = "作答或記下解題想法";
+    writing.value = reply(i);
+    writing.readOnly = done;
+    writing.setAttribute("aria-label",name + " 作答");
+    writing.oninput = () => {session.replies[i] = writing.value; save(); updateStats()};
+    row.append(writing,node("span","type","自評"));
+  }
+  const flag = button("flag",null,() => {
+    session.flags[i] = !session.flags[i];
+    if (tab !== "all" && !visible(i)) render();
+    else {flag.setAttribute("aria-pressed",String(!!session.flags[i])); save(); updateStats()}
+  },"標記" + name,!!session.flags[i]);
+  flag.append(icon("flag"));
+  row.append(flag);
+  if (done) {
+    const verdict = result(i);
+    const label = {right:"答對",wrong:"答錯",blank:"未答",manual:"自行核對"}[verdict];
+    const message = label + (key(i) ? "　參考答案 " + key(i).join("、") : "");
+    const status = node("div","verdict " + verdict,message);
+    if (paper) status.append(button("border","看詳解",() => jump(i,"solution")));
+    row.append(status);
+  }
+  return row;
+}
+function render() {
+  $("rows").replaceChildren();
+  let section;
+  for (const i of session.ids.filter(visible)) {
+    const title = items[i].section;
+    if (title && title !== section) $("rows").append(node("div","section",title));
+    section = title;
+    $("rows").append(makeRow(i));
+  }
+  $("empty").hidden = !!$("rows").children.length;
+  $("goTop").hidden = $("rows").children.length < 5;
+  $("empty").textContent = tab === "marked" ? "尚未標記題目" : session.submitted ? "沒有待複習的題目" : "每題都已作答";
+  for (const id of ["all","open","marked"]) $(id).setAttribute("aria-pressed",String(tab === id));
+  updateStats();
+  save();
+}
+for (const id of ["all","open","marked"]) $(id).onclick = () => {tab = id; render()};
+$("goTop").onclick = () => {window.scrollTo(0,0); $("mainAction").focus({preventScroll:true})};
+$("returnToSheet").onclick = () => {
+  const row = $("row" + active) || $("sheet");
+  row.scrollIntoView({block:"center"});
+  row.querySelector("button")?.focus({preventScroll:true});
+};
+
+function showPage(n) {
+  const role = $("role").value;
+  const pages = paper.pages[role];
+  page = Math.min(pages.length, Math.max(n, 1));
+  $("pageNo").textContent = page + " / " + pages.length;
+  $("prev").disabled = page === 1;
+  $("next").disabled = page === pages.length;
+  $("page").alt = (role === "question" ? "題本" : "詳解") + "第 " + page + " 頁，完整文字請參閱原始 PDF";
+  $("page").src = "data:image/png;base64," + pages[page - 1];
+  $("reader").scrollTo(0,0);
+}
+function jump(i, role="question") {
+  $("row" + active)?.classList.remove("current");
+  active = i;
+  $("row" + i)?.classList.add("current");
+  $("role").value = role;
+  showPage(items[i][role]);
+  if (matchMedia("(max-width:940px)").matches) $("viewer").scrollIntoView();
+}
+$("role").onchange = () => showPage(items[active][$("role").value]);
+$("prev").onclick = () => showPage(page-1);
+$("next").onclick = () => showPage(page+1);
+$("zoom").onclick = () => {
+  const enlarged = $("page").style.width === "180%";
+  $("page").style.width = enlarged ? "100%" : "180%";
+  $("zoom").textContent = enlarged ? "放大" : "適寬";
+};
+
+function ask(heading,note,ok,action,fields="") {
+  $("heading").textContent = heading;
+  $("note").textContent = note;
+  $("error").textContent = "";
+  $("confirm").textContent = ok;
+  for (const id of ["setup","keys"]) {
+    $(id).hidden = id !== fields;
+    $(id).querySelectorAll("input,textarea,select").forEach(input => input.disabled = id !== fields);
+  }
+  $("form").onsubmit = event => {
+    event.preventDefault();
+    try {action()} catch (err) {$("error").textContent = err.message; return}
+    $("modal").close();
+  };
+  $("modal").showModal();
+}
+$("cancel").onclick = () => $("modal").close();
+$("settings").onclick = () => {
+  if (session.submitted) return submit(true);
+  const c = state.config;
+  $("name").value = c.title; $("size").value = c.size; $("labels").value = c.labels;
+  ask("設定題本","修改題數或選項會清除目前作答。只改名稱會保留進度。","套用設定",() => {
+    const config = {title:$("name").value.trim(),size:Number($("size").value),labels:$("labels").value};
+    if (!config.title) throw Error("請輸入題本名稱。");
+    if (c.size !== config.size || c.labels !== config.labels) state = newSheet(config);
+    else state.config = config;
+    init();
+  },"setup");
+};
+function submit(editing=false) {
+  const left = session.ids.filter(i => !filled(i)).length;
+  const prompt = editing ? "可依詳解修正參考答案，原作答會保留。" :
+    (left ? "還有 " + left + " 題未答。" : "全部作答完成。") + "交卷後將鎖定這一輪的作答。";
+  const input = !paper && session.round === 1;
+  $("key").value = state.keys?.map(k => k ? k.join("") : "-").join(" ") || "";
+  ask(editing ? "編輯參考答案" : "交卷核對",prompt,editing ? "重新核對" : "確認交卷",() => {
+    if (input) state.keys = parseKey($("key").value,items);
+    clock(false);
+    session.submitted = true;
+    init();
+  },input ? "keys" : "");
+}
+$("mainAction").onclick = () => {
+  if (!session.submitted) return submit();
+  const ids = session.ids.filter(toReview);
+  ask("重練 " + ids.length + " 題","本輪只列出錯題、未答與標記題。原卷結果可隨時查看。","開始重練",() => {
+    if (session.round === 1) state.original = session;
+    state.session = startRound(ids, session.round+1);
+    init();
+  });
+};
+$("reset").onclick = () => {
+  const retrying = session.round > 1;
+  ask(retrying ? "回到原卷結果" : "重新作答",retrying ?
+    "這會結束重練並清除本輪紀錄。" : "這會清除所有作答、標記和計時。需要保留結果時，請先交卷並下載紀錄。",
+    retrying ? "回到原卷" : "清除並重來",() => {
+      if (retrying) {state.session = state.original; delete state.original}
+      else state = newSheet(state.config);
+      init();
+    });
+};
+$("download").onclick = () => {
+  const lines = [$("title").textContent, $("round").textContent + "　" + $("clock").textContent,
+    $("metric").textContent + " " + $("total").textContent + " " + $("of").textContent,
+    "多選須完全相符才列入答對題數，自行核對題另計。",""];
+  if (paper) for (const [name, stats] of sectionTotals(items, session.ids, session.replies))
+    lines.push(name + "　" + stats.right + " / " + stats.total);
+  for (const i of session.ids) {
+    const r = reply(i), k = key(i);
+    const label = {right:"答對",wrong:"答錯",blank:"未答",manual:"自行核對"}[result(i)];
+    lines.push([items[i].section,items[i].label,label,session.flags[i] ? "已標記" : ""].filter(Boolean).join("　"),
+      "我的作答　" + (filled(i) ? (Array.isArray(r) ? r.join("、") : r) : "未答"),
+      k ? "參考答案　" + k.join("、") : "請參閱詳解", "");
+  }
+  const a = node("a");
+  a.href = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\r\n")],{type:"text/plain;charset=utf-8"}));
+  a.download = "Taiwan-Exam-作答紀錄.txt"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href),1000);
+};
+function init() {
+  tab = "all";
+  session = state.session;
+  items = paper ? paper.items : blankItems(state.config);
+  active = session.ids[0];
+  clock(false);
+  const title = paper ? paper.title : state.config.title;
+  $("title").textContent = title;
+  document.title = title + " · Taiwan Exam";
+  $("subtitle").textContent = session.submitted
+    ? "只統計完全答對的選擇題，不換算正式分數。可標記想再練的題目。"
+    : paper ? "點題號跳到原卷頁面，交卷後可看詳解。此檔內含答案，僅供自習。"
+      : "搭配手上的考卷作答。點「單選」可換成多選，交卷時再貼上答案。";
+  if (paper) {
+    document.body.classList.add("book");
+    $("viewer").hidden = false;
+    $("role").options[1].disabled = !session.submitted;
+    $("role").value = "question";
+    showPage(items[active].question);
+  }
+  render();
+  window.scrollTo(0,0);
+}
+state = load();
+init();
+</script>
+</body>
+</html>
