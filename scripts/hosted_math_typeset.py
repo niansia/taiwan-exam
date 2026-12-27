@@ -39,6 +39,14 @@ def _strip_group(text: str) -> str:
 
 def math_tokens(markup: str) -> str:
     """Rewrite plain 「a/b」 and 「√x」 in already-escaped markup as typeset tokens."""
+    # In plain "1/r<sup>6</sup>" the power belongs to r. Once the slash
+    # becomes a fraction token the following tag would apply to the entire
+    # fraction. Capture it now, leaving grouped or explicit fraction powers intact.
+    def powered_denominator(match):
+        num, den, digits = match.groups()
+        return f'{{{{frac:{_strip_group(num)}|{den}^{digits}}}}}'
+    powered = re.compile(FRACTION.pattern + r'<sup>(?:<span class="latin">)?(\d+)(?:</span>)?</sup>')
+    markup = powered.sub(powered_denominator, markup)
     parts = MARKUP_SPLIT.split(markup)
     depth = 0
     for index, part in enumerate(parts):
@@ -229,10 +237,36 @@ def build(kind: str, body: str, size: float, fonts: Fonts):
     if kind == 'frac':
         num, _, den = body.partition('|')
         child = size * CHILD_SCALE
+        power = re.fullmatch(r"(.+)\^(\d+)", den)
+        if power:
+            denominator = Power(Row(parse(power.group(1), child, fonts)), power.group(2), child, fonts)
+            return Fraction(parse(num, child, fonts), [denominator], size)
         return Fraction(parse(num, child, fonts), parse(den, child, fonts), size)
     if kind == 'sqrt':
         return Radical(parse(body, size, fonts), size)
     return Accent(parse(body, size, fonts), size, arrow=kind == 'vec')
+
+
+class Scripted:
+    """MuPDF raises text in sup/sub, but always places images on the baseline."""
+
+    def __init__(self, box, script, size):
+        self.box = box
+        # Include the denominator in the lift, and reserve headroom before layout.
+        # A subscript with a tall numerator needs the corresponding lower position.
+        if script == "sup":
+            self.lift = .38 * size + max(0., box.desc - .10 * size)
+        else:
+            self.lift = -.22 * size - max(0., box.asc - .62 * size)
+        self.w = box.w
+        self.asc = max(0., box.asc + self.lift)
+        self.desc = max(0., box.desc - self.lift)
+
+    def paint(self, page, x, base):
+        self.box.paint(page, x, base - self.lift)
+
+
+SCRIPT_OR_TOKEN = re.compile(INLINE_TOKEN.pattern + r'|(?P<boundary></?(?:sup|sub)\b[^>]*>)')
 
 
 class Typesetter:
@@ -255,13 +289,24 @@ class Typesetter:
         return f'<img src="{name}" width="{width}" height="{height}">'
 
     def tokens(self, markup: str, archive) -> str:
+        scripts = []
         def replace(match):
-            size = self.size * (SCRIPT_SCALE if match.group(2) else 1)
+            tag = match.group('boundary')
+            if tag:
+                if tag.startswith('</'):
+                    if scripts:
+                        scripts.pop()
+                else:
+                    scripts.append(tag[1:4])
+                return tag
+            size = self.size * (SCRIPT_SCALE if scripts or match.group(2) else 1)
             box = build(match.group(1), match.group(3), size, self.fonts)
             if match.group(4):
                 box = Power(box, match.group(4), size, self.fonts)
+            if scripts:
+                box = Scripted(box, scripts[-1], self.size)
             return self._placeholder(box, archive)
-        return INLINE_TOKEN.sub(replace, markup)
+        return SCRIPT_OR_TOKEN.sub(replace, markup)
 
     def heading(self, text: str, size: float, spacing: float, archive) -> str:
         return self._placeholder(Heading(text, size, spacing, self.fonts), archive)

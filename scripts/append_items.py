@@ -355,6 +355,11 @@ def append(run_dir, batch, *, state=None, plan=None, replace=False):
               'saved_item_ids': [q['id'] for q in questions], 'changed_item_ids': changed,
               'idempotent_replay': not changed, 'content_status': 'pending-review' if content_changed else saved.get('content_status', 'pending-review'),
               'reviews_approved_by_tool': False}
+    from gsat_review import item_findings
+    batch_ids = {q['id'] for q in questions}
+    suggestions = [f for f in item_findings(exam)[2] if batch_ids.intersection(f['question_ids'])]
+    if suggestions:
+        report['editorial_attention'] = suggestions
     gaps = design_gaps(exam, root, questions)
     if gaps:
         report['design_fields_pending'] = gaps

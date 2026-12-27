@@ -37,7 +37,9 @@ WRITING_ASK = re.compile(r"^\s*請.{0,14}問題[：:]")
 WRITING_QUESTION = re.compile(r"^\s*(?:問題)?[（(][一二三四][）)]")  # 問題（一） and its label print in 明體
 # The 第二大題 task paragraph (「請以『…』為題，…（占25分）」) is 明體 too; without this every
 # correctly set task line after 「二、」 read as a 標楷體 line in the wrong face.
-WRITING_TASK = re.compile(r"^\s*請(?:以|就|依|根據|結合|參考|從|寫|閱讀)|為題|[（(]占\s*\d|文長")
+# Narrative prose can itself discuss a work's title (「以故鄉為題」)
+# or mention 文章篇幅. Switch only on an instruction, not those nouns.
+WRITING_TASK = re.compile(r"^\s*請(?:以|就|依|根據|結合|參考|從|寫|閱讀)|請以.{1,48}為題|[（(]占\s*\d|文長\s*(?:限|不得|不超過|\d)")
 
 
 def writing_font_role_samples(doc, body_box=None) -> list[dict]:

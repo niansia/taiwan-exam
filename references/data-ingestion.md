@@ -78,3 +78,39 @@ Every complete source paper needs a Paper Profile conforming to `schemas/paper-p
 Run `python scripts/build_paper_profiles.py` after ingesting a GSAT bundle. Text-layer parsing produces candidates; scan-only files remain `pending_ocr`. Review against the actual paper and change `structure_status` to `verified` only after every count and subtotal is checked. Do not fill missing values from memory or from another publisher's paper.
 
 When solution files contain explicit unit/objective and difficulty labels, `python scripts/build_question_candidates.py` writes reviewable `questions.auto.jsonl`. Use `--promote` only after inspecting samples and reconciling the linked Paper Profiles. The extractor never invents a difficulty for subjects whose solution format omits it.
+
+## Fourth-round visual reference
+
+Keep a reviewed local JSON list outside the distributable tree. Each record
+contains a PDF path, its SHA-256, the academic year in ROC notation, round,
+subject, role, the explicit one-based PDF page numbers for question content,
+and a review flag. A combined file also needs the first solution page.
+For instance, the shape of a record with fictitious values is
+
+```json
+{"path":"private.pdf","sha256":"replace-with-actual-digest","year":115,"round":4,
+ "subject":"數學A","role":"question_and_solution","body_pages":[2,3,4],
+ "solution_start":6,"reviewed":true}
+```
+
+Inspect page images and boundaries first. Omit covers, blank backs, formula
+sheets and solutions, including any gaps within a book. Retain light pages
+that carry questions. Hold unreviewed scans and two-up spreads for review.
+Use `mock_pages.py` for text-layer candidates. Never equate no extractable
+text with no questions. Do not mix partial rounds or common math with A or B.
+
+```console
+python scripts/build_mock_layout_profile.py private-observations.json --output candidate.json
+```
+
+Review the candidate before replacing `core/gsat-mock-layout.json`. The
+builder rejects duplicates and changed bytes. Each subject needs at least
+three years. Only per-subject aggregate data go to the writer. The current
+comparison uses four fourth-round sets, one per year from 112 to 115.
+It neither replaces the official blueprint nor estimates item difficulty.
+
+The central 84% by 84% area is sampled at 360 by 500 grayscale pixels.
+Count a cell on an 18 by 25 grid if four or more of its 400 samples are
+darker than 175. Compute medians within a booklet, then within a year,
+then across years. The range is the minimum and maximum annual median.
+Watermarks, scan contrast, white space and diagrams affect this measure.

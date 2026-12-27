@@ -29,7 +29,7 @@ AUTHORED_AFFECTIVE_VOICES = {
 }
 
 MATERIAL_HEADING = re.compile(r"材料[一二三四甲乙丙丁][：:]")
-SOURCE_NOTE = re.compile(r"[（(][^）)]*(?:改寫|節錄|摘錄|取材|引)自[^）)]*[）)]")
+SOURCE_NOTE = re.compile(r"[（(][^）)]*(?:改寫|節錄|摘錄|取材|摘|譯|引)自[^）)]+[）)]")
 
 
 def validate_exam(exam: dict[str, Any], source_pool: dict[str, Any]) -> list[str]:
@@ -156,7 +156,7 @@ def validate_exam(exam: dict[str, Any], source_pool: dict[str, Any]) -> list[str
         if unmapped:
             errors.append(f"{qid}: 題目來源未映射到材料段落：{', '.join(sorted(unmapped))}")
 
-        if material_text.count("改寫自") < len(set(source_ids)):
+        if len(SOURCE_NOTE.findall(material_text)) < len(set(source_ids)):
             errors.append(f"{qid}: 題面來源註記少於實際使用的來源數")
 
         if spec.get("writing_task_role") == "affective_expression":

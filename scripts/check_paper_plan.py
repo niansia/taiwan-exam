@@ -280,7 +280,10 @@ def main():
         if a.report.exists():p.error('Preserve the existing plan; choose a new output path')
         a.report.parent.mkdir(parents=True,exist_ok=True)
         a.report.write_bytes((json.dumps(skeleton(a.subject,a.paper_id,a.year),ensure_ascii=False,indent=2)+'\n').encode())
-        print(json.dumps({'status':'draft-plan','path':str(a.report),'note':'Complete choices before validation.'}));return 0
+        from gsat_review import design_brief
+        print(json.dumps({'status':'draft-plan','path':str(a.report),'note':'Complete choices before validation.',
+                          'editorial_brief':design_brief(a.subject)}, ensure_ascii=False))
+        return 0
     if not a.plan:p.error('Supply a plan input or --skeleton')
     try:result=validate(json.loads(a.plan.read_text(encoding='utf-8-sig')))
     except (ValueError,KeyError,TypeError,AttributeError) as e:result={'status':'fail','errors':[str(e)]}

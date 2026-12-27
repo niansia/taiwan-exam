@@ -44,6 +44,11 @@ def practice_items(exam, maps):
     answers = {a['question_id']: a for a in exam['answers']}
     if not exam['questions'] or len(answers) != len(exam['answers']):
         raise ValueError('Expected one answer per practice item')
+    # A printed response table can contain multiple scored rows. A hidden row
+    # can be covered by an earlier group introduction on another page.
+    tables = {(q['section_id'], str(q['number'])): q['id'] for q in exam['questions']
+              if q.get('response_format_table') and q.get('number') is not None
+              and not q.get('suppress_question_display')}
     items = []
     for question in exam['questions']:
         qid = question['id']
@@ -53,13 +58,22 @@ def practice_items(exam, maps):
         if number is not None and exam['metadata']['subject'] != '國寫':
             label = str(number)
             if question.get('subpart_id'):
-                # The printed label may already include the number, e.g. 32（2） or 38(a).
-                part = str(question.get('answer_label') or '').strip() or f"（{question['subpart_id']}）"
-                label = part if re.match(rf'{re.escape(label)}\s*[(（]', part) else label + part
+                part = str(question.get('answer_label') or '').strip()
+                if not part and exam['metadata']['subject'] == '自然':
+                    # Slot ids can describe the task instead of the printed subpart.
+                    mark = re.match(r'^\s*[(（]\s*([a-zA-Z]|[0-9]+)\s*[)）]', question.get('prompt') or '')
+                    if mark:
+                        part = f"（{mark.group(1)}）"
+                part = part or f"（{question['subpart_id']}）"
+                # Printed labels include 32（2）, 38(a) and 44 勾選.
+                label = part if re.match(rf'{re.escape(label)}(?=$|\s|[(（])', part) else label + part
         if not label:
             raise ValueError('Missing printed label for ' + qid)
+        printed = qid
+        if question.get('suppress_question_display'):
+            printed = tables.get((question['section_id'], str(number)), qid)
         item = {'label': str(label), 'section': sections.get(question['section_id'], ''),
-                'question': maps['question'][qid], 'solution': maps['solution'][qid],
+                'question': maps['question'][printed], 'solution': maps['solution'][qid],
                 'options': [], 'key': None, 'multi': False}
         if question.get('type') in ('single_choice', 'multiple_choice'):
             item.update(options=choice_labels(question), multi=question['type'] == 'multiple_choice',
@@ -101,7 +115,9 @@ def export_practice(root, state, delivery):
     metadata = exam['metadata']
     payload = {'title': f"{metadata.get('exam', '學測')} {metadata['subject']} · {state['paper_id']}",
                'id': state['exam']['sha256'], 'items': practice_items(exam, maps), 'pages': pages}
-    content = embed(TEMPLATE.read_text(encoding='utf-8'), payload).encode('utf-8')
+    from learning_studio import paper_axes, paper_bridge
+    payload['axes'] = paper_axes(exam)
+    content = embed(paper_bridge(TEMPLATE.read_text(encoding='utf-8')), payload).encode('utf-8')
     source = Path(delivery['question']['path'])
     target = source.with_name(source.stem.rsplit('_', 1)[0] + '_自習.html')
     if target.parent.resolve() != root / 'delivery' or target.is_symlink():

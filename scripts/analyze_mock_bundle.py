@@ -12,7 +12,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from pypdf import PdfReader
+import pymupdf
+
+if __package__:
+    from .mock_pages import detect_mock_pages
+else:
+    from mock_pages import detect_mock_pages
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,9 +42,14 @@ def slug(value: str) -> str:
     return cleaned or "mock-bundle"
 
 
-def text_form_metrics(path: Path, numbered_total: int | None) -> dict[str, Any]:
-    reader = PdfReader(path, strict=False)
-    body = "\n".join(page.extract_text() or "" for page in reader.pages[1:])
+def text_form_metrics(path: Path, numbered_total: int | None, *, combined: bool = False) -> dict[str, Any]:
+    with pymupdf.open(path) as doc:
+        selection = detect_mock_pages(doc, combined=combined)
+        base = {"page_count": len(doc), "analysis_status": selection["status"], "page_selection": selection}
+        if selection["status"] != "ok":
+            # Unknown text load must never enter an average as a zero.
+            return base
+        body = "\n".join(doc[n - 1].get_text() for n in selection["body_pages"])
     compact_chars = len(re.sub(r"\s+", "", body))
     matches = [
         match for match in ITEM_MARKER.finditer(body)
@@ -55,7 +65,7 @@ def text_form_metrics(path: Path, numbered_total: int | None) -> dict[str, Any]:
     ]
     years = [int(value) for value in re.findall(r"(?<!\d)(20\d{2})(?!\d)", body)]
     return {
-        "page_count": len(reader.pages),
+        **base,
         "body_nonwhitespace_chars": compact_chars,
         "extracted_numbered_block_count": len(block_lengths),
         "block_chars": {
@@ -103,15 +113,17 @@ def build(root: Path, bundle: str, output: Path | None) -> Path:
         subject_review = [row for row in review if row["subject"] == subject]
         question_metrics = []
         for row in sources:
-            if row.get("role") != "question" or row.get("extension") != ".pdf":
+            if row.get("role") not in ("question", "question_and_solution") or row.get("extension") != ".pdf":
                 continue
             profile = profiles_by_key.get((subject, row.get("section") or ""))
             path = root / row["destination_relative_path"]
             try:
-                metrics = text_form_metrics(path, (profile or {}).get("numbered_question_count"))
-                metrics["analysis_status"] = "ok"
+                metrics = text_form_metrics(
+                    path, (profile or {}).get("numbered_question_count"),
+                    combined=row["role"] == "question_and_solution",
+                )
             except Exception as exc:
-                metrics = {"analysis_status": "failed", "error": f"{type(exc).__name__}: {exc}"[:240]}
+                metrics = {"analysis_status": "failed", "error": type(exc).__name__}
             metrics["section"] = row.get("section")
             metrics["sha256_prefix"] = row["sha256"][:12]
             question_metrics.append(metrics)
@@ -178,6 +190,7 @@ def build(root: Path, bundle: str, output: Path | None) -> Path:
             "policy": "Only schema-valid, explicitly supported metadata may enter questions.jsonl and aggregate writer blueprints.",
         },
         "limits": [
+            "Question text metrics require a complete printed question sequence. Review unresolved pages manually.",
             "Mentioned calendar years are topic-timing cues, not publication dates or editorial lead-time evidence.",
             "Source-context cue counts do not classify an item as competence-oriented and do not replace the stimulus-removal test.",
             "No difficulty is inferred when the publisher solution omits a difficulty label; such items stay in the review queue.",

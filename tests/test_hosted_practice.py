@@ -96,6 +96,8 @@ def test_only_printed_labels_and_answer_keys_are_exposed():
     ('國綜', 32, '2', '(2)', '32(2)'),
     ('國綜', 32, '2', '（2）', '32（2）'),
     ('社會', 44, '1-check', '44（1）', '44（1）'),
+    ('社會', 44, '1-check', '44 勾選', '44 勾選'),
+    ('社會', 52, '2-reason', '52 說明', '52 說明'),
     ('自然', 38, 'a', '38(a)', '38(a)'),
     ('自然', 38, 'b', ' (b) ', '38(b)'),
     ('國綜', 32, '2', None, '32（2）'),
@@ -106,6 +108,35 @@ def test_practice_subpart_number_appears_once(subject, number, part, answer_labe
     exam = {'metadata': {'subject': subject}, 'questions': [question], 'answers': [{'question_id': qid}]}
     maps = {role: {qid: 2} for role in ('question', 'solution')}
     assert practice.practice_items(exam, maps)[0]['label'] == expected
+
+
+@pytest.mark.parametrize('prompt,answer_label,expected', [
+    ('(a) 根據圖形', None, '41（a）'),
+    (' （b） 根據數據', '', '41（b）'),
+    ('(c) 說明原因', '41(3)', '41(3)'),
+    ('(10) 記錄數值', None, '41（10）'),
+])
+def test_natural_subpart_uses_printed_marker(prompt, answer_label, expected):
+    q = dict(id='q41-x', section_id='s', number=41, prompt=prompt, answer_label=answer_label,
+             subpart_id='1-check-1')
+    exam = {'metadata': {'subject': '自然'}, 'questions': [q], 'answers': [{'question_id': q['id']}]}
+    maps = {role: {q['id']: 2} for role in ('question', 'solution')}
+    assert practice.practice_items(exam, maps)[0]['label'] == expected
+
+
+def test_hidden_response_uses_its_own_section_table_but_keeps_its_solution_page():
+    questions = [
+        dict(id='box', section_id='s', number='44', response_format_table={'rows': [1, 2]}),
+        dict(id='why', section_id='s', number=44, suppress_question_display=True),
+        dict(id='other', section_id='t', number='44', response_format_table={'rows': [1]}),
+        dict(id='printed', section_id='s', number=44),
+    ]
+    exam = {'metadata': {'subject': '社會'}, 'questions': questions,
+            'answers': [{'question_id': q['id']} for q in questions]}
+    maps = {'question': dict(box=14, why=13, other=21, printed=15),
+            'solution': dict(box=9, why=10, other=12, printed=11)}
+    items = practice.practice_items(exam, maps)
+    assert [(i['question'], i['solution']) for i in items] == [(14, 9), (14, 10), (21, 12), (15, 11)]
 
 
 def test_handwritten_and_unnumbered_labels():

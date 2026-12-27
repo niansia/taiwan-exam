@@ -142,3 +142,15 @@ def test_full_paper_rejects_publisher_preference_and_unexplained_majority():
     errors = validate_exam(exam, pool)
     assert any("preferred_publishers" in error for error in errors)
     assert any("占過半" in error for error in errors)
+
+
+def test_printed_source_notes_allow_attribution_variants_not_plain_mentions():
+    q = question()
+    exam = {"metadata": {"paper_subject": "國寫"},
+            "questions": [q, question("q2", "affective_expression")]}
+    pool = {"sources": [source()]}
+    for attribution in ("取材自", "節錄自", "摘自", "摘錄自", "譯自", "改寫自"):
+        q["prompt"] = "本文內容。（" + attribution + "作者〈作品〉）"
+        assert not any("來源註記少於" in e for e in validate_exam(exam, pool))
+    q["prompt"] = "他提到文章改寫自別人的故事，實際卻沒有列出作者。"
+    assert any("來源註記少於" in e for e in validate_exam(exam, pool))

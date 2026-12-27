@@ -31,6 +31,7 @@ AUTHORING_REFERENCES = {
     "fast-full-paper-workflow.md",
     "first-use.md",
     "generation-protocol.md",
+    "studio-workflow.md",
     "gsat-115-template-assets.md",
     "gsat-subject-patterns.md",
     "hosted-pdf-production.md",
@@ -78,6 +79,9 @@ def source_paths(root: Path = ROOT) -> list[Path]:
     paths.append(root / "scripts" / "run_hosted_workflow.py")
     paths.append(root / "scripts" / "hosted_status.py")
     paths.append(root / "scripts" / "hosted_practice.py")
+    paths.extend(root / "scripts" / name for name in (
+        "commission.py", "editorial_studio.py", "learning_studio.py", "studio_portal.py",
+        "choice_diagnostics.py", "solution_diagnostics.py", "gsat_review.py", "gsat_review_html.py", "gsat_page_load.py"))
     paths.extend(root / 'scripts' / name for name in ('append_items.py', 'emit_item_skeleton.py', 'check_paper_plan.py'))
     paths.append(root / "scripts" / "validate_math_context.py")
     paths.append(root / "scripts" / "validate_current_context.py")

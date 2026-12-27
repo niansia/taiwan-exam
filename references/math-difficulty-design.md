@@ -204,3 +204,13 @@ python scripts/validate_math_difficulty_design.py generated-exam.json
 ```
 
 The script checks record completeness, official target alignment, anti-collapse minima, misconception coverage, time feasibility, and paper-level discrimination architecture. Human review must still verify that the listed decisions are genuinely irreducible, the short route is realistic for hand work, and the shortcut audit was performed honestly.
+
+### Multiple-response misconception directions
+
+With an answer key, document two distinct non-key options as exact printed
+outcomes. When there are fewer than two non-keys, cover each of them and
+make up the balance with different true options a student could mistakenly
+reject. For these paths set `decision` to `reject_correct`, give the exact
+printed option in `predicted_outcome` and explain why it would be missed in
+`error`. Keep at least three distinct errors. An option fragment or a correct
+option with no rejection rationale cannot substitute for a distractor.

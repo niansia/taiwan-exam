@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 import json
 import inspect
 import math
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -286,10 +287,17 @@ def _writing_stem(block):
         raw = separate_tasks(str(value).replace('\r\n', '\n'), '\n')
         pieces = [p for p in PARAGRAPH_BREAK.split(raw) if p.strip()]
         plains = list(pieces)
-    return ''.join(_writing_paragraph(piece, plain) for piece, plain in zip(pieces, plains))
+    after_ask = False
+    html_parts = []
+    for piece, plain in zip(pieces, plains):
+        html_parts.append(_writing_paragraph(piece, plain, after_ask))
+        if WRITING_ASK_LINE.match(plain.strip()):
+            after_ask = True
+    return ''.join(html_parts)
 
 
-def _writing_paragraph(piece, plain):
+def _writing_paragraph(piece, plain, after_ask=False):
+    from inspect_hosted_pdf import WRITING_TASK
     plain = plain.strip()
     if WRITING_MATERIAL_LABEL.match(plain):
         return f'<table class="material-label"><tr>{padded_cell(text(piece), 18, mode="center")}</tr></table>'
@@ -297,7 +305,7 @@ def _writing_paragraph(piece, plain):
         cls = 'plain'
     elif WRITING_TASK_LINE.match(plain):
         cls = 'hanging'
-    elif '為題' in plain or '（占' in plain or '文長' in plain:
+    elif after_ask or WRITING_TASK.search(plain):
         cls = 'indent'
     elif re.match(r'[（(]', plain):
         cls = 'material plain'
@@ -414,7 +422,8 @@ def kai_runs(markup):
 
 def gap_markup(content):
     """Numbered answer gaps: the number in Times inside a 33 pt underline (111-115)."""
-    content = re.sub(r'\{\{gap:(\d{1,2})\}\}', r'<u>　<span class="latin">\1</span>　</u>', content)
+    # MuPDF can break at either full-width space, splitting the underline.
+    content = re.sub(r'\{\{gap:(\d{1,2})\}\}', r'<u style="white-space:nowrap">　<span class="latin">\1</span>　</u>', content)
     if '{{gap:' in content: raise ValueError('Invalid passage gap number')
     return content
 
@@ -1265,6 +1274,24 @@ def render(spec, output, layout_path, font, *, asset_root, proof=False, reading_
     return layout
 
 
+def _stop_render_worker(worker):
+    """A Windows venv launcher can keep a second, native Python process alive."""
+    if worker.poll() is None and sys.platform == 'win32' and os.environ.get('SystemRoot'):
+        # Stop only this render tree. Killing just the launcher can leave a
+        # stalled renderer holding the log and writing to the requested PDF.
+        taskkill = Path(os.environ['SystemRoot']) / 'System32' / 'taskkill.exe'
+        try:
+            subprocess.run([str(taskkill), '/PID', str(worker.pid), '/T', '/F'],
+                           stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL, timeout=2, check=False,
+                           creationflags=subprocess.CREATE_NO_WINDOW)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    if worker.poll() is None:
+        worker.kill()
+    worker.wait()
+
+
 def guarded_render(spec, output, layout_path, font, *, asset_root, proof=False,
                    reading_font=None, balance_last_page=True, timeout=20, kai_font=None):
     """Bound native renderer stalls in a disposable process, including on Windows.
@@ -1288,7 +1315,7 @@ def guarded_render(spec, output, layout_path, font, *, asset_root, proof=False,
         if reading_font:command.extend(['--reading-font',str(Path(reading_font).resolve())])
         if kai_font:command.extend(['--kai-font',str(Path(kai_font).resolve())])
         if not balance_last_page:command.append('--no-balance')
-        with (scratch/'worker.log').open('w+b') as log:
+        with tempfile.TemporaryFile(mode='w+b') as log:
             worker=subprocess.Popen(command,stdout=log,stderr=log,
                                     creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
             last=time.monotonic();stamp=None
@@ -1302,8 +1329,7 @@ def guarded_render(spec, output, layout_path, font, *, asset_root, proof=False,
                                          'Preserve prior PDFs; repair or split this block and run its proof.')
                     time.sleep(.05)
             finally:
-                if worker.poll() is None:worker.kill()
-                worker.wait()
+                _stop_render_worker(worker)
             if worker.returncode:
                 log.seek(0)
                 raise ValueError('Body renderer failed: '+log.read().decode('utf-8',errors='replace')[-3000:])

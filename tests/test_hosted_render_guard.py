@@ -15,7 +15,9 @@ def test_timeout_kills_worker_and_preserves_old_proof(tmp_path, monkeypatch):
     prior.write_bytes(b'previous reviewed bytes')
     spawn = body.subprocess.Popen
     children = []
-    def stalled(*args, **kwargs):
+    def stalled(command, **kwargs):
+        if command[0] != sys.executable:
+            return spawn(command, **kwargs)
         worker = spawn([sys.executable, '-c', 'import time; time.sleep(60)'], **kwargs)
         children.append(worker)
         return worker
@@ -28,6 +30,29 @@ def test_timeout_kills_worker_and_preserves_old_proof(tmp_path, monkeypatch):
     assert children[0].poll() is not None
     assert prior.read_bytes() == b'previous reviewed bytes'
     assert not (tmp_path / 'new.pdf').exists()
+
+
+@pytest.mark.skipif(sys.platform != 'win32', reason='Windows venv launcher')
+def test_timeout_releases_inherited_handles_from_child_renderer(tmp_path, monkeypatch):
+    # Stand in for a venv launcher with an interpreter waiting on a child.
+    marker = tmp_path / 'in-use.txt'
+    child = "import sys,time; f=open(sys.argv[1],'w'); f.write('ready'); f.flush(); time.sleep(10)"
+    parent = 'import subprocess,sys; subprocess.run([sys.executable, "-c", sys.argv[1], sys.argv[2]])'
+    original = body.subprocess.Popen
+    def simulate_launcher(command, **kwargs):
+        if command[0] != sys.executable:
+            return original(command, **kwargs)
+        worker = original([sys.executable, '-c', parent, child, str(marker)], **kwargs)
+        deadline = time.monotonic() + 8
+        while not marker.exists() and time.monotonic() < deadline:
+            time.sleep(.02)
+        return worker
+    monkeypatch.setattr(body.subprocess, 'Popen', simulate_launcher)
+    with pytest.raises(ValueError, match='Render stalled'):
+        body.guarded_render({}, tmp_path / 'new.pdf', tmp_path / 'layout.json', tmp_path / 'font',
+                            asset_root=tmp_path, timeout=.15)
+    assert marker.read_text() == 'ready'
+    marker.unlink()  # Windows rejects this if the child still owns the file.
 
 
 def test_each_measured_block_is_painted_without_second_html_fit(tmp_path, monkeypatch):

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -56,7 +57,7 @@ def profile_targets(path: Path) -> dict[int, dict[str, Any]]:
 
 
 def validate_item(
-    item: dict[str, Any], official: dict[int, dict[str, Any]], subject: str
+    item: dict[str, Any], official: dict[int, dict[str, Any]], subject: str, *, final_answer=None
 ) -> tuple[list[str], dict[str, Any]]:
     number = int(item.get("number", 0))
     qid = str(item.get("id", f"q{number}"))
@@ -140,13 +141,44 @@ def validate_item(
     # non-key options to be exactly the predicted outcomes.
     options = [o for o in item.get("options") or [] if isinstance(o, dict)]
     if question_type in {"single_choice", "multiple_choice"} and options and paths:
-        printed = {_normalized(o.get("text")) for o in options}
-        outcomes = [_normalized(row.get("predicted_outcome")) for row in paths if isinstance(row, dict)]
-        realised = {o for o in outcomes if o and (o in printed or any(o in text for text in printed if len(text) <= 24))}
-        if len(realised) < 2:
-            errors.append(f"{qid}: only {len(realised)} misconception outcome(s) appear among the printed options; "
-                          "at least two distractors must be the predicted outcomes of the listed misconceptions "
-                          "(write the outcome exactly as the option prints it)")
+        from answer_key_patterns import choice_key, choice_labels, option_text
+        correct = set()
+        if final_answer is not None:
+            try:
+                labels = choice_labels(item)
+                correct = set(choice_key(item, final_answer))
+            except ValueError as err:
+                errors.append(f"{qid}: {err}")
+                labels = []
+        else:
+            # A standalone, pre-key item draft cannot support a key-aware audit.
+            labels = [str(i) for i in range(len(options))]
+        printed = {label:_normalized(option_text(o)) for label,o in zip(labels, options)}
+        matches, rejected = set(), set()
+        for row in paths:
+            if not isinstance(row, dict):
+                continue
+            outcome = _normalized(row.get("predicted_outcome"))
+            if not outcome:
+                continue
+            for label, text in printed.items():
+                if outcome != text:
+                    continue
+                if label not in correct:
+                    matches.add(text)
+                elif row.get("decision") == "reject_correct" or (
+                    "decision" not in row and re.search(
+                        r"否[定認]|誤判為錯|排除|漏選|不選|捨棄|誤刪|誤拒|reject|omit",
+                        str(row.get("error", "")), re.I)):
+                    rejected.add(text)
+        # A four-key item has only one distractor; a five-key item has none.
+        # In those cases require documented false negatives as well. Correct
+        # outcomes by themselves cannot stand in for misconception evidence.
+        needed = min(2, len(printed)-len(correct))
+        if len(matches) < needed or len(rejected) < 2-needed:
+            errors.append(f"{qid}: only {len(matches)} misconception outcome(s) appear among the printed options; "
+                          f"require {needed} distinct exact distractor(s) and {2-needed} explicit false rejection(s) "
+                          "(decision=reject_correct, with the full printed outcome)")
 
     discrimination = design.get("discrimination_design") if isinstance(design.get("discrimination_design"), dict) else {}
     level = discrimination.get("level")
@@ -239,8 +271,9 @@ def validate(exam: dict, profile: Path | None = None) -> dict:
     official = profile_targets(profile or profile_for(subject))
     errors: list[str] = []
     summaries: list[dict[str, Any]] = []
+    keys = {a.get("question_id"):a.get("final_answer") for a in exam.get("answers",[]) if isinstance(a,dict)}
     for item in exam.get("questions", []):
-        item_errors, summary = validate_item(item, official, subject)
+        item_errors, summary = validate_item(item, official, subject, final_answer=keys.get(item.get("id")))
         errors.extend(item_errors)
         summaries.append(summary)
 

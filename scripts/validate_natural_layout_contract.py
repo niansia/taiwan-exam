@@ -25,10 +25,10 @@ LONGEST_KEY_MAX = 4            # official single-choice keys that are the strict
 OPTION_SPREAD_MEDIAN_MAX = 6   # official median spread of one item's five options: 1, 5, 2, 2, 3.5 characters
 METHOD_KEY_MAX = 3             # official correct options of the 「再查證／補充資料」 kind: 0, 0, 1, 0, 0
 CAPTION = re.compile(r'^(圖|表|照片)\s*(\d+)(?:\s*[(（][a-z甲乙丙丁][)）])?$')
-# 「如圖」「依表」 with no number, in an item whose text cites no 「圖N／表N／照片N」 at all. Official
-# stems write 「如圖14。圖中…」 and 「下表」 for an answer table, so only the unnumbered pointer counts.
-BARE_REFERENCE = re.compile(r'(?:如|依|由|附|見)(?:圖|表|照片)(?![\s\d]*\d)')
-NUMBERED_LABEL = re.compile(r'(?:圖|表|照片)\s*\d')
+# 「由表皮移到葉肉，再由表判斷」 contains one reference. Match the second 由表 only.
+# A numbered label permits short references to the same kind of illustration.
+BARE_REFERENCE = re.compile(r'(?:[如依由附見]|看(?=圖))(圖(?![書鑑])|表(?![皮面層]|現型)|照片)(?!\s*\d)')
+NUMBERED_LABEL = re.compile(r'(圖|表|照片)\s*\d')
 AUTHORING_NOTE = re.compile(r'虛構|教學(?:模型|情境|假設|用途|示意|改寫|模擬)|課堂模型|僅供教學|未抄錄|'
                             r'非\s*(?:NASA|NOAA|ESA|官方|真實|現場)[^。；，]{0,8}(?:數據|資料|實測|測值|觀測)|'
                             r'不是\s*(?:NASA|NOAA|ESA)[^。；]{0,10}(?:數據|資料|測值)')
@@ -51,12 +51,11 @@ def figure_label_errors(exam, subject='自然'):
         number = _number(q)
         texts = [_text(q.get('group_stimulus')), _text(q.get('prompt'))]
         texts += [_text(o.get('text')) for o in q.get('options') or [] if isinstance(o, dict)]
-        for value in texts:
-            bare = BARE_REFERENCE.search(value)
-            if bare and not NUMBERED_LABEL.search(' '.join(texts)):
-                errors.append(f'Q{number}: 「{bare.group(0)}」 names no figure; {subject} 111-115 label every figure and table '
-                              '(「如圖3」「表2」) and print the label under it: give the visual_asset a caption 「圖3」 and cite it')
-                break
+        numbered = {kind for value in texts for kind in NUMBERED_LABEL.findall(value)}
+        bare = next((m for value in texts for m in BARE_REFERENCE.finditer(value) if m.group(1) not in numbered), None)
+        if bare:
+            errors.append(f'Q{number}: 「{bare.group(0)}」 names no figure; {subject} 111-115 label every figure and table '
+                          f'(「如圖3」「表2」) and print the label under it: give the visual_asset a caption 「{bare.group(1)}1」 and cite it')
         asset = q.get('visual_asset')
         if not isinstance(asset, dict):
             continue

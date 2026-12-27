@@ -1,0 +1,1162 @@
+{
+  "schema": "tw.practice.v1",
+  "title": "跨域練習室・七科 56 題",
+  "paper_id": "STUDIO56",
+  "items": [
+    {
+      "id": "C1",
+      "subject": "國綜",
+      "skill": "言外之意",
+      "level": 1,
+      "context": "修鞋店",
+      "source_family": "工藝與傳承",
+      "prompt": "自撰短文\n阿公退休後，門口那張寫著「修鞋」的木牌收進抽屜。有人敲門問還接不接，他先說手不巧了，再問：「走來的時候，哪一腳進水？」\n末句最能看出什麼？",
+      "options": [
+        "懷疑來客誇大鞋子的損傷",
+        "想查明住家外積水的位置",
+        "嘴上婉拒，仍牽掛客人的難處",
+        "自認技術已無法修理舊鞋"
+      ],
+      "key": [
+        3
+      ],
+      "explanation": "先推辭卻接著問漏水的腳，顯示仍關心修鞋需求。沒有質疑客人的語氣，也未問哪一段路積水。「手不巧」是客套，不能據此斷定失去技術。",
+      "strategy": "對照說話與行動",
+      "evidence": "問的是哪一腳，而非哪一段路",
+      "alternative": "把推辭當成能力鑑定"
+    },
+    {
+      "id": "C2",
+      "subject": "國綜",
+      "skill": "言外之意",
+      "level": 2,
+      "context": "停播的電台",
+      "source_family": "地方記憶",
+      "prompt": "自撰短文\n小鎮電台最後一次報時，主持人把「明天同一時間」說到「同一」，忽地停住。收音機旁的父親接了下去，字字分明。我才知道，他從前嫌這聲音吵，也是天天準時嫌的。\n文末兩個「嫌」字有何效果？",
+      "options": [
+        "讓習慣性的埋怨顯出長久陪伴的分量",
+        "批評父親明知節目停播仍打斷主持人",
+        "暗示父親也曾擔任電台的播音員",
+        "凸顯父親始終無法適應鎮上的生活"
+      ],
+      "key": [
+        1
+      ],
+      "explanation": "「天天準時」和熟記結尾，讓抱怨反而成了長期聆聽的證據。父親在家接話，並未打斷廣播。熟記不等於任職，也不足以推論他不適應小鎮。",
+      "strategy": "用重複措辭反轉評價",
+      "evidence": "父親補完了熟悉的口頭禪",
+      "alternative": "只按字面將嫌解為排斥"
+    },
+    {
+      "id": "C3",
+      "subject": "國綜",
+      "skill": "言外之意",
+      "level": 3,
+      "context": "兩份展覽紀錄",
+      "source_family": "典藏與修復",
+      "prompt": "自撰材料\n甲，策展紀錄：「照片背面的兩個名字被水泡散。展出時正面朝外，標示『無名的兩位』。」\n乙，觀展便箋：「奶奶指著相框說，右邊那個是替大家拍照的人。他特地跑到鏡頭前，還沒站好，快門就響了。她沒說他的名字。」\n下列對讀何者最周延？",
+      "options": [
+        "甲故意抹煞人物生平，乙證明姓名從未存在",
+        "甲乙都把無法讀取的文字視為唯一可靠證據",
+        "乙直接推翻甲，足以確定兩人的正式姓名",
+        "甲呈現可辨文字的缺口，乙提供稱名以外的辨認線索"
+      ],
+      "key": [
+        4
+      ],
+      "explanation": "甲說明水損使姓名難辨，乙用動作及人物角色補上一段可追索的記憶。甲無蓄意抹除的證據。乙倚賴口述，沒有給出兩人姓名，更未證明他們從未有名字。",
+      "strategy": "區分指認、稱名與史料限制",
+      "evidence": "水損文字和未提供姓名的口述互補",
+      "alternative": "誤以為補充身分就能推翻名牌"
+    },
+    {
+      "id": "C4",
+      "subject": "國綜",
+      "skill": "言外之意",
+      "level": 4,
+      "context": "渡口候船",
+      "source_family": "文學與旅行",
+      "prompt": "自撰短文\n搬家那天，島上沒有船。母親把整箱碗搬回廚房，只拿出兩隻。我問為什麼不全拿，她說：「總要讓人看得出，我們在等船。」三十年後，我從她的櫃裡找到一張那天的船票，背面列了兩行字：「米一斗，煤油一罐。」「記得向阿桃討回箱子。」\n有人說「母親當天已決意永久留下」。請用兩處細節評估這種讀法的限度。限 70 字。",
+      "options": [],
+      "key": [],
+      "explanation": "示例：購置米油可見她準備暫住，但只取兩隻碗並說還在等船，仍保留離開的打算，不能斷定永久留下。\n評分 4 分。提出可支持留居的細節 1 分，指出反向細節 1 分，區分短期因應與長期決意 2 分。若從討回箱子談行裝需要，也須說明推論限度。",
+      "strategy": "以反證限定強斷言",
+      "evidence": "購物清單與只拆部分行李的張力",
+      "alternative": "把生活安排推成終身決定"
+    },
+    {
+      "id": "W1",
+      "subject": "國寫",
+      "skill": "具體敘寫",
+      "level": 1,
+      "context": "末班公車",
+      "source_family": "都市交通",
+      "prompt": "原創短寫。公車開走後，站牌下只剩一把撐開的傘。用兩個相連的動作，讓讀者感到有人剛離開。限 60 字，不用「離開、孤單」。",
+      "options": [],
+      "key": [],
+      "explanation": "示例：車尾一轉，傘沿還替誰抖了兩滴雨。收攤的阿姨叫了一聲，跑出騎樓，手又慢慢垂下來。\n四分。兩個相關動作各 1 分，暗示情緒 1 分，符合限制 1 分。物件也能成為動作主體。",
+      "strategy": "讓動作代替情緒詞",
+      "evidence": "傘與駛走的車留在同一場景",
+      "alternative": "直接說出題目限制的情緒"
+    },
+    {
+      "id": "W2",
+      "subject": "國寫",
+      "skill": "具體敘寫",
+      "level": 2,
+      "context": "排練日誌",
+      "source_family": "舞台演出",
+      "prompt": "原創短寫。演出前，老師將一塊鏡子轉向牆。散場後，你又把它轉了回來。用第一人稱寫 80 至 120 字，讓同一件物品在兩個時刻有不同意義。",
+      "options": [],
+      "key": [],
+      "explanation": "示例：老師轉過鏡子，我鬆了口氣。那一面總把我的小動作放得很大，害我連謝幕都在想手該擺在哪裡。散場後我把它轉回來，朝裡頭那個眼線糊成一片的傢伙，結結實實鞠了一個躬。這一回，我是來當他的觀眾。\n六分。前後場景各 1 分，物件意義轉變 2 分，細節與語句 2 分。",
+      "strategy": "同一物件的象徵轉折",
+      "evidence": "鏡面的兩次轉向",
+      "alternative": "只交代鏡子的位置變動"
+    },
+    {
+      "id": "W3",
+      "subject": "國寫",
+      "skill": "具體敘寫",
+      "level": 3,
+      "context": "舊市場改建",
+      "source_family": "公共議題",
+      "prompt": "模擬提案。市場改建只保留一條舊走道。攤商想留下每個攤位的叫賣錄音，清潔員卻說「你們都沒聽過市場睡著的聲音」。請從清潔員的視角寫一段 120 至 180 字的發言，回應攤商並提出一項可執行的建議。",
+      "options": [],
+      "key": [],
+      "explanation": "示例：魚販大哥，你那聲「最後一尾」得留，我收工靠它看鐘。可你鐵門一拉，這裡還有另一班人。水沖過磁磚，一路把魚鱗送到我的膠鞋邊，刮板拉到牆腳，才有短短一刻，聽得見冰塊在空箱裡塌下來。我想錄下這一刻。讓我們也借一回麥克風吧。走道入口裝兩顆按鈕，白天一顆，收攤後一顆，讓來的人自己選市場幾點鐘醒來。\n八分。回應對方 2 分，身分及聲音細節 3 分，具體建議 2 分，篇幅與表達 1 分。",
+      "strategy": "藉角色視角調和兩種價值",
+      "evidence": "清潔員在收攤後仍在工作",
+      "alternative": "只寫懷舊，未回答如何保存"
+    },
+    {
+      "id": "W4",
+      "subject": "國寫",
+      "skill": "具體敘寫",
+      "level": 4,
+      "context": "照片的邊緣",
+      "source_family": "數位文化",
+      "prompt": "原創短寫。一張班級合照裁掉了邊緣的半個人，大家都說這次終於拍得整齊。請寫 150 至 220 字，先使讀者理解「我」為何贊成裁切，再由一個新發現改變讀者對整齊的理解。結尾避免直接說理。",
+      "options": [],
+      "key": [],
+      "explanation": "示例：班刊要送印了，頁邊卻卡著一截藍袖子。算過幾遍，三十二張臉全在。我趕緊把照片往外拉，讓那半個身子消失，連顧了一下午版面的美編都笑了。隔天校工來借梯子，說要把禮堂窗簾拆下來洗。他說拍照那天下午他也在場。他一抬手，袖口露出一排參差的白線。我翻回相簿，放大那雙藏在藍布裡的手。最矮的幾個同學站在長凳上，凳腳底下少了一塊橡皮。那雙手正從畫面外，牢牢摁住凳角。\n十分。前因 2 分，新發現 3 分，意義轉折 3 分，結尾與篇幅 2 分。",
+      "strategy": "重新詮釋畫面邊界",
+      "evidence": "全班到齊與裁掉他人並存",
+      "alternative": "以抽象感謝代替情節轉折"
+    },
+    {
+      "id": "E1",
+      "subject": "英文",
+      "skill": "語境推論",
+      "level": 1,
+      "context": "Library pickup",
+      "source_family": "日常公告",
+      "prompt": "Original notice\nYour books have arrived. Pick them up by Friday. If you need more time, call us before we close on Thursday. An extra week is available on request.\nWhat should Eva do if she cannot come until next Tuesday?",
+      "options": [
+        "Call the library on Friday.",
+        "Ask for an extension by Thursday's closing time.",
+        "Return the books next Tuesday.",
+        "Wait for the library to call her."
+      ],
+      "key": [
+        2
+      ],
+      "explanation": "要延長取書期限，須在週四閉館前主動提出。週五是原取書期限，打電話已太晚。書還沒借出，無須歸還。通知中也沒承諾會主動致電。",
+      "strategy": "分開辨認兩個截止時間",
+      "evidence": "before we close on Thursday",
+      "alternative": "混淆申請與取件日期"
+    },
+    {
+      "id": "E2",
+      "subject": "英文",
+      "skill": "語境推論",
+      "level": 2,
+      "context": "Radio interview",
+      "source_family": "新聞與傳播",
+      "prompt": "Original interview\nMia: Your first audience was a row of empty seats?\nJo: Well, the hall was empty. But there were two thousand people listening at home. I had to learn to hear a laugh that would never reach me.\nWhat challenge does Jo describe?",
+      "options": [
+        "Filling a hall after ticket sales fell",
+        "Keeping noisy listeners quiet",
+        "Teaching others to perform comedy",
+        "Performing without immediate audience feedback"
+      ],
+      "key": [
+        4
+      ],
+      "explanation": "Jo 面對遠端聽眾，笑聲回不到現場，因而缺乏即時回饋。空座位與售票無關，談話沒有噪音問題，也沒有提到教別人表演。",
+      "strategy": "辨認比喻所對應的溝通限制",
+      "evidence": "聽眾在家且聲音無法傳回",
+      "alternative": "把空廳理解成沒有觀眾"
+    },
+    {
+      "id": "E3",
+      "subject": "英文",
+      "skill": "語境推論",
+      "level": 3,
+      "context": "Clothing repair event",
+      "source_family": "設計與製造",
+      "prompt": "Original messages\nPoster: Bring a torn jacket. We supply patches and tools. No experience necessary. To make sure everyone gets a turn, each guest can work on one item.\nEmail: Could you fix mine while I attend a talk next door?\nReply: We can save you a seat for the last hour. You will want both hands free.\nWhat does the reply suggest without saying it directly?",
+      "options": [
+        "The visitor is expected to do the repair in person.",
+        "The event accepts two jackets in the last hour.",
+        "The guest should bring extra tools for the talk.",
+        "The jacket will be ready before the guest returns."
+      ],
+      "key": [
+        1
+      ],
+      "explanation": "海報邀請參加者動手，回信保留座位又要對方空出雙手，暗示本人要在場修補。每人限一件，工具由主辦者備妥，並未答應代修。",
+      "strategy": "將回信的間接拒絕與活動規則連讀",
+      "evidence": "save you a seat 及 both hands free",
+      "alternative": "誤以為保留座位等於承諾完工"
+    },
+    {
+      "id": "E4",
+      "subject": "英文",
+      "skill": "語境推論",
+      "level": 4,
+      "context": "A book review",
+      "source_family": "文學與旅行",
+      "prompt": "Original review\nA travel guide that gives no directions sounds like a bad joke. In The Other Gate, however, each chapter follows a different person who works at the station. When I finally went there, I still had to ask which platform to use. For once, I knew whose answer I wanted to hear, and what I might learn by staying for the rest of it.\nIn 25–40 English words, explain how the final two sentences change the meaning of the opening criticism.",
+      "options": [],
+      "key": [],
+      "explanation": "Sample: The reviewer still needs directions, so the opening complaint is literally true. Yet the book makes a conversation with a station worker valuable in itself, turning a practical weakness into an invitation to listen.\n四分。指出仍需問路 1 分，說明願意聆聽站員經驗的轉變 2 分，連貫且符合字數 1 分。不可誤讀成書裡提供了完整路線。",
+      "strategy": "並置字面缺點與評價轉折",
+      "evidence": "still 與 For once 的語意差別",
+      "alternative": "僅說作者改變主意而未說明理由"
+    },
+    {
+      "id": "A1",
+      "subject": "數學A",
+      "skill": "條件推理",
+      "level": 1,
+      "context": "直線截距",
+      "source_family": "純學科",
+      "prompt": "直線 L 的方程式為 ax＋2y＝6，且與兩座標軸的正半軸各交於一點。下列何者是 a 的所有可能值？",
+      "options": [
+        "a＜0",
+        "a≠0",
+        "a＞0",
+        "a＞2"
+      ],
+      "key": [
+        3
+      ],
+      "explanation": "令 x＝0 得 y＝3，已符合。令 y＝0 得 x＝6/a，須 a＞0。負數會交於負半軸，非零也含負數。a＝1 即可，沒有大於 2 的要求。",
+      "strategy": "截距存在與正負條件",
+      "evidence": "兩條正半軸",
+      "alternative": "以非零取代正數"
+    },
+    {
+      "id": "A2",
+      "subject": "數學A",
+      "skill": "條件推理",
+      "level": 2,
+      "context": "排練室的四人位置",
+      "source_family": "舞台演出",
+      "prompt": "舞台上有排成一列的四個不同位置。甲、乙、丙、丁隨機抽籤站位，每種排列等可能。已知甲、乙不相鄰，則兩端恰為甲與乙的機率為何？",
+      "options": [
+        "1/3",
+        "1/6",
+        "1/2",
+        "2/3"
+      ],
+      "key": [
+        1
+      ],
+      "explanation": "只看甲乙佔據的一對位置，每對都有相同的內部順序及丙丁排法。條件下可取 {1,3}、{1,4}、{2,4}，僅中間一對符合，故 1/3。1/6 忽略條件，1/2 把間距 2、3 當成等可能，2/3 是「兩端恰為甲乙」的補事件機率。",
+      "strategy": "以等重位置對重建條件樣本空間",
+      "evidence": "甲乙已知不相鄰",
+      "alternative": "將間距種類看成等可能"
+    },
+    {
+      "id": "A3",
+      "subject": "數學A",
+      "skill": "條件推理",
+      "level": 3,
+      "context": "拋物線與割線",
+      "source_family": "純學科",
+      "prompt": "拋物線 y＝x² 與直線 y＝2tx＋1 相交於兩點，橫座標記為 u、v，且 u＜v。下列關於實數 t 的條件，哪一個與 v＜2 等價？",
+      "options": [
+        "t＜1",
+        "−3/4＜t＜3/4",
+        "t＞3/4",
+        "t＜3/4"
+      ],
+      "key": [
+        4
+      ],
+      "explanation": "交點方程 x²−2tx−1＝0 的兩根乘積為 −1，故 u＜0＜v。因 2 位於 u 右方，v＜2 等價於代入 2 後值為正，得到 3−4t＞0。t＜1 過寬，負很大的 t 也成立，無須下界；t＞3/4 時 2 落在兩根之間。",
+      "strategy": "由異號根確定測試點所在區間",
+      "evidence": "常數項負值排除測試點在兩根左邊",
+      "alternative": "平方或補條件時多設下界"
+    },
+    {
+      "id": "A4",
+      "subject": "數學A",
+      "skill": "條件推理",
+      "level": 4,
+      "context": "兩個信號站",
+      "source_family": "設計與製造",
+      "prompt": "在平面模型中，兩站座標為 A(−1,0)、B(1,0)。探測點 P 到 A 的距離為到 B 的兩倍，且 P 在直線 y＝x＋k 上。請求出恰有一個符合位置的所有實數 k，並說明沒有漏解。",
+      "options": [],
+      "key": [],
+      "explanation": "設 P(x,y)。距離皆非負，平方等價於 (x＋1)²＋y²＝4[(x−1)²＋y²]。化簡得 (x−5/3)²＋y²＝16/9。唯一交點等價於直線與圓相切，故 |5/3＋k|/√2＝4/3，k＝(−5±4√2)/3。兩個值各對應一條切線，P 不可能是 B，無增根。\n六分。建立等價距離式 1 分，圓心半徑 2 分，切線條件 1 分，兩值與完備性 2 分。",
+      "strategy": "先找距離比軌跡再用切線判定唯一性",
+      "evidence": "恰有一個符合位置且距離有固定比",
+      "alternative": "漏掉圓的另一側切線"
+    },
+    {
+      "id": "B1",
+      "subject": "數學B",
+      "skill": "比較基準",
+      "level": 1,
+      "context": "果乾售價",
+      "source_family": "飲食與市場",
+      "prompt": "模擬價目。果乾甲包 180 公克賣 90 元，乙包 250 公克賣 120 元。比較每 100 公克的價格，哪包便宜多少？",
+      "options": [
+        "甲便宜 2 元",
+        "乙便宜 30 元",
+        "甲便宜 30 元",
+        "乙便宜 2 元"
+      ],
+      "key": [
+        4
+      ],
+      "explanation": "甲每百公克 90÷180×100＝50 元，乙為 120÷250×100＝48 元。乙便宜 2 元。30 元是整包價差，甲的總價低不代表每百公克更便宜。",
+      "strategy": "將異量商品換成同一單位",
+      "evidence": "不同淨重",
+      "alternative": "比較整包售價"
+    },
+    {
+      "id": "B2",
+      "subject": "數學B",
+      "skill": "比較基準",
+      "level": 2,
+      "context": "公車接駁",
+      "source_family": "都市交通",
+      "prompt": "模擬資料。接駁車尖峰時有 3 班，每班平均 28 人；離峰時有 7 班，每班平均 8 人。若隨機等機率抽取其中一班，該班乘客數的期望值是多少人？",
+      "options": [
+        "10",
+        "14",
+        "18",
+        "20"
+      ],
+      "key": [
+        2
+      ],
+      "explanation": "以班次為樣本，總人次為 3×28＋7×8＝140，除以 10 班得 14。10 是班次總數；18 將兩個時段等權；20 是兩時段平均載客的差。",
+      "strategy": "依班次占比加權",
+      "evidence": "抽的是一班而非一個時段",
+      "alternative": "把兩個時段的平均直接再平均"
+    },
+    {
+      "id": "B3",
+      "subject": "數學B",
+      "skill": "比較基準",
+      "level": 3,
+      "context": "二手書市集",
+      "source_family": "公共議題",
+      "prompt": "模擬紀錄。上次市集帶來的童書有 3/4 售出，其他書有 1/2 售出。這次兩類售出率不變，總售出率為 65%。若這次共有 400 本書，童書有幾本？",
+      "options": [
+        "104",
+        "160",
+        "240",
+        "260"
+      ],
+      "key": [
+        3
+      ],
+      "explanation": "若全是其他書會售出 200 本，實際售出 260 本。每多一本童書，按兩類售出率計，售出量增加 1/4 本，因此童書有 60÷0.25＝240 本。160 是其他書本數，260 是總售出本數，104 是把 260 乘上其他書占比，混用母體。",
+      "strategy": "以基準情境反推混合比例",
+      "evidence": "兩類各自比率與全部的比率",
+      "alternative": "混淆售出量與帶來的總量"
+    },
+    {
+      "id": "B4",
+      "subject": "數學B",
+      "skill": "比較基準",
+      "level": 4,
+      "context": "導覽改版",
+      "source_family": "典藏與修復",
+      "prompt": "模擬問卷。改版前，個人參觀者 40 人有 32 人滿意，團體參觀者 60 人有 30 人滿意。改版後，個人 80 人有 60 人滿意，團體 20 人有 8 人滿意。館方據此宣稱：「整體滿意率上升，兩類觀眾都更喜歡新版。」請檢驗這兩個判斷，並將新版的兩類滿意率按舊版受訪者比例重算。",
+      "options": [],
+      "key": [],
+      "explanation": "原始整體由 62% 升至 68%，第一句符合這兩次樣本。個人 80%→75%，團體 50%→40%，兩類都下滑。新版受訪者中原本滿意率較高的個人占比較大。固定舊版權重得 0.4×75%＋0.6×40%＝54%。調整後不能據此證明改版造成下降。\n六分。整體 1 分，兩類 2 分，解釋組成 1 分，重算及結論 2 分。",
+      "strategy": "分層比較並固定組成重估",
+      "evidence": "個人所占比例由四成變八成",
+      "alternative": "由整體趨勢推論所有子群"
+    },
+    {
+      "id": "S1",
+      "subject": "社會",
+      "skill": "證據判讀",
+      "level": 1,
+      "context": "借用傘具",
+      "source_family": "日常公告",
+      "prompt": "某校公告（模擬）：「借傘每次限一把，歸還後可再借。每週五公布本週借出總次數。」本週共借出 120 次。僅從公告和這個數字，可確定哪一項？",
+      "options": [
+        "恰好 120 人借過傘",
+        "學校至少有 120 把傘",
+        "每位借用者平均借一次",
+        "借過傘的不同人數不超過 120 人"
+      ],
+      "key": [
+        4
+      ],
+      "explanation": "每位借用者至少貢獻一次，所以不同人數最多 120。歸還可再借，同一人和同一把傘都可能重複計次，故人數、庫存和平均次數不能由總數唯一確定。",
+      "strategy": "區分流量與獨立人數",
+      "evidence": "歸還後可再借",
+      "alternative": "將交易次數當人數"
+    },
+    {
+      "id": "S2",
+      "subject": "社會",
+      "skill": "證據判讀",
+      "level": 2,
+      "context": "保存濕地",
+      "source_family": "海岸地景",
+      "prompt": "模擬地圖資料。甲鄉面積 30 平方公里，濕地 6 平方公里；乙鄉面積 80 平方公里，濕地 8 平方公里。若目的是呈現各鄉土地中濕地所占比重，並約定深色代表較高占比，應如何製圖？",
+      "options": [
+        "按濕地面積分級著色，乙較深",
+        "按濕地面積除以鄉面積分級著色，甲較深",
+        "兩鄉一律塗同色，因為都有濕地",
+        "按鄉面積除以濕地面積分級著色，乙較深"
+      ],
+      "key": [
+        2
+      ],
+      "explanation": "題意要比重，甲 6/30＝20%，乙 8/80＝10%，若深色代表較高占比，甲較深。總量較大未必占比較大。同色只能表有無，倒數則改變指標方向。",
+      "strategy": "依地圖目的選擇標準化指標",
+      "evidence": "比較各鄉內部的占比",
+      "alternative": "按絕對面積作圖"
+    },
+    {
+      "id": "S3",
+      "subject": "社會",
+      "skill": "證據判讀",
+      "level": 3,
+      "context": "港口的夜燈",
+      "source_family": "地方記憶",
+      "prompt": "虛構史料。某港商會在募款文宣寫道：「自新燈塔啟用，夜間船隻倍增，生意勢必興隆。」同年港務日誌寫道：「本月起將原來不列冊的近岸漁船一併登記，夜班人手不足。」要查證商會所說的夜間船隻數量變化，下列何者最直接？",
+      "options": [
+        "訪問商會會員對燈塔外觀的看法",
+        "比較兩年所有進出口貨物的總價",
+        "找出同季夜間紀錄，按相同船種和登記範圍重算",
+        "確認兩則文字都由當時的人撰寫"
+      ],
+      "key": [
+        3
+      ],
+      "explanation": "登記範圍變動能造成帳面增加，先在同季用一致船種和登記範圍比較夜間數量。外觀偏好不涉及數量，貨值還受價格和貨量影響，同時代書寫也不保證口徑一致。即使船數增加，仍需另查原因。",
+      "strategy": "以史料互證辨認統計制度改變",
+      "evidence": "原不列冊的漁船開始登記",
+      "alternative": "將同期的第一手史料當成無偏事實"
+    },
+    {
+      "id": "S4",
+      "subject": "社會",
+      "skill": "證據判讀",
+      "level": 4,
+      "context": "社區投票",
+      "source_family": "公共議題",
+      "prompt": "模擬公聽會。廣場改造案開放網路投票，所有設籍居民都能投一票。甲里有 1,000 名合資格者，投票 300 人，贊成 240 人；乙里有 500 名合資格者，投票 400 人，贊成 200 人。主持人說「兩里合計過半數的合資格者贊成」。請用數據評估，並提出一種能進一步判斷居民意見的方法。",
+      "options": [],
+      "key": [],
+      "explanation": "已投票者贊成 440/700，約 62.9%。全體 1,500 人中已知贊成僅 440 人，未投者 800 人的意見未知。若其中至少 311 人贊成才會過半，現有資料不能確定。可依里別自未投者名冊隨機抽樣，提供非網路訪問，按各里未投人數加權估計，說明不回應風險。\n六分。分母 2 分，判斷及理由 2 分，調查對象與方法 2 分。",
+      "strategy": "以可能範圍和分層抽樣處理自選偏差",
+      "evidence": "不同里投票率差異與未投票者",
+      "alternative": "把未投者全視為反對或比照投票者"
+    },
+    {
+      "id": "N1",
+      "subject": "自然",
+      "skill": "證據與模型",
+      "level": 1,
+      "context": "保冷袋",
+      "source_family": "設計與製造",
+      "prompt": "模擬測試。想比較兩種同尺寸保冷袋 A、B 在相同環境下維持低溫的效果。下列安排最合適的是哪一項？",
+      "options": [
+        "各放等量同溫的水，同時放在同一房間，等時測水溫",
+        "A 放冰塊，B 放冷水，兩小時後摸外殼",
+        "各裝同溫的水，只有 A 每十分鐘打開一次",
+        "A 放室外，B 放室內，測到中午再比較"
+      ],
+      "key": [
+        1
+      ],
+      "explanation": "以袋種為主要差別，控制裝入物、起始溫度、環境和測量時間。冰和水的初態不同，觸摸也難量化；只開 A 改變熱交換；室內外的溫度及日照未控制。正式測試還應重複並交換放置位置。",
+      "strategy": "辨認單一操縱變因",
+      "evidence": "同一環境、相同初始條件",
+      "alternative": "把使用情境的差異混入袋種比較"
+    },
+    {
+      "id": "N2",
+      "subject": "自然",
+      "skill": "證據與模型",
+      "level": 2,
+      "context": "星空觀測",
+      "source_family": "天文與光影",
+      "prompt": "NASA 於 2024 年報導，DART 撞擊後，雙小行星中小天體繞大天體一圈的週期，從撞擊後初期的 11 時 22 分 37 秒，逐漸穩定至 11 時 22 分 03 秒。若以初期週期固定不變作預測，從同一時刻與同一軌道位置起算，實際改以穩定週期運行 10 圈，完成時刻會相差多少？",
+      "options": [
+        "晚 34 秒",
+        "早 34 秒",
+        "晚 5 分 40 秒",
+        "早 5 分 40 秒"
+      ],
+      "key": [
+        4
+      ],
+      "explanation": "每圈少 34 秒，十圈共少 340 秒，即提早 5 分 40 秒。晚到的選項把差值方向弄反，34 秒只是一圈。這是兩種固定週期模型的比較，未重建週期逐漸變化的過程。資料來源：NASA，2024-03-19，NASA Study: Asteroid’s Orbit, Shape Changed After DART Impact。",
+      "strategy": "以週期模型比較累積相位時間",
+      "evidence": "碰撞後的兩個時段各有一個週期",
+      "alternative": "把每圈偏差直接當總偏差",
+      "source_id": "DART24"
+    },
+    {
+      "id": "N3",
+      "subject": "自然",
+      "skill": "證據與模型",
+      "level": 3,
+      "context": "暗箱的第三次讀數",
+      "source_family": "科學觀測",
+      "prompt": "模擬紀錄。感測器的讀數＝入射光強度×固定倍率＋固定背景值。在無光、只開甲燈、只開乙燈時，讀數依次為 4、16、25。假設兩燈同開時光強度相加，讀數應為多少？若實測為 35，能否單憑這一次測量確定其中一盞燈故障？",
+      "options": [
+        "預測 41，可以",
+        "預測 37，不可以",
+        "預測 37，可以",
+        "預測 41，不可以"
+      ],
+      "key": [
+        2
+      ],
+      "explanation": "各燈淨貢獻為 12、21，同開加回一次背景，得 12＋21＋4＝37。直接相加得 41 會多算一次背景。35 與預期相差 2，尚可能是讀值波動或模型條件改變，不能只據此認定燈故障。",
+      "strategy": "扣除共同偏移後合併並判讀殘差",
+      "evidence": "無光讀數不是零",
+      "alternative": "忽略背景重複計入或把誤差直接當故障"
+    },
+    {
+      "id": "N4",
+      "subject": "自然",
+      "skill": "證據與模型",
+      "level": 4,
+      "context": "山谷回音",
+      "source_family": "野外調查",
+      "prompt": "模擬觀測。面對同一面平坦峭壁，在垂直於壁面的直線上測回音。儀器自發聲至收到回音的記錄時間包含一個固定延遲。離壁 85 m 與 170 m 處的記錄分別為 0.54 s 及 1.04 s。假設聲速不變，請估算聲速、固定延遲，並預測 255 m 處的記錄時間。若第三次測得 1.58 s，提出一項可區分「計時延遲改變」和「聲速改變」的追加量測及其判準。",
+      "options": [],
+      "key": [],
+      "explanation": "距離差 85 m，聲音多走 170 m，時間多 0.50 s，聲速為 340 m/s。代回得延遲 0.04 s，第三點預測 1.54 s。若新狀態可維持，立即在 85 m 處再測。若只有延遲增至 0.08 s，會讀到 0.58 s。若只有聲速變慢且延遲仍為 0.04 s，會讀到 0.04＋(1.58−0.04)/3，約 0.553 s。量測精度需足以區分兩值；若兩者皆變則須再測多點。\n八分。聲速含往返 2 分，固定延遲與預測各 1 分，追加量測 2 分，可驗證的兩種判準 2 分。",
+      "strategy": "取差消除偏移並設計可識別斜率與截距的新觀測",
+      "evidence": "固定延遲與距離無關而傳播時間隨距離成比例",
+      "alternative": "以一次偏差斷言聲速改變"
+    },
+    {
+      "id": "TC1",
+      "subject": "國綜",
+      "skill": "言外之意",
+      "level": 1,
+      "context": "被退回的錄音",
+      "source_family": "文化展演",
+      "prompt": "自撰對話\n「這段有雜音，刪了吧。」「等等，妳沒聽見嗎？爸爸每次唱到這裡，都會把椅子往媽媽那邊挪一點。」第二人想留住什麼？",
+      "options": [
+        "歌曲原來的速度",
+        "家具移動所透露的情意",
+        "歌者對錄音品質的要求",
+        "演唱者改編歌曲的用心"
+      ],
+      "key": [
+        2
+      ],
+      "explanation": "說話人從雜音聽見靠近的動作，留下的是家人相處的痕跡。歌速、錄音要求或改編都無文字支持。",
+      "strategy": "用後句改讀前句",
+      "evidence": "每次唱到這裡都把椅子往她那邊挪",
+      "alternative": "把聲響只當成演唱技巧"
+    },
+    {
+      "id": "TC2",
+      "subject": "國綜",
+      "skill": "言外之意",
+      "level": 2,
+      "context": "拒絕校對",
+      "source_family": "印刷與出版",
+      "prompt": "自撰短文\n刊物停辦前，校對員把最後一份稿放回桌上。「今天一個字也不改？」主編問。他掏出紅筆，在下期預告的空白處畫了個圈。何者最貼近這一筆的意味？",
+      "options": [
+        "催主編另聘校對員",
+        "提醒預告的標點不符體例",
+        "肯定這期沒有錯字",
+        "把不會再有的下期當作遺漏"
+      ],
+      "key": [
+        4
+      ],
+      "explanation": "圈空處本是標示遺漏的校對手勢。配合停辦，這一筆讓人讀出不捨。主編的問話不能證明全稿無誤，空白處無標點，也未談換人。",
+      "strategy": "結合職業動作與結局",
+      "evidence": "停辦時仍圈出下期預告",
+      "alternative": "把問句視為陳述"
+    },
+    {
+      "id": "TC3",
+      "subject": "國綜",
+      "skill": "言外之意",
+      "level": 3,
+      "context": "走慢的手錶",
+      "source_family": "地方記憶",
+      "prompt": "自撰雙篇\n甲・祖父的修錶簿　「車站的鐘，今日校正。孫女的錶仍慢七分，照舊。」\n乙・我的日記　「暑假回鄉，爺爺還在月臺等。我說火車晚了，他看看我的錶，說他也才剛到。」\n若並讀兩文，下列推論何者證據最充分？",
+      "options": [
+        "祖父知道錶不準，仍順著我的時間說話",
+        "祖父靠車站鐘判定我每回都說謊",
+        "車站鐘快了七分鐘，因此列車總是誤點",
+        "祖父已忘了如何校準手錶"
+      ],
+      "key": [
+        1
+      ],
+      "explanation": "「仍慢七分，照舊」表明知情，乙又特地寫看我的錶。可推得他遷就我的時間，無法推知實際等了多久、列車是否誤點或我是否說謊。他還能校正車站的鐘。",
+      "strategy": "交叉比對不同敘述者掌握的資訊",
+      "evidence": "簿上記明錶慢，日記裡祖父又看這只錶",
+      "alternative": "由遷就誤推當事人一定遲到"
+    },
+    {
+      "id": "TC4",
+      "subject": "國綜",
+      "skill": "言外之意",
+      "level": 4,
+      "context": "留白的節目單",
+      "source_family": "職人訪談",
+      "prompt": "自撰短文\n演員訪談：「第一次獨挑大梁，緊張得很。那一夜，臺下沒人替我提詞。」\n場記附註：「提詞員借了最前排一張票，整場跟著動嘴，沒出聲。」\n多年後，演員把節目單上提詞員姓名前的『缺席』刮掉，卻沒改成『出席』。哪些說法可用這三處細節共同支持？（多選）",
+      "options": [
+        "演員當年聽見了提詞，後來刻意隱瞞",
+        "一個人在場，不等於以職務身分介入",
+        "附註可以補足訪談未交代的面向",
+        "沒有出聲表示提詞員不熟臺詞",
+        "最後保留空白，使兩種紀錄不必互相否定"
+      ],
+      "key": [
+        2,
+        3,
+        5
+      ],
+      "explanation": "人來了而沒有出聲，訪談所述仍可成立。場記補入『跟著動嘴』，刮除後的留白容得下人與職務兩種理解。無證據顯示演員聽見提示，沉默也推不出不熟臺詞。",
+      "strategy": "檢驗陳述能否並存",
+      "evidence": "提詞員在場卻無聲",
+      "alternative": "將資訊不足誤判為證詞衝突"
+    },
+    {
+      "id": "TW1",
+      "subject": "國寫",
+      "skill": "具體敘寫",
+      "level": 1,
+      "context": "更衣室",
+      "source_family": "運動與休閒",
+      "prompt": "原創短寫。決賽未獲上場機會。用一個聲音和一個動作，寫出隊員返回更衣室的片刻。限 55 字，不得使用「失望」。",
+      "options": [],
+      "key": [],
+      "explanation": "示例　走廊的歡呼隔著門還很亮。我把護膝翻過來，標籤上那張價錢貼紙還在。\n四分。聲音、動作、細節暗示未上場、符合限制各一分。也可寫替隊友高興，不限悲喜。",
+      "strategy": "用物件的狀態暗示經歷",
+      "evidence": "未上場的護具",
+      "alternative": "把題意誤讀為必須落敗"
+    },
+    {
+      "id": "TW2",
+      "subject": "國寫",
+      "skill": "具體敘寫",
+      "level": 2,
+      "context": "市場點貨",
+      "source_family": "消費與交易",
+      "prompt": "原創短寫。攤上只剩最後一顆橘子，客人已把錢遞出去，攤主卻收回橘子。請用一句對白和一個可見細節，使讀者修正對攤主的第一印象。限 80 字。",
+      "options": [],
+      "key": [],
+      "explanation": "示例　老闆搶回橘子，指腹沿底下凹陷的水漬按了一圈。「明天帶袋子來，這一顆我可不敢賣給你。」\n六分。初始印象、可見細節、對白各 1 分，三者相扣使印象反轉 2 分，符合字數 1 分。僅說他心地善良不算可見細節。",
+      "strategy": "先寫誤會再給線索",
+      "evidence": "手指與果皮的接觸",
+      "alternative": "只在結尾宣告觀感改變"
+    },
+    {
+      "id": "TW3",
+      "subject": "國寫",
+      "skill": "具體敘寫",
+      "level": 3,
+      "context": "縮短排隊",
+      "source_family": "公共決策",
+      "prompt": "模擬公告。社區餐廳改為手機預約，現場平均等候從 23 分降至 8 分。志工說：「昨天有六位老客人不會用手機，沒進門。」請在 100 字內，以一個具體動作呈現誰可能消失在統計中，再提出一項能查證的改善方式。",
+      "options": [],
+      "key": [],
+      "explanation": "示例　阿伯用指節敲了敲暗著的螢幕，把餐盒又塞回袋裡。窗口可留紙本取號，連續兩週記下到場未取餐人次與兩種取號的等候時間，看看省下的時間有沒有落在每個人身上。\n八分。動作具體、辨識被排除者、提出可行措施、設計可觀察的指標各 2 分。六人是單日情況，不能直接外推全年。",
+      "strategy": "以動作呈現取樣盲點",
+      "evidence": "未進門者未計入等候平均",
+      "alternative": "只把平均縮短寫成人人受惠"
+    },
+    {
+      "id": "TW4",
+      "subject": "國寫",
+      "skill": "具體敘寫",
+      "level": 4,
+      "context": "鞋印以外",
+      "source_family": "環境觀察",
+      "prompt": "原創短寫。步道封閉前，巡山員看見泥地裡最後一行鞋印。三個月後，志工拍下同一處的照片，說：「看來沒人來過。」請用兩個視角寫同一物件，讓讀者看出「沒人來過」還有別的解釋。限 140 字，避免直接說破答案。",
+      "options": [],
+      "key": [],
+      "explanation": "示例　封山那天我把鞋底壓進泥裡，刻痕旁有一枚新落的松果，我向它借了半個圓作記號。三個月後，她蹲下取景。畫面裡的松果滾到石縫去了，泥地多了一條細細的水溝。她在照片底下寫，這裡好安靜。\n十分。視角可辨 2 分，物件連續 2 分，時序可信 1 分，替代解釋有跡可循 3 分，未直接說破和字數合宜各 1 分。",
+      "strategy": "保留互相牽制的證據",
+      "evidence": "新水溝與移位的松果",
+      "alternative": "把兩次描寫寫成互不相干的景物"
+    },
+    {
+      "id": "TE1",
+      "subject": "英文",
+      "skill": "語境推論",
+      "level": 1,
+      "context": "劇院寄物",
+      "source_family": "街區服務",
+      "prompt": "Original sign\nKeep this ticket until you pick up your coat. It will not admit you to the show.\nWhat can you do with the ticket?",
+      "options": [
+        "Enter the theater",
+        "Choose a seat",
+        "Claim a coat",
+        "Buy a drink"
+      ],
+      "key": [
+        3
+      ],
+      "explanation": "pick up your coat 說明憑票領衣。admit 在此為准許入場，前有 not。座位和飲料都沒提到。",
+      "strategy": "依限制辨別憑證功能",
+      "evidence": "until you pick up your coat",
+      "alternative": "把不同用途的 ticket 當成入場券"
+    },
+    {
+      "id": "TE2",
+      "subject": "英文",
+      "skill": "語境推論",
+      "level": 2,
+      "context": "夜班編輯",
+      "source_family": "媒體識讀",
+      "prompt": "Original message\n“Thanks for catching the mistake. We can still change the online story, but the trucks left at dawn.”\nWhat does the last clause suggest?",
+      "options": [
+        "The printed copies are already on their way.",
+        "The editor must drive a truck.",
+        "The online story is no longer available.",
+        "The reporter works only in the morning."
+      ],
+      "key": [
+        1
+      ],
+      "explanation": "but 把網路可更正與卡車已離開作對比，可推測紙本已配送。誰開車、記者時段都未知，網路仍能修改。",
+      "strategy": "辨別對比中的省略訊息",
+      "evidence": "still change the online story, but",
+      "alternative": "只依時間猜工作時段"
+    },
+    {
+      "id": "TE3",
+      "subject": "英文",
+      "skill": "語境推論",
+      "level": 3,
+      "context": "修復工作坊",
+      "source_family": "工藝與傳承",
+      "prompt": "Original exchange\nArtist: We could paint over those lines. Nobody would know the cup ever broke.\nOwner: Then how would I show my son where his grandfather put it back together?\nWhat does the owner value most?",
+      "options": [
+        "The market price of a perfect cup",
+        "A chance to teach painting",
+        "Proof that his son damaged the cup",
+        "A visible record of a family member’s care"
+      ],
+      "key": [
+        4
+      ],
+      "explanation": "反問指出遮掉線就無從展示祖父曾修補的地方，線因此有家族記憶的價值。沒提價格、學畫或誰打破杯子。",
+      "strategy": "反向還原反問的前提",
+      "evidence": "where his grandfather put it back together",
+      "alternative": "將修復等同消除痕跡"
+    },
+    {
+      "id": "TE4",
+      "subject": "英文",
+      "skill": "語境推論",
+      "level": 4,
+      "context": "書評的星星",
+      "source_family": "閱讀與出版",
+      "prompt": "Original review\n“I gave the guide one star on Monday. By Friday, I wanted to take it back. Not the rating. The book. My neighbor had borrowed it to find an easier route and had yet to return it.”\nWhich readings are supported? (Choose all that apply.)",
+      "options": [
+        "The reviewer explicitly raises the rating.",
+        "The phrase “take it back” invites two readings.",
+        "The neighbor has confirmed that the route is easy.",
+        "The short sentences correct an initial impression.",
+        "The writer wants the borrowed copy returned."
+      ],
+      "key": [
+        2,
+        4,
+        5
+      ],
+      "explanation": "take it back 先讓人想到收回一星評價，短句改指拿回書。鄰居借書的目的不等於他找到好走路線，也沒明說提高星等。",
+      "strategy": "利用代詞指涉的延後揭露",
+      "evidence": "Not the rating. The book.",
+      "alternative": "把目的當作已實現的效果"
+    },
+    {
+      "id": "TA1",
+      "subject": "數學A",
+      "skill": "條件推理",
+      "level": 1,
+      "context": "交點位置",
+      "source_family": "純數學",
+      "prompt": "某直線通過 (−1,4)、(3,−4)。其與 x 軸交於何處？",
+      "options": [
+        "(0,2)",
+        "(1,0)",
+        "(2,0)",
+        "(−1,0)"
+      ],
+      "key": [
+        2
+      ],
+      "explanation": "兩端點的 y 互為相反數，線段中點 y＝0，橫座標為 (−1＋3)/2＝1。直線不水平，交點唯一。(0,2) 是 y 截距，取半段長 2 時仍須加起點 −1。",
+      "strategy": "利用中點的縱座標",
+      "evidence": "兩縱座標互為相反數",
+      "alternative": "把水平距離當成交點座標"
+    },
+    {
+      "id": "TA2",
+      "subject": "數學A",
+      "skill": "條件推理",
+      "level": 2,
+      "context": "矩形切割",
+      "source_family": "設計與製造",
+      "prompt": "一張長方形紙片周長 26，兩邊長都是正整數。若面積至少 40，不計旋轉，可能的長寬組合有幾種？",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "key": [
+        2
+      ],
+      "explanation": "較短邊設 a，則 1≤a≤6。面積 a(13−a)≥40 等同 (a−5)(a−8)≤0，故 a＝5、6。兩組為 5×8、6×7，包含等於 40 的端點。",
+      "strategy": "把整數限制和二次不等式相交",
+      "evidence": "周長先除以二，且旋轉視為同一種",
+      "alternative": "遺漏等號或把長寬對調重算"
+    },
+    {
+      "id": "TA3",
+      "subject": "數學A",
+      "skill": "條件推理",
+      "level": 3,
+      "context": "相鄰顏色",
+      "source_family": "遊戲規則",
+      "prompt": "沿直線排列四塊有編號的牌，各塗紅、黃、藍其中一色。相鄰不同色且三色都出現。若第一塊是紅色，符合條件的塗法共有幾種？",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "key": [
+        3
+      ],
+      "explanation": "先固定紅色，其餘每步各有兩色可用，共 8。只出現兩色時，必為紅黃紅黃或紅藍紅藍，扣 2 剩 6。2 是反面事件，8 沒有檢查三色都出現。",
+      "strategy": "由放寬限制的全集扣掉互斥情況",
+      "evidence": "第一塊固定後兩色排列被迫交替",
+      "alternative": "把四步的選取當成不放回"
+    },
+    {
+      "id": "TA4",
+      "subject": "數學A",
+      "skill": "條件推理",
+      "level": 4,
+      "context": "圓內動點",
+      "source_family": "純幾何",
+      "prompt": "在圓盤 x²＋y²≤4 中選點 P(x,y)，並要求 x＋y≥2。對所有可選的 P，下列哪些敘述必然成立？（多選）",
+      "options": [
+        "x≥0",
+        "xy≥1",
+        "x＋y≤2√2",
+        "x²＋y²≥2",
+        "x、y 必相異"
+      ],
+      "key": [
+        1,
+        3,
+        4
+      ],
+      "explanation": "若 x<0，則 y>2，不在圓盤中。(2,0) 排除 xy≥1。由 (x＋y)²≤2(x²＋y²)≤8 及 x＋y≥2，同時得上界 2√2 和平方和下界 2。(1,1) 可選，兩座標可相同。",
+      "strategy": "同一不等式雙向取界並檢查端點",
+      "evidence": "圓盤含邊界且半平面取等",
+      "alternative": "用對稱點當成所有點"
+    },
+    {
+      "id": "TB1",
+      "subject": "數學B",
+      "skill": "比較基準",
+      "level": 1,
+      "context": "比例尺",
+      "source_family": "空間判讀",
+      "prompt": "同一地區有甲、乙兩張地圖，甲圖比例尺 1 比 25,000，乙圖為 1 比 50,000。甲圖一段直路長 6 公分，在乙圖上長多少公分？",
+      "options": [
+        "1.5",
+        "3",
+        "6",
+        "12"
+      ],
+      "key": [
+        2
+      ],
+      "explanation": "實際距離 6×25,000＝150,000 公分，除以 50,000 得 3 公分。分母加倍，同距離的圖長減半。1.5 是誤用面積比，12 把方向反過來。",
+      "strategy": "以實地距離為兩圖的共同量",
+      "evidence": "兩圖表示同一條直路",
+      "alternative": "把比例尺分母增加視為放大"
+    },
+    {
+      "id": "TB2",
+      "subject": "數學B",
+      "skill": "比較基準",
+      "level": 2,
+      "context": "咖啡補充包",
+      "source_family": "循環經濟",
+      "prompt": "模擬價格。補充包比原包便宜 20%，但容量也比原包少 10%。補充包的每毫升價格是原包的幾倍？",
+      "options": [
+        "7/10",
+        "4/5",
+        "8/9",
+        "9/8"
+      ],
+      "key": [
+        3
+      ],
+      "explanation": "以原包總價和容量各為一單位，單位容量價格比為 0.8÷0.9＝8/9。只有總價比是 4/5。7/10 把兩種減幅直接相加，9/8 是反向比。",
+      "strategy": "比較兩個分數的商",
+      "evidence": "總價和容量的基準都在變",
+      "alternative": "以折扣直接代替單價降幅"
+    },
+    {
+      "id": "TB3",
+      "subject": "數學B",
+      "skill": "比較基準",
+      "level": 3,
+      "context": "二手市集",
+      "source_family": "消費與交易",
+      "prompt": "模擬月報。甲店本月收入比上月多 20%，乙店少 10%，兩店合計恰與上月相同。上月乙店收入占兩店合計多少？",
+      "options": [
+        "1/3",
+        "2/5",
+        "3/5",
+        "2/3"
+      ],
+      "key": [
+        4
+      ],
+      "explanation": "以上月收入為 a、b，增減相抵得 0.2a＝0.1b，所以 b＝2a，乙占 2/3。1/3 是甲的比例，不能把變動率當作收入比的同向權重。",
+      "strategy": "由總變動為零反推基期權重",
+      "evidence": "成長金額等於減少金額",
+      "alternative": "把大小不同的基期平均"
+    },
+    {
+      "id": "TB4",
+      "subject": "數學B",
+      "skill": "比較基準",
+      "level": 4,
+      "context": "校園球賽",
+      "source_family": "賽事分析",
+      "prompt": "模擬統計。某隊上半場兩分球 10 投 6 中、三分球 5 投 1 中。下半場兩分與三分球的命中率各自都維持不變，但兩類合計的整體投籃命中率比上半場低。兩類球下半場均有出手，不計罰球，下列哪些必然成立？（多選）",
+      "options": [
+        "下半場三分球出手占比高於 1/3",
+        "下半場投進的球數較少",
+        "下半場平均每次出手所得分低於 1 分",
+        "下半場三分球的出手次數超過兩分球",
+        "下半場整體命中率高於 20%"
+      ],
+      "key": [
+        1,
+        3,
+        5
+      ],
+      "explanation": "設三分出手占比 p。命中率 0.6−0.4p 下降，故 p>1/3。平均得分 1.2−0.6p<1。兩類都投，命中率介於 20% 和 60% 之間。下半場各投 10 次可中 8 球，超過上半場 7 球，且兩類次數相等。",
+      "strategy": "將兩種平均都寫成占比的函數",
+      "evidence": "各自命中率不變，只有出手結構改變",
+      "alternative": "把出手比例增加誤當作數量過半"
+    },
+    {
+      "id": "TS1",
+      "subject": "社會",
+      "skill": "證據判讀",
+      "level": 1,
+      "context": "地名沿革",
+      "source_family": "地方記憶",
+      "prompt": "虛構資料。1910 年的地圖標有「竹仔埔」，1950 年戶籍簿寫「竹安里」。一位研究者認為兩者是同一地點改名。哪項證據最直接？",
+      "options": [
+        "兩個地名都有竹字",
+        "兩份文件的紙張出自同一工廠",
+        "改名公文列明新舊地名及範圍對照",
+        "現今兩處街景都有竹子"
+      ],
+      "key": [
+        3
+      ],
+      "explanation": "新舊地名加上範圍對照能直接把兩個名稱連起來。名稱和植物相似可能是巧合，紙張來源與地點無直接關係。",
+      "strategy": "找到可跨時連接兩筆紀錄的證據",
+      "evidence": "要驗證同一區域是否改名",
+      "alternative": "把字面類似當成同一地點"
+    },
+    {
+      "id": "TS2",
+      "subject": "社會",
+      "skill": "證據判讀",
+      "level": 2,
+      "context": "水井與路線",
+      "source_family": "空間判讀",
+      "prompt": "模擬地圖。兩聚落到新水井的直線距離都為 1 公里。東村可沿直路抵達，西村隔著河，只能先往北走 2 公里過橋。若要比較村民步行取水的便利程度，最應優先補哪項資料？",
+      "options": [
+        "每段實際可走的路網與步行時間",
+        "兩村地名的筆畫",
+        "井口的經度取到小數第六位",
+        "河川流域內的行政區數量"
+      ],
+      "key": [
+        1
+      ],
+      "explanation": "橋使可達路徑和直線距離不同。以步行路網和耗時比較可達性。提高井口座標精度不能消除河障，筆畫與全流域區數也無法表示繞路成本。",
+      "strategy": "區分直線距離與可達性",
+      "evidence": "過橋限制改變可走路徑",
+      "alternative": "把地圖精度當成指標效度"
+    },
+    {
+      "id": "TS3",
+      "subject": "社會",
+      "skill": "證據判讀",
+      "level": 3,
+      "context": "開會的聲音",
+      "source_family": "公共決策",
+      "prompt": "虛構紀錄。會議紀要寫「當場表決，出席者一致通過夜市改道案」。另一張通知單寫「表決時段改在下午，攤商可書面陳述，但僅出席者可投票」。對這兩份材料的判讀，哪些合理？（多選）",
+      "options": [
+        "可以斷定所有攤商都贊成",
+        "應查誰能在新時段到場",
+        "可直接認定書面意見都反對",
+        "應把出席者與受影響者區分",
+        "紀要和通知單必有一份造假"
+      ],
+      "key": [
+        2,
+        4
+      ],
+      "explanation": "一致通過的母體是出席者。下午能否出席可能與營業安排有關，須核對出席與受影響者名單。書面意見內容未知，兩份材料也可同時成立。",
+      "strategy": "重建表決資格與參與限制",
+      "evidence": "只有出席者可投票",
+      "alternative": "從出席者推到所有受影響者"
+    },
+    {
+      "id": "TS4",
+      "subject": "社會",
+      "skill": "證據判讀",
+      "level": 4,
+      "context": "渡船補助",
+      "source_family": "經濟與交易",
+      "prompt": "模擬觀察。甲、乙兩島前兩年每月乘船人次均穩定。第三年甲島發放船票補助，月人次由 1,000 增到 1,150；乙島未補助，由 800 增到 860。同年甲島另有新校開學。若假定沒有其他變動時兩島增加的人次原應相同，哪些推論恰當？（多選）",
+      "options": [
+        "扣除乙島增量後，甲島仍多增加 90 人次",
+        "兩島的成長率相差 90 個百分點",
+        "開學可能使 90 人次不能全歸給補助",
+        "歷史走勢穩定就能排除第三年的特殊事件",
+        "若改假設兩島應有相同成長率，估得的額外人次會改變"
+      ],
+      "key": [
+        1,
+        3,
+        5
+      ],
+      "explanation": "用人次差是 150−60＝90。成長率分別為 15% 和 7.5%，若採相同成長率假設，甲應增 75，額外增量成為 75。新校帶來另一個可能原因，過去穩定不能排除此事。",
+      "strategy": "比較兩套反事實基準",
+      "evidence": "甲島另有新校且兩島起始人次不同",
+      "alternative": "把扣除共同趨勢的剩餘全當政策效果"
+    },
+    {
+      "id": "TN1",
+      "subject": "自然",
+      "skill": "證據與模型",
+      "level": 1,
+      "context": "冷卻曲線",
+      "source_family": "科學觀測",
+      "prompt": "模擬紀錄。小杯熱水放在室溫穩定的桌上，第 0、5、10、15 分鐘水溫依次為 80、65、55、49°C。哪一項最符合這段資料？",
+      "options": [
+        "每分鐘恰降 3°C",
+        "水已在第 15 分鐘到達室溫",
+        "降溫速度逐段加快",
+        "每五分鐘的降溫量逐段減少"
+      ],
+      "key": [
+        4
+      ],
+      "explanation": "每段依序降 15、10、6°C，量逐段減少。每分鐘 3°C 只符合第一段平均，未知室溫，也沒有達到平衡的證據。",
+      "strategy": "比較相等時距的變化量",
+      "evidence": "三段各五分鐘",
+      "alternative": "把首段平均值外推"
+    },
+    {
+      "id": "TN2",
+      "subject": "自然",
+      "skill": "證據與模型",
+      "level": 2,
+      "context": "沿岸測風",
+      "source_family": "環境觀察",
+      "prompt": "模擬觀測。甲風速計固定讀高 2 公尺／秒。乙風速計讀值恰為真值的 1.2 倍。兩儀器在某時同地都顯示 12 公尺／秒。若真值變成原來兩倍，哪台讀數較大，差多少？",
+      "options": [
+        "甲大 2 公尺／秒",
+        "乙大 2 公尺／秒",
+        "乙大 4 公尺／秒",
+        "仍會相同"
+      ],
+      "key": [
+        2
+      ],
+      "explanation": "原真值為 10，兩倍是 20。甲讀 22，乙讀 24。加法誤差不隨真值變，比例誤差則由 2 變成 4。兩次相差的是不同儀器的讀數，非單台的誤差。",
+      "strategy": "分離加法偏差和倍率偏差",
+      "evidence": "一台固定多 2，另一台乘 1.2",
+      "alternative": "將一次讀值相等推成處處相等"
+    },
+    {
+      "id": "TN3",
+      "subject": "自然",
+      "skill": "證據與模型",
+      "level": 3,
+      "context": "轉輪的照片",
+      "source_family": "影像與觀測",
+      "prompt": "模擬攝影。轉輪上只有一個紅點，開始時位在最高處。輪子等速順時針轉，每隔 1 秒拍照，張張都見紅點在最高處。有人猜轉速為每秒 2 圈，也有人猜是每秒 5 圈。若曝光時間可忽略，從相同初始位置重新拍攝，選用下列哪個固定拍攝間隔，就能依紅點位置區分這兩種轉速？",
+      "options": [
+        "1/3 秒",
+        "2/3 秒",
+        "1/4 秒",
+        "4/3 秒"
+      ],
+      "key": [
+        3
+      ],
+      "explanation": "兩種轉速每秒相差 3 圈。經過 1/4 秒，兩種預測相差 3/4 圈，紅點位置不同。另三個間隔分別相差 1、2、4 整圈，此後每張仍相同。只比較照片數量，無法排除每次都恰好重合的情形。",
+      "strategy": "用兩個模型的預測差設計觀測時機",
+      "evidence": "兩種轉速的差乘以取樣間隔是否為整數",
+      "alternative": "把增加拍攝頻率當成一定能分辨"
+    },
+    {
+      "id": "TN4",
+      "subject": "自然",
+      "skill": "證據與模型",
+      "level": 4,
+      "context": "白色岩層",
+      "source_family": "地球變遷",
+      "prompt": "模擬剖面。河谷兩側岩層均未倒轉。西岸由下往上為砂岩、白層 W、頁岩，東岸為頁岩、白層 E、砂岩。化學比對支持 W、E 都來自同一次短暫落灰，暫以兩者作同時面。哪些敘述成立？（多選）",
+      "options": [
+        "西岸砂岩早於東岸砂岩",
+        "兩岸頁岩一定同時形成",
+        "同時面兩側可有不同岩性",
+        "東岸下部頁岩晚於西岸上部頁岩",
+        "若 E 是落灰多年後才被水搬來，原推論須重查"
+      ],
+      "key": [
+        1,
+        3,
+        5
+      ],
+      "explanation": "以同時落灰為界，西岸砂岩較早，東岸砂岩較晚。東岸頁岩早於西岸頁岩。不同地點同時可有不同沉積環境，岩性不必對應。若灰被再次搬運，來源相同不能保證沉積同時。",
+      "strategy": "以共同時標建立相對順序並檢查失效條件",
+      "evidence": "未倒轉與同時沉積兩項假設",
+      "alternative": "用相同岩性取代同時層面"
+    }
+  ]
+}

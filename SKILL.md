@@ -1,6 +1,6 @@
 ---
 name: taiwan-exam-generator
-description: Create original Taiwan GSAT/CAP (學測／會考) exams for 國綜、國寫、英文、數A、數B、社會、自然, with separate question/solution PDFs and official scope, difficulty, originality, answer, visual and layout QA.
+description: Create Taiwan GSAT/CAP (學測、會考) questions, interactive practice, adaptive exercises and full exams. Use for English, Chinese, math, social studies and science, separate question and solution PDFs, and review of parallel forms.
 ---
 
 # Taiwan Exam Generator
@@ -23,11 +23,24 @@ offline self-study, add `--practice` to hosted finalize after real review.
 The optional HTML embeds answers and must stay separate from the student
 booklet. Always provide the two checked PDFs.
 
+Read the private editorial brief at planning. Use batch findings and lock-time
+timing checks to choose what to re-solve. Compare the plan's visual load with
+the subject reference without matching page or density targets. A requested
+teacher report is separate from the student, practice and blind-review packets.
+See [the review guide](references/hosted-execution.md#teacher-review).
+
 Use the repository as the source of truth. The model writes new questions; the Exam Pack, metadata, learned blueprint, and validators decide what is in scope and how the paper is composed.
 
 This skill is an editorial constraint and validation system, not a rewriting template library. For every run, the LLM must newly invent the disciplinary object, information mechanism, solution graph, representation, context, and distractor logic. Historical material supplies aggregate boundaries only.
 
 Do not use or package any hard-coded paper builder as a content source, including a newly written one. A renderer or validator may be reused; new questions belong in this run's structured exam data, not in a reusable Python/JavaScript question bank. Never implement five forms by rotating stems, swapping constants, reusing passage frames, cycling difficulty labels, or fixing answer patterns. Writing a new batch generator is not an alternative way to follow this Skill.
+
+## Direct and adaptive requests
+
+For a single item, a topical set, a teacher exercise, interactive tutoring,
+source snapshots, blind challenge, a pair of parallel forms or class data,
+read [the studio workflow](references/studio-workflow.md). Answer single-item
+requests in the conversation. For full papers follow all normal gates below.
 
 ## Mandatory execution contract
 

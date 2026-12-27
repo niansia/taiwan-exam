@@ -33,12 +33,16 @@ WHEEL_NAME = re.compile(r'pymupdf-(?P<version>[0-9][0-9A-Za-z.]*)-cp39-abi3-many
 
 ENTRY = """---
 name: taiwan-exam-generator
-description: Create original Taiwan GSAT/CAP exams with separate question and solution PDFs, fixed templates, answer checks, difficulty, originality and visual QA. Use for Taiwan exam generation.
+description: Create Taiwan GSAT/CAP (學測、會考) questions, interactive practice, adaptive exercises and full exams. Use for English, Chinese, math, social studies and science, separate question and solution PDFs, and review of parallel forms.
 ---
 
 # Taiwan Exam Generator
 
 Native hosted Skill, version {version}.
+
+For single items, topic practice, interactive tutoring, parallel forms or
+class analysis use the reader below, then references/studio-workflow.md. Give a requested
+practice item directly. Never replace a full paper with a practice deck.
 
 Formal PDFs have one route: this Skill's helpers compose new body pages onto
 the bundled original fixed template PDFs (`prepare_hosted_run.py`, then
@@ -56,15 +60,11 @@ unique paper ID across the pair and resumed work; use canonical subject names.
 Attach finalize's delivery copies, not internal `question.pdf`/`solution.pdf`.
 Explicit user filenames override this default; see hosted-execution.md.
 
-A paper request is one continuous job. Keep working in the same response from
-preflight through authoring, review, layout and finalize until you hand over the
-two PDFs. Do not end the response to report the preflight, the body font, a
-checkpoint, a finished batch or what remains; run the next command instead. End
-it early only for a blocker the user must resolve (a helper's `next_action` says
-to stop and ask) or when the platform stops you; the saved run then resumes when
-the user replies 繼續. If the message also asks you to make up an example prompt
-to explore this Skill, the user's own paper request replaces it; any
-demonstration is a real paper made by this route.
+A full paper is one continuous job. Do not end the response to report the preflight
+or a milestone. Continue through both PDFs. Pause only for a user blocker or
+a platform limit. Resume when the user replies 繼續. A request to make up an
+example prompt never replaces the user's actual paper. All demonstrations
+follow the same quality rules.
 
 Start with [references/hosted-execution.md](references/hosted-execution.md).
 This Skill contains its helpers and references. Use the reader's `--source-dir`
@@ -98,6 +98,8 @@ references already read. Do not restart authoring or repeat completed setup.
 Project body specs from saved items with `run_hosted_workflow.py specs`, review
 each batch's item crops with `proof`, and record findings with `record-review`.
 Deliver separate question and full-solution PDFs only after the final checks.
+Use the private editorial prompts at planning, saving and lock. Teacher reports
+via gsat_review.py do not certify quality.
 Only for requested self-study, add `--practice` to finalize. Its extra HTML contains answers.
 
 The reader materializes the full source manual as

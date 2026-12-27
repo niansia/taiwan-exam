@@ -748,3 +748,45 @@ The 20-minute benchmark is measured, not an acceptance deadline. Finish required
 QA even if the target is missed; never fake completion or lower difficulty to
 fit a clock. A provider limit cannot be removed by this Skill, and surviving
 temporary files must be verified on continuation.
+
+## Direct tutoring and cross-paper review
+
+Use [the studio workflow](studio-workflow.md) for direct items, targeted drills,
+adaptive follow-ups, class summaries and A/B comparisons. Full papers retain
+the complete workflow. Use the optional editorial history at planning time
+and repeat cross-paper checks after content revisions.
+
+## Teacher review
+
+In the authoring context only, inspect the following at each checkpoint.
+
+- Before writing, use the subject focus in the skeleton command's
+  `editorial_brief` to identify the evidence, distractors and scoring decisions
+  to test. The fourth-round mock measurements are coarse layout context.
+  Do not copy a source question, diagram or context. Never change official
+  structure, scope, time, fixed layers or scoring to match these observations.
+- On save, inspect `editorial_attention` for the current batch. For each flagged
+  option compare the plausible misconception and the intended answer. Re-solve
+  the problem if two options may be equivalent. Check a repeated explanation
+  against the specific evidence in that item. Do not reshuffle a valid answer
+  solely to smooth a distribution.
+- Before printing, inspect `editorial_review` from lock-content. The time budget
+  adds the shared reading estimate once to the sum of individual work times.
+  An estimate close to the limit warrants a timed trial. Do not simply edit
+  minutes to silence the reminder. Re-review any actual corrections.
+- Inspect `visual_load` from plan alongside bottom clearance, figure positions
+  and actual page images. Sparse stacked math can fill the page vertically.
+  A large map may raise coverage while reducing reading effort. Neither
+  observation measures difficulty or changes any existing release gate.
+
+For a teacher-only report, use a **new** path. The optional body must be
+the generated `question-body.pdf` beside `question-layout.json` in the same
+run. Omit the body before rendering. Repeat the two flags in matching order
+for several subjects. This utility neither creates nor edits review evidence.
+
+```console
+python scripts/gsat_review.py --exam run/exam.json --body run/plan-01/question-body.pdf --html teacher.html --json teacher.json
+```
+
+Do not put these diagnostics or saved answers in blind-review or student packets.
+The same-context second pass and actual page inspection are still required.

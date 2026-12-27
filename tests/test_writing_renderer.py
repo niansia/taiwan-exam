@@ -85,6 +85,17 @@ def test_writing_geometry_matches_the_official_booklets(tmp_path, fonts):
     assert any('kai' in name.lower() or 'droid' in name.lower() for name in fonts_used)
 
 
+@pytest.mark.parametrize("text", ["後來，他以這座衣櫃為題寫了篇散文。", "她向來覺得這篇文章文長意遠。"])
+def test_writing_material_does_not_turn_later_paragraphs_into_tasks(text):
+    from inspect_hosted_pdf import WRITING_TASK
+    assert not WRITING_TASK.search(text)
+    body = hb._writing_stem({"text":text + "\n\n隔年，她也寫了回信。\n\n請回答下列問題：\n\n寫下你珍藏的物件。"})
+    assert body.count('class="material indent"') == 2
+    assert body.endswith('<p class="indent">寫下你珍藏的物件。</p>')
+    assert WRITING_TASK.search('請以「物件」為題，敘寫你的選擇。')
+    assert WRITING_TASK.search('寫下這段旅程的收穫。（占25分）')
+
+
 def test_writing_stem_classifies_paragraphs():
     html_out = hb._writing_stem({'text': spec()['blocks'][1]['text']})
     assert html_out.count('<p class="material indent">') == 2

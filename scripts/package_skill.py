@@ -70,7 +70,7 @@ MAINTAINER_ONLY_FILES = {
 # distribution merely because their filename is absent from a legacy denylist.
 DISTRIBUTABLE_SCRIPTS = set('''
 analyze_current_chinese_natural_form.py analyze_gsat_official_patterns.py
-analyze_historical_content.py analyze_mock_bundle.py analyze_mock_exam_dataset.py
+analyze_historical_content.py analyze_mock_bundle.py analyze_mock_exam_dataset.py mock_pages.py build_mock_layout_profile.py
 analyze_pdf_visuals.py analyze_recent_math_form.py analyze_stimulus_ecology.py
 ensure_pymupdf.py
 analyze_writing_source_corpus.py audit_corpus_overlap.py audit_item_originality.py
@@ -83,7 +83,8 @@ download_ceec_gsat.py exam_data.py import_ceec_gsat_difficulty.py ingest_gsat_bu
 fetch_hosted_template_assets.py read_web_knowledge.py pack_verification.py pdf_provenance.py
 hosted_calibration.py prepare_hosted_run.py
 hosted_body_templates.py prepare_hosted_review.py run_hosted_workflow.py
-hosted_status.py hosted_practice.py
+commission.py editorial_studio.py learning_studio.py studio_portal.py
+hosted_status.py hosted_practice.py choice_diagnostics.py solution_diagnostics.py gsat_review.py gsat_review_html.py gsat_page_load.py
 append_items.py emit_item_skeleton.py check_paper_plan.py
 compose_hosted_pdf.py inspect_hosted_pdf.py check_hosted_run.py verify_fixed_template_pdf.py
 hosted_item_layout.py hosted_run_timing.py hosted_blind_review.py hosted_math_typeset.py

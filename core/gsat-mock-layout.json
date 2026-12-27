@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "metric": "occupied-cells-18x25-v1",
+  "round": 4,
+  "subjects": {
+    "國綜": {
+      "years": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "papers": 4,
+      "pages": 57,
+      "body_pages_range": [
+        14,
+        15
+      ],
+      "annual_median_range_pct": [
+        75.1,
+        83.6
+      ],
+      "typical_pct": 80.3
+    },
+    "國寫": {
+      "years": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "papers": 4,
+      "pages": 8,
+      "body_pages_range": [
+        2,
+        2
+      ],
+      "annual_median_range_pct": [
+        46.0,
+        70.3
+      ],
+      "typical_pct": 64.0
+    },
+    "英文": {
+      "years": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "papers": 4,
+      "pages": 41,
+      "body_pages_range": [
+        7,
+        13
+      ],
+      "annual_median_range_pct": [
+        74.2,
+        89.6
+      ],
+      "typical_pct": 79.8
+    },
+    "數學A": {
+      "years": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "papers": 4,
+      "pages": 24,
+      "body_pages_range": [
+        6,
+        6
+      ],
+      "annual_median_range_pct": [
+        46.2,
+        58.0
+      ],
+      "typical_pct": 56.0
+    },
+    "數學B": {
+      "years": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "papers": 4,
+      "pages": 24,
+      "body_pages_range": [
+        6,
+        6
+      ],
+      "annual_median_range_pct": [
+        45.2,
+        67.4
+      ],
+      "typical_pct": 54.4
+    },
+    "社會": {
+      "years": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "papers": 4,
+      "pages": 88,
+      "body_pages_range": [
+        21,
+        23
+      ],
+      "annual_median_range_pct": [
+        70.4,
+        83.8
+      ],
+      "typical_pct": 76.8
+    },
+    "自然": {
+      "years": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "papers": 4,
+      "pages": 84,
+      "body_pages_range": [
+        17,
+        23
+      ],
+      "annual_median_range_pct": [
+        69.6,
+        83.3
+      ],
+      "typical_pct": 75.6
+    }
+  }
+}

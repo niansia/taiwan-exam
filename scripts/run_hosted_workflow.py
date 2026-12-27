@@ -310,6 +310,11 @@ def content_lock(state_path, *, reason=None):
         save(path, {'identity': identity, 'reason': reason or 'Content frozen before complete booklet layout',
                     'previous': previous, 'scope': 'Change control only; never editorial approval'})
     result = {'status': 'content-locked', 'path': str(path), 'identity': identity}
+    from gsat_review import GUIDANCE, review
+    if exam.get("metadata", {}).get("subject") in GUIDANCE and exam.get("questions") and exam.get("answers"):
+        info = review(exam)
+        result['editorial_review'] = {key: info[key] for key in (
+            'status', 'focus', 'timing', 'findings', 'choice_checks', 'solution_checks', 'skipped')}
     if problems:
         result.update(contract_problems=problems,
                       contract_note=('The final check rejects every one of these. Fix them now, re-solve what changed '
@@ -598,6 +603,7 @@ def plan(state_path, question_spec, solution_spec, font, output, *, reading_font
             lock_status = 'changed'
     output.mkdir()
     booklets, attention, form_attention = {}, [], []
+    visual_load = None
     for role, spec_path in specs.items():
         layout = render(read(spec_path), output / (role + '-body.pdf'), output / (role + '-layout.json'),
                         Path(font), asset_root=spec_path.parent,
@@ -620,6 +626,10 @@ def plan(state_path, question_spec, solution_spec, font, output, *, reading_font
             # Body page n prints as booklet page n + 1, after the cover.
             with pymupdf.open(output / (role + '-body.pdf')) as body_pdf:
                 texts = {n + 1: page.get_text() for n, page in enumerate(body_pdf, 1)}
+                from gsat_review import GUIDANCE, group_map, page_review
+                if plan_subject in GUIDANCE and len(body_pdf):
+                    visual_load = page_review(plan_subject, body_pdf, page_plan)
+                    visual_load['cross_page'] = group_map(exam['questions'], page_plan)['cross_page']
             parts = [{**part, 'page': part['page'] + 1} for part in layout['parts']]
             form_attention.extend({'role': role, 'error': error} for error in english_placement(exam, parts, texts))
         booklets[role] = {'page_count': page_plan['page_count'], 'gap_scale': layout.get('gap_scale'),
@@ -640,12 +650,13 @@ def plan(state_path, question_spec, solution_spec, font, output, *, reading_font
     save(plan_path, {'kind': 'hosted-page-plan', 'exam': state['exam'], 'paper_id': state['paper_id'],
                      'specs': {role: record(root, path) for role, path in specs.items()},
                      'printed_sha256': printed_digest(specs),
-                     'content_lock': lock_status, 'booklets': booklets,
-                     'scope': 'Measured pagination only: no composed booklet, raster, review state, density or visual approval'})
+                     'content_lock': lock_status, 'booklets': booklets, 'visual_load': visual_load,
+                     'scope': 'Pagination and sampled page load only. No composed booklet, review state or visual approval'})
     event(root, 'plan', started, pages={role: b['page_count'] for role, b in booklets.items()})
     return {'status': 'page-plan-only', 'plan': output.name, 'page_plan': str(plan_path),
             'page_counts': {role: b['page_count'] for role, b in booklets.items()},
             'bottom_void_attention': attention, 'form_attention': form_attention, 'content_lock': lock_status,
+            'visual_load': visual_load,
             'page_budget': page_budget(read(specs['question']).get('subject'), booklets),
             'compared_with_previous': comparison, 'iteration_budget': iteration_budget(root, 'plan', output),
             'reviews_approved_by_tool': False, 'deliverable': False,

@@ -5,6 +5,17 @@
 以下是修正摘要；目前執行規則以 [SKILL.md](../SKILL.md) 與最新版知識檔為準。
 更新 GitHub 不會自動替換帳號內已儲存的附件，請更新原本的 Skill／Project／Gem。
 
+## 2026.12.27.2　學測命題室與七科雙卷
+
+[下載正式版 Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.12.27.2/taiwan-exam-hosted-2026.12.27.2.zip) · [開啟學測命題室](https://niansia.com/taiwan-exam/gsat-studio.html) · [操作說明](studio.md) · [116 學測七科雙卷](https://niansia.com/exams/116/ab/)
+
+- 可直接出一道題、設計主題練習或逐題互動。以八個面向指定難度要求。正式模考固定題本及配分，適性練習按作答紀錄換題。
+- 素材可記錄來源和時間，跨卷檢查會提醒重複情境。新增候選構想比較、無解答審閱包、平行卷比較和教師工作區。估計難度另列，不能代替試測。
+- 教師可從已載入的獨立練習題組卷，分開下載學生題本與教師詳解。可離線回收學生自選匯出的診斷，另有選用的本機教師服務。
+- 納入四個學年度模考的匿名版面統計，補強國寫來源標示、數學選項解析、上標分數和分母次方的檢查。參考卷與個別學生資料均未封入 Skill。
+- 修正英文填空底線斷行、自然科圖表引用和分題標號、社會科勾選與說明欄的頁碼。跨卷比較會分開標示共用時事來源和相似情境。
+- [本次試作紀錄](https://niansia.com/blog/zh-tw/2026-12-27-taiwan-exam-double/)涵蓋 14 份完整模擬卷、157 頁題本與 110 頁詳解。540 個作答單元中，416 個可自動核對，124 個須自評。各卷採同一命題脈絡複核，尚未經正式獨立審查或學生試測，兩卷的原始分數不宜直接比較。
+
 ## 2026.12.26.1　七科離線自習與中斷續作
 
 [下載正式版 Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.12.26.1/taiwan-exam-hosted-2026.12.26.1.zip) · [七科考卷分享區](https://niansia.com/exams/zh-tw/#gsat116) · [使用指南](practice.md)
