@@ -33,7 +33,7 @@ WHEEL_NAME = re.compile(r'pymupdf-(?P<version>[0-9][0-9A-Za-z.]*)-cp39-abi3-many
 
 ENTRY = """---
 name: taiwan-exam-generator
-description: Create Taiwan GSAT/CAP (學測、會考) questions, interactive practice, adaptive exercises and full exams. Use for English, Chinese, math, social studies and science, separate question and solution PDFs, and review of parallel forms.
+description: Create Taiwan GSAT/CAP (學測、會考) questions, adaptive practice and exams in Chinese, English, math, social studies and science. Review A/B forms and make question and solution PDFs.
 ---
 
 # Taiwan Exam Generator
@@ -214,6 +214,10 @@ def build(version, output, *, root=ROOT, bundle_wheels=False, release=False):
     output = output.resolve()
     if output.suffix.lower() != '.zip' or output.exists():
         raise ValueError('Choose a new .zip candidate path; never overwrite a scanned archive')
+    entry = ENTRY.format(version=version)
+    description = re.search(r'^description: (.*)$', entry.split('---\n', 2)[1], re.MULTILINE)
+    if not description or not description[1].strip() or len(description[1]) > 200:
+        raise ValueError('Skill description must contain 1 to 200 characters')
     attribution = validate_attribution(root)
     if attribution['status'] != 'pass':
         raise ValueError('Attribution validation failed: ' + '; '.join(attribution['errors']))
@@ -223,7 +227,7 @@ def build(version, output, *, root=ROOT, bundle_wheels=False, release=False):
         selected[relative] = root / relative
     templates = template_sources(root)
     selected.update(templates)
-    members = {'SKILL.md': ENTRY.format(version=version).encode('utf-8')}
+    members = {'SKILL.md': entry.encode('utf-8')}
     records = [{'path': 'SKILL.md', 'bytes': len(members['SKILL.md']),
                 'sha256': sha(members['SKILL.md']), 'source': 'generated-native-entry'}]
     for relative, path in sorted(selected.items()):

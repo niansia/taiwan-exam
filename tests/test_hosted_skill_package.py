@@ -39,6 +39,17 @@ def expanded_files(archive):
     return expand(files,manifest),manifest
 
 
+@pytest.mark.parametrize('description', ['   ', '題' * 201])
+def test_invalid_description_blocks_packaging(tmp_path, monkeypatch, description):
+    import build_hosted_skill as builder
+    entry = re.sub(r'^description: .*$','description: ' + description, builder.ENTRY, flags=re.M)
+    monkeypatch.setattr(builder, 'ENTRY', entry)
+    target = tmp_path / 'invalid.zip'
+    with pytest.raises(ValueError, match='Skill description'):
+        build('package-test', target)
+    assert not target.exists()
+
+
 def test_short_entry_is_separate_from_exact_canonical_sources(native):
     _,archive,result,installed=native
     entry=(installed/'SKILL.md').read_bytes()

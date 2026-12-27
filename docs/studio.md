@@ -2,7 +2,7 @@
 
 [開啟學測命題室](https://niansia.com/taiwan-exam/gsat-studio.html) · [七科練習題組](../examples/gsat-practice-56.json) · [116 學測七科雙卷](https://niansia.com/exams/116/ab/)
 
-正式版 2026.12.27.2。先用內建的 56 題練習，或在「命題設計」指定題型與難度。練習題組包含答案，發卷時請使用獨立的學生題本。
+正式版 2026.12.27.3。先用內建的 56 題練習，或在「命題設計」指定題型與難度。練習題組包含答案，發卷時請使用獨立的學生題本。
 
 ## 先試一題
 
@@ -34,7 +34,7 @@
 
 ## 本機教師服務
 
-班級收件服務另附在 [GitHub 原始碼](https://github.com/niansia/taiwan-exam/archive/refs/tags/hosted-2026.12.27.2.zip)，原生 Skill ZIP 和線上命題室都不會啟動它。解壓原始碼後，在包含 `scripts` 的專案根目錄以 Python 3.10 以上執行以下命令。使用既有資料庫路徑會沿用上次的班級紀錄。預設不呼叫模型。
+班級收件服務另附在 [GitHub 原始碼](https://github.com/niansia/taiwan-exam/archive/refs/tags/hosted-2026.12.27.3.zip)，原生 Skill ZIP 和線上命題室都不會啟動它。解壓原始碼後，在包含 `scripts` 的專案根目錄以 Python 3.10 以上執行以下命令。使用既有資料庫路徑會沿用上次的班級紀錄。預設不呼叫模型。
 
 ```powershell
 python scripts/studio_server.py --db classroom.sqlite3 --open

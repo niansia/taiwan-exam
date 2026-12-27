@@ -2,7 +2,7 @@
 
 [回到 Taiwan Exam](../README.md)
 
-本指南適用於 [2026.12.27.2 正式版](https://github.com/niansia/taiwan-exam/releases/tag/hosted-2026.12.27.2)。安裝舊版的使用者請重新下載 ZIP。也可以先到[七科自習室](https://niansia.com/exams/zh-tw/#gsat116)選一份試卷試用。
+本指南適用於 [2026.12.27.3 正式版](https://github.com/niansia/taiwan-exam/releases/tag/hosted-2026.12.27.3)。安裝舊版的使用者請重新下載 ZIP。也可以先到[七科自習室](https://niansia.com/exams/zh-tw/#gsat116)選一份試卷試用。
 
 ## 手上已有題本
 

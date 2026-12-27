@@ -1,6 +1,6 @@
 ---
 name: taiwan-exam-generator
-description: Create Taiwan GSAT/CAP (學測、會考) questions, interactive practice, adaptive exercises and full exams. Use for English, Chinese, math, social studies and science, separate question and solution PDFs, and review of parallel forms.
+description: Create Taiwan GSAT/CAP (學測、會考) questions, adaptive practice and exams in Chinese, English, math, social studies and science. Review A/B forms and make question and solution PDFs.
 ---
 
 # Taiwan Exam Generator

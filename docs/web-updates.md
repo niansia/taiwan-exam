@@ -5,6 +5,12 @@
 以下是修正摘要；目前執行規則以 [SKILL.md](../SKILL.md) 與最新版知識檔為準。
 更新 GitHub 不會自動替換帳號內已儲存的附件，請更新原本的 Skill／Project／Gem。
 
+## 2026.12.27.3　Skill 安裝描述
+
+[下載修正版 Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.12.27.3/taiwan-exam-hosted-2026.12.27.3.zip) · [試用命題室](https://niansia.com/taiwan-exam/gsat-studio.html)
+
+縮短 Skill 描述，封裝前會檢查描述是否在 200 字元內。116 學測七科雙卷的題本、詳解及自習檔維持原版，已下載的檔案可繼續使用。
+
 ## 2026.12.27.2　學測命題室與七科雙卷
 
 [下載正式版 Skill ZIP](https://github.com/niansia/taiwan-exam/releases/download/hosted-2026.12.27.2/taiwan-exam-hosted-2026.12.27.2.zip) · [開啟學測命題室](https://niansia.com/taiwan-exam/gsat-studio.html) · [操作說明](studio.md) · [116 學測七科雙卷](https://niansia.com/exams/116/ab/)

@@ -3,7 +3,7 @@ name: taiwan-exam-generator
 description: Create original Taiwan GSAT and CAP exams with separate question and solution PDFs, verified fixed templates, answer checks, difficulty review, and visual QA. Use for Taiwan exam generation.
 ---
 
-# Taiwan Exam Web Knowledge v2026.12.27.2
+# Taiwan Exam Web Knowledge v2026.12.27.3
 
 This is the Project Knowledge / ordinary-file compatibility bundle. For a new
 native Skill installation, use the multi-file hosted Skill ZIP with its short
@@ -85,10 +85,10 @@ attachments; extract only the selected subject's components.
 [
   {
     "path": "SKILL.md",
-    "bytes": 91290,
-    "sha256": "08573431322067e66bedbd209831700ff7c48f3f1525dc60a0adcfde34d23798",
-    "embedded_bytes": 91290,
-    "embedded_sha256": "08573431322067e66bedbd209831700ff7c48f3f1525dc60a0adcfde34d23798"
+    "bytes": 91243,
+    "sha256": "14668aa8d37a63204b020fb217fd80807b650331bfe46ee3225fd46902311afc",
+    "embedded_bytes": 91243,
+    "embedded_sha256": "14668aa8d37a63204b020fb217fd80807b650331bfe46ee3225fd46902311afc"
   },
   {
     "path": "core/commission.json",
@@ -1554,7 +1554,7 @@ attachments; extract only the selected subject's components.
 <canonical-source path="SKILL.md">
 ---
 name: taiwan-exam-generator
-description: Create Taiwan GSAT/CAP (學測、會考) questions, interactive practice, adaptive exercises and full exams. Use for English, Chinese, math, social studies and science, separate question and solution PDFs, and review of parallel forms.
+description: Create Taiwan GSAT/CAP (學測、會考) questions, adaptive practice and exams in Chinese, English, math, social studies and science. Review A/B forms and make question and solution PDFs.
 ---
 
 # Taiwan Exam Generator
